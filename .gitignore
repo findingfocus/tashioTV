@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+.env.local
+.direnv/
+.DS_Store
+scripts/skipped.json

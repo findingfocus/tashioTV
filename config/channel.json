@@ -1,0 +1,10 @@
+{
+  "channelName": "TashioTV",
+  "channelHandle": "@findingfocus",
+  "channelUrl": "https://www.youtube.com/@findingfocus",
+  "startVideoId": "7AtBudR8tX0",
+  "descriptionKeywords": ["lua", "github", "devlog"],
+  "minDurationSeconds": 61,
+  "include": [],
+  "exclude": []
+}

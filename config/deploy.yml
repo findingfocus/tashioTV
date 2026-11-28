@@ -1,0 +1,39 @@
+service: tashio-tv
+image: findingfocusdev/tashio-tv
+
+servers:
+  web:
+    - 216.128.140.9
+
+proxy:
+  ssl: true
+  host: watch.tashio.dev
+  app_port: 3000
+  healthcheck:
+    path: /up
+    interval: 3
+    timeout: 30
+
+registry:
+  username: findingfocusdev
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+env:
+  clear:
+    PORT: 3000
+    DATA_DIR: /data
+    SYNC_INTERVAL_HOURS: 24
+  secret:
+    - YOUTUBE_API_KEY
+
+# Persist schedule.json across deploys so broadcast epoch stays seamless
+volumes:
+  - tashio_tv_data:/data
+
+builder:
+  arch: amd64
+  driver: docker
+
+ssh:
+  user: findingfocus
