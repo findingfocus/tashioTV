@@ -435,7 +435,8 @@ body,
 }
 
 .volume-slider {
-  width: 82px;
+  width: 110px;
+  height: 24px;
   accent-color: var(--header-color);
   cursor: pointer;
 }
@@ -787,7 +788,12 @@ body,
   .control-bar {
     padding: 14px;
   }
+  .volume-group {
+    flex: 1 1 180px;
+  }
   .volume-slider {
-    width: 64px;
+    width: 100%;
+    min-width: 130px;
+    height: 28px;
   }
 }
