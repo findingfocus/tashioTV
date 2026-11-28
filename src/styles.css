@@ -789,11 +789,10 @@ body,
     padding: 14px;
   }
   .volume-group {
-    flex: 1 1 180px;
+    flex: 0 1 auto;
   }
   .volume-slider {
-    width: 100%;
-    min-width: 130px;
-    height: 28px;
+    width: 96px;
+    height: 24px;
   }
 }
