@@ -34,6 +34,15 @@ export function App() {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const bumperTimerRef = useRef<number | null>(null);
 
+  // Detect iOS / iPadOS where Safari blocks div.requestFullscreen() so we can enable YouTube's native fullscreen
+  const isIOS = useMemo(() => {
+    if (typeof navigator === 'undefined') return false;
+    return (
+      /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+    );
+  }, []);
+
   // Load schedule.json
   useEffect(() => {
     fetch('./schedule.json')
@@ -268,20 +277,23 @@ export function App() {
               loadNonce={loadNonce}
               muted={muted}
               volume={volume}
+              nativeMobileControls={isIOS}
               onVideoEnded={advanceEpisode}
               onVideoError={advanceEpisode}
               onReady={() => setPlayerReady(true)}
               onTimeUpdate={setPlayerSeconds}
             />
 
-            {/* Strict cable shield: prevents pausing/scrubbing; clicking unmutes if muted */}
-            <div
-              className={`cable-shield ${muted ? 'is-muted' : ''}`}
-              onClick={() => {
-                if (muted) setMuted(false);
-              }}
-              title={muted ? 'Click to unmute TashioTV' : 'TashioTV 24/7 Devlog Broadcast'}
-            />
+            {/* Strict cable shield on desktop/Android; on iOS, let users tap YouTube's native fullscreen once unmuted */}
+            {(!isIOS || muted) && (
+              <div
+                className={`cable-shield ${muted ? 'is-muted' : ''}`}
+                onClick={() => {
+                  if (muted) setMuted(false);
+                }}
+                title={muted ? 'Click to unmute TashioTV' : 'TashioTV 24/7 Devlog Broadcast'}
+              />
+            )}
 
             {/* Exit button for mobile pseudo-fullscreen */}
             {pseudoFullscreen && (
