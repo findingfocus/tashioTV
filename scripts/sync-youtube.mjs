@@ -157,7 +157,9 @@ async function main() {
   const { schedule, skipped } = buildSchedule({ candidates, config, existingSchedule });
   const skippedPath = path.join(rootDir, 'scripts', 'skipped.json');
   fs.mkdirSync(path.dirname(outputSchedulePath), { recursive: true });
-  fs.writeFileSync(outputSchedulePath, JSON.stringify(schedule, null, 2) + '\n', 'utf8');
+  const tmpSchedulePath = `${outputSchedulePath}.tmp`;
+  fs.writeFileSync(tmpSchedulePath, JSON.stringify(schedule, null, 2) + '\n', 'utf8');
+  fs.renameSync(tmpSchedulePath, outputSchedulePath);
   fs.writeFileSync(skippedPath, JSON.stringify(skipped, null, 2) + '\n', 'utf8');
 
   const totalHours = (schedule.totalDurationSeconds / 3600).toFixed(1);

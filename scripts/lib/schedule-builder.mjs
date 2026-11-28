@@ -211,7 +211,9 @@ export function writeScheduleFiles({ rootDir, schedule, skipped }) {
   const skippedPath = path.join(rootDir, 'scripts', 'skipped.json');
 
   fs.mkdirSync(path.dirname(schedulePath), { recursive: true });
-  fs.writeFileSync(schedulePath, JSON.stringify(schedule, null, 2) + '\n', 'utf8');
+  const tmpSchedulePath = `${schedulePath}.tmp`;
+  fs.writeFileSync(tmpSchedulePath, JSON.stringify(schedule, null, 2) + '\n', 'utf8');
+  fs.renameSync(tmpSchedulePath, schedulePath);
   fs.writeFileSync(skippedPath, JSON.stringify(skipped, null, 2) + '\n', 'utf8');
 
   return { schedulePath, skippedPath };

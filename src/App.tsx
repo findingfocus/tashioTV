@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { YouTubePlayer } from './components/YouTubePlayer';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { GuideModal } from './components/GuideModal';
+import { loadYouTubeIframeAPI, YouTubePlayer } from './components/YouTubePlayer';
 import {
   extractDevlogNumber,
   formatLocalTime,
@@ -8,7 +9,69 @@ import {
   getBroadcastPosition,
   getYouTubeUrl,
 } from './lib/broadcast';
-import type { BroadcastPosition, Schedule } from './types';
+import type { BroadcastPosition, Schedule, UpcomingEpisode } from './types';
+
+const VOLUME_STORAGE_KEY = 'tashiotv.volume';
+
+function readStoredVolume(): number {
+  try {
+    const raw = window.localStorage.getItem(VOLUME_STORAGE_KEY);
+    if (raw !== null) {
+      const parsed = Number(raw);
+      if (Number.isFinite(parsed) && parsed >= 0 && parsed <= 100) {
+        return Math.round(parsed);
+      }
+    }
+  } catch {
+    // Ignore storage access errors (private mode / sandboxed iframe)
+  }
+  return 80;
+}
+
+const UpNextSection = memo(function UpNextSection({
+  upcoming,
+  clockMs,
+}: {
+  upcoming: UpcomingEpisode[];
+  clockMs: number;
+}) {
+  return (
+    <section className="guide-section">
+      <div className="guide-header">
+        <h2>Up Next</h2>
+        <span className="mono guide-clock">Local Time: {formatLocalTime(new Date(clockMs))}</span>
+      </div>
+
+      {upcoming.length === 0 ? (
+        <p className="glass-card guide-empty">
+          Only 1 episode loaded right now. Run <code>npm run sync</code> to pull all devlogs from YouTube.
+        </p>
+      ) : (
+        <div className="up-next-grid">
+          {upcoming.map(({ episode, airTime }, idx) => (
+            <a
+              key={`${episode.id}-${idx}`}
+              href={getYouTubeUrl(episode.id)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass-card up-next-card"
+            >
+              <div className="up-next-top">
+                <span className="air-time">{formatLocalTime(airTime)}</span>
+                <span className="mono ep-len">{formatTimecode(episode.durationSeconds)}</span>
+              </div>
+              <div className="up-next-title">{episode.title}</div>
+              <div className="up-next-foot">
+                <span className="mono">Tashio Ep {episode.index}</span>
+                <span className="open-hint">YouTube ↗</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+});
 
 export function App() {
   const [schedule, setSchedule] = useState<Schedule | null>(null);
@@ -16,11 +79,10 @@ export function App() {
 
   // Playback state
   const [muted, setMuted] = useState(true);
-  const [volume, setVolume] = useState(80);
+  const [volume, setVolume] = useState<number>(readStoredVolume);
   const [playerReady, setPlayerReady] = useState(false);
   const [showBumper, setShowBumper] = useState(false);
   const [showGuideModal, setShowGuideModal] = useState(false);
-  const [guideSearch, setGuideSearch] = useState('');
   const [pseudoFullscreen, setPseudoFullscreen] = useState(false);
 
   // Active video loaded in the player
@@ -29,21 +91,29 @@ export function App() {
   const [loadNonce, setLoadNonce] = useState<number>(0);
   const [playerSeconds, setPlayerSeconds] = useState<number>(0);
 
-  // Live clock tick (updates every second for UI readouts)
-  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  // Clock tick for Local Time & Up Next air times (updates every 15s + on episode transitions)
+  const [clockMs, setClockMs] = useState<number>(() => Date.now());
   const stageRef = useRef<HTMLDivElement | null>(null);
   const bumperTimerRef = useRef<number | null>(null);
+  const errorTimerRef = useRef<number | null>(null);
+  const consecutiveErrorsRef = useRef<number>(0);
+  const playerSecondsRef = useRef<number>(0);
+  playerSecondsRef.current = playerSeconds;
 
-  // Load schedule.json
+  // Load schedule.json and warm up YouTube IFrame API in parallel
   useEffect(() => {
+    void loadYouTubeIframeAPI();
+
     fetch('./schedule.json')
       .then((res) => {
         if (!res.ok) throw new Error(`Failed to load schedule (${res.status})`);
         return res.json() as Promise<Schedule>;
       })
       .then((data) => {
+        const now = Date.now();
         setSchedule(data);
-        const pos = getBroadcastPosition(data, Date.now());
+        setClockMs(now);
+        const pos = getBroadcastPosition(data, now);
         if (pos) {
           setActiveEpisodeIdx(pos.episodeArrayIndex);
           setActiveStartSeconds(pos.offsetSeconds);
@@ -55,16 +125,33 @@ export function App() {
       });
   }, []);
 
-  // Tick live clock
+  // Persist volume preference
   useEffect(() => {
-    const id = window.setInterval(() => setNowMs(Date.now()), 1000);
+    try {
+      window.localStorage.setItem(VOLUME_STORAGE_KEY, String(volume));
+    } catch {
+      // Ignore storage write errors
+    }
+  }, [volume]);
+
+  // Cleanup timers on unmount
+  useEffect(() => {
+    return () => {
+      if (bumperTimerRef.current) window.clearTimeout(bumperTimerRef.current);
+      if (errorTimerRef.current) window.clearTimeout(errorTimerRef.current);
+    };
+  }, []);
+
+  // Tick clock every 15s (displayed times are HH:MM)
+  useEffect(() => {
+    const id = window.setInterval(() => setClockMs(Date.now()), 15_000);
     return () => window.clearInterval(id);
   }, []);
 
   const broadcast: BroadcastPosition | null = useMemo(() => {
     if (!schedule) return null;
-    return getBroadcastPosition(schedule, nowMs, 8);
-  }, [schedule, nowMs]);
+    return getBroadcastPosition(schedule, clockMs, 8);
+  }, [schedule, clockMs]);
 
   const activeEpisode = schedule?.episodes[activeEpisodeIdx] ?? broadcast?.episode ?? null;
 
@@ -76,19 +163,98 @@ export function App() {
     }, 1100);
   }, []);
 
-  // Advance to next episode when current finishes or errors
+  // Snap playback to live broadcast schedule (used on tab wake / reconnect)
+  const resyncToLive = useCallback(
+    (forceReload = false) => {
+      if (!schedule || schedule.episodes.length === 0) return;
+      const now = Date.now();
+      setClockMs(now);
+      const pos = getBroadcastPosition(schedule, now);
+      if (!pos) return;
+
+      const episodeChanged = pos.episodeArrayIndex !== activeEpisodeIdx;
+      const drifted = Math.abs(pos.offsetSeconds - playerSecondsRef.current) > 12;
+
+      if (forceReload || episodeChanged || drifted) {
+        if (episodeChanged) triggerBumper();
+        setActiveEpisodeIdx(pos.episodeArrayIndex);
+        setActiveStartSeconds(pos.offsetSeconds);
+        setPlayerSeconds(pos.offsetSeconds);
+        setLoadNonce((n) => n + 1);
+      }
+    },
+    [schedule, activeEpisodeIdx, triggerBumper]
+  );
+
+  // Resync when returning from a background tab, mobile screen lock, or offline state
+  useEffect(() => {
+    if (!schedule) return;
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        resyncToLive(false);
+      }
+    };
+    const handleOnline = () => {
+      consecutiveErrorsRef.current = 0;
+      resyncToLive(true);
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    window.addEventListener('online', handleOnline);
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibility);
+      window.removeEventListener('online', handleOnline);
+    };
+  }, [schedule, resyncToLive]);
+
+  // Advance to next episode when current finishes
   const advanceEpisode = useCallback(() => {
     if (!schedule || schedule.episodes.length === 0) return;
+    if (errorTimerRef.current) {
+      window.clearTimeout(errorTimerRef.current);
+      errorTimerRef.current = null;
+    }
     triggerBumper();
     const nextIdx = (activeEpisodeIdx + 1) % schedule.episodes.length;
     setActiveEpisodeIdx(nextIdx);
     setActiveStartSeconds(0);
     setPlayerSeconds(0);
+    setClockMs(Date.now());
     setLoadNonce((n) => n + 1);
   }, [schedule, activeEpisodeIdx, triggerBumper]);
 
+  // Backoff on video errors so offline/outage conditions don't spin rapidly through episodes
+  const handleVideoError = useCallback(() => {
+    if (!schedule || schedule.episodes.length === 0) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      // Wait for the 'online' listener to resync
+      return;
+    }
+    consecutiveErrorsRef.current += 1;
+    const delayMs = Math.min(1000 * 2 ** (consecutiveErrorsRef.current - 1), 15_000);
+    if (errorTimerRef.current) window.clearTimeout(errorTimerRef.current);
+    errorTimerRef.current = window.setTimeout(() => {
+      errorTimerRef.current = null;
+      advanceEpisode();
+    }, delayMs);
+  }, [schedule, advanceEpisode]);
+
+  const handlePlayerReady = useCallback(() => {
+    setPlayerReady(true);
+  }, []);
+
+  const handleTimeUpdate = useCallback((seconds: number) => {
+    if (seconds > 0 && consecutiveErrorsRef.current > 0) {
+      consecutiveErrorsRef.current = 0;
+    }
+    setPlayerSeconds(seconds);
+  }, []);
+
   const handleTuneInAudio = useCallback(() => {
     setMuted(false);
+  }, []);
+
+  const handleCloseGuideModal = useCallback(() => {
+    setShowGuideModal(false);
   }, []);
 
   const handleToggleFullscreen = useCallback(() => {
@@ -143,18 +309,6 @@ export function App() {
     };
   }, [pseudoFullscreen]);
 
-  const filteredEpisodes = useMemo(() => {
-    if (!schedule) return [];
-    const q = guideSearch.trim().toLowerCase();
-    if (!q) return schedule.episodes;
-    return schedule.episodes.filter(
-      (ep) =>
-        ep.title.toLowerCase().includes(q) ||
-        String(ep.index).includes(q) ||
-        (ep.devlogNumber != null && String(ep.devlogNumber).includes(q))
-    );
-  }, [schedule, guideSearch]);
-
   if (loadError) {
     return (
       <div className="app-shell">
@@ -192,6 +346,9 @@ export function App() {
   const displayElapsed = Math.min(activeEpisode.durationSeconds, Math.max(0, Math.floor(playerSeconds)));
   const displayProgress = Math.min(100, (displayElapsed / activeEpisode.durationSeconds) * 100);
   const watchOnYouTubeUrl = getYouTubeUrl(activeEpisode.id, displayElapsed);
+  const activePublishedDate = activeEpisode.publishedAt
+    ? new Date(activeEpisode.publishedAt).toLocaleDateString()
+    : null;
 
   return (
     <div className="app-shell">
@@ -274,9 +431,9 @@ export function App() {
               muted={muted}
               volume={volume}
               onVideoEnded={advanceEpisode}
-              onVideoError={advanceEpisode}
-              onReady={() => setPlayerReady(true)}
-              onTimeUpdate={setPlayerSeconds}
+              onVideoError={handleVideoError}
+              onReady={handlePlayerReady}
+              onTimeUpdate={handleTimeUpdate}
             />
 
             {/* Strict cable shield: prevents pausing/scrubbing; clicking unmutes if muted */}
@@ -337,10 +494,10 @@ export function App() {
                 <span className="mono">
                   {formatTimecode(displayElapsed)} / {formatTimecode(activeEpisode.durationSeconds)}
                 </span>
-                {activeEpisode.publishedAt && (
+                {activePublishedDate && (
                   <>
                     <span className="dot-sep">•</span>
-                    <span>{new Date(activeEpisode.publishedAt).toLocaleDateString()}</span>
+                    <span>{activePublishedDate}</span>
                   </>
                 )}
               </div>
@@ -421,40 +578,7 @@ export function App() {
         </section>
 
         {/* Up Next TV Guide Strip */}
-        <section className="guide-section">
-          <div className="guide-header">
-            <h2>Up Next</h2>
-            <span className="mono guide-clock">Local Time: {formatLocalTime(new Date(nowMs))}</span>
-          </div>
-
-          {broadcast.upcoming.length === 0 ? (
-            <p className="glass-card guide-empty">
-              Only 1 episode loaded right now. Run <code>npm run sync</code> to pull all devlogs from YouTube.
-            </p>
-          ) : (
-            <div className="up-next-grid">
-              {broadcast.upcoming.map(({ episode, airTime }) => (
-                <a
-                  key={`${episode.id}-${airTime.getTime()}`}
-                  href={getYouTubeUrl(episode.id)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="glass-card up-next-card"
-                >
-                  <div className="up-next-top">
-                    <span className="air-time">{formatLocalTime(airTime)}</span>
-                    <span className="mono ep-len">{formatTimecode(episode.durationSeconds)}</span>
-                  </div>
-                  <div className="up-next-title">{episode.title}</div>
-                  <div className="up-next-foot">
-                    <span className="mono">Tashio Ep {episode.index}</span>
-                    <span className="open-hint">YouTube ↗</span>
-                  </div>
-                </a>
-              ))}
-            </div>
-          )}
-        </section>
+        <UpNextSection upcoming={broadcast.upcoming} clockMs={clockMs} />
       </main>
 
       {/* Footer matching tashio.dev */}
@@ -464,64 +588,11 @@ export function App() {
 
       {/* Full Schedule Modal */}
       {showGuideModal && (
-        <div className="modal-backdrop" onClick={() => setShowGuideModal(false)}>
-          <div className="glass-card modal-panel" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header">
-              <div>
-                <h2>Complete Devlog Lineup</h2>
-                <p className="modal-sub">
-                  {schedule.totalEpisodes} episodes • {formatTotalHours(schedule.totalDurationSeconds)} continuous loop
-                </p>
-              </div>
-              <button
-                type="button"
-                className="ghost-btn"
-                onClick={() => setShowGuideModal(false)}
-              >
-                Close
-              </button>
-            </div>
-
-            <div className="modal-search-wrap">
-              <input
-                type="search"
-                placeholder="Search devlogs by title or episode number..."
-                value={guideSearch}
-                onChange={(e) => setGuideSearch(e.target.value)}
-                className="modal-search"
-              />
-            </div>
-
-            <div className="modal-list">
-              {filteredEpisodes.map((ep) => {
-                const isPlaying = ep.id === activeEpisode.id;
-                return (
-                  <div key={ep.id} className={`guide-row ${isPlaying ? 'is-playing' : ''}`}>
-                    <span className="mono row-num">Ep {ep.index}</span>
-                    <div className="row-main">
-                      <div className="row-title">
-                        {isPlaying && <span className="row-playing-tag">PLAYING</span>}
-                        {ep.title}
-                      </div>
-                      <div className="row-meta mono">
-                        Tashio Ep {ep.index} • {formatTimecode(ep.durationSeconds)}
-                        {ep.publishedAt ? ` • ${new Date(ep.publishedAt).toLocaleDateString()}` : ''}
-                      </div>
-                    </div>
-                    <a
-                      href={getYouTubeUrl(ep.id)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="row-yt-link"
-                    >
-                      YouTube ↗
-                    </a>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
+        <GuideModal
+          schedule={schedule}
+          activeEpisodeId={activeEpisode.id}
+          onClose={handleCloseGuideModal}
+        />
       )}
     </div>
   );

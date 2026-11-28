@@ -41,7 +41,7 @@ export interface YTPlayerInstance {
 
 let ytApiPromise: Promise<void> | null = null;
 
-function loadYouTubeIframeAPI(): Promise<void> {
+export function loadYouTubeIframeAPI(): Promise<void> {
   if (window.YT?.Player) {
     return Promise.resolve();
   }
@@ -95,15 +95,19 @@ export function YouTubePlayer({
   const isReadyRef = useRef(false);
   const [apiLoaded, setApiLoaded] = useState(false);
 
-  // Keep latest callbacks in refs to avoid recreating the YT player
+  // Keep latest callbacks & audio settings in refs to avoid recreating the YT player
   const endedRef = useRef(onVideoEnded);
   const errorRef = useRef(onVideoError);
   const readyRef = useRef(onReady);
   const timeUpdateRef = useRef(onTimeUpdate);
+  const mutedRef = useRef(muted);
+  const volumeRef = useRef(volume);
   endedRef.current = onVideoEnded;
   errorRef.current = onVideoError;
   readyRef.current = onReady;
   timeUpdateRef.current = onTimeUpdate;
+  mutedRef.current = muted;
+  volumeRef.current = volume;
 
   // Initial creation
   useEffect(() => {
@@ -135,8 +139,8 @@ export function YouTubePlayer({
         events: {
           onReady: (event) => {
             isReadyRef.current = true;
-            event.target.setVolume(volume);
-            if (muted) {
+            event.target.setVolume(volumeRef.current);
+            if (mutedRef.current) {
               event.target.mute();
             } else {
               event.target.unMute();
@@ -193,14 +197,19 @@ export function YouTubePlayer({
     }
   }, [muted, volume]);
 
-  // Report current playback time once per second for "Watch on YouTube at current timestamp"
+  // Report current playback time once per second (only when integer second changes)
+  const lastReportedSecRef = useRef<number>(-1);
   useEffect(() => {
     if (!apiLoaded) return;
     const id = window.setInterval(() => {
       if (isReadyRef.current && playerRef.current) {
         const t = playerRef.current.getCurrentTime?.();
         if (typeof t === 'number' && !Number.isNaN(t)) {
-          timeUpdateRef.current?.(t);
+          const floored = Math.floor(t);
+          if (floored !== lastReportedSecRef.current) {
+            lastReportedSecRef.current = floored;
+            timeUpdateRef.current?.(floored);
+          }
         }
       }
     }, 1000);

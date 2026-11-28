@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import zlib from 'node:zlib';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 3000);
@@ -23,12 +24,102 @@ const MIME_TYPES = {
   '.woff2': 'font/woff2',
 };
 
-function getLiveSchedulePath() {
+const COMPRESSIBLE_EXTS = new Set(['.html', '.js', '.css', '.json', '.svg', '.webmanifest']);
+const LONG_CACHE_EXTS = new Set(['.webp', '.png', '.ico', '.svg', '.woff2']);
+
+async function getLiveSchedulePath() {
+  if (DATA_DIR) {
+    const persisted = path.join(DATA_DIR, 'schedule.json');
+    try {
+      await fs.promises.access(persisted);
+      return persisted;
+    } catch {
+      // Fall back to bundled schedule.json
+    }
+  }
+  return path.join(DIST_DIR, 'schedule.json');
+}
+
+function getLiveSchedulePathSync() {
   if (DATA_DIR) {
     const persisted = path.join(DATA_DIR, 'schedule.json');
     if (fs.existsSync(persisted)) return persisted;
   }
   return path.join(DIST_DIR, 'schedule.json');
+}
+
+function makeEtag(stat) {
+  return `W/"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
+}
+
+function pickEncoding(req, ext) {
+  if (!COMPRESSIBLE_EXTS.has(ext)) return null;
+  const accept = String(req.headers['accept-encoding'] || '');
+  if (/\bbr\b/i.test(accept)) return 'br';
+  if (/\bgzip\b/i.test(accept)) return 'gzip';
+  return null;
+}
+
+async function serveFile(req, res, filePath, cacheControl) {
+  let stat;
+  try {
+    stat = await fs.promises.stat(filePath);
+    if (!stat.isFile()) {
+      res.writeHead(404);
+      res.end('Not Found');
+      return;
+    }
+  } catch {
+    res.writeHead(404);
+    res.end('Not Found');
+    return;
+  }
+
+  const ext = path.extname(filePath);
+  const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+  const etag = makeEtag(stat);
+  const encoding = pickEncoding(req, ext);
+
+  const headers = {
+    'Content-Type': contentType,
+    'Cache-Control': cacheControl,
+    ETag: etag,
+  };
+  if (COMPRESSIBLE_EXTS.has(ext)) {
+    headers.Vary = 'Accept-Encoding';
+  }
+
+  if (req.headers['if-none-match'] === etag) {
+    res.writeHead(304, headers);
+    res.end();
+    return;
+  }
+
+  if (encoding) {
+    headers['Content-Encoding'] = encoding;
+  } else {
+    headers['Content-Length'] = stat.size;
+  }
+
+  res.writeHead(200, headers);
+  if (req.method === 'HEAD') {
+    res.end();
+    return;
+  }
+
+  const stream = fs.createReadStream(filePath);
+  stream.on('error', () => {
+    if (!res.headersSent) res.writeHead(500);
+    res.end();
+  });
+
+  if (encoding === 'br') {
+    stream.pipe(zlib.createBrotliCompress()).pipe(res);
+  } else if (encoding === 'gzip') {
+    stream.pipe(zlib.createGzip()).pipe(res);
+  } else {
+    stream.pipe(res);
+  }
 }
 
 // Seed DATA_DIR/schedule.json from bundled dist/schedule.json on first boot
@@ -66,7 +157,7 @@ function maybeSyncOnStartup() {
     return;
   }
   try {
-    const current = JSON.parse(fs.readFileSync(getLiveSchedulePath(), 'utf8'));
+    const current = JSON.parse(fs.readFileSync(getLiveSchedulePathSync(), 'utf8'));
     const ageHours = (Date.now() - Date.parse(current.updatedAt || 0)) / 36e5;
     if ((current.totalEpisodes || 0) <= 1 || Number.isNaN(ageHours) || ageHours >= SYNC_INTERVAL_HOURS) {
       runBackgroundSync();
@@ -76,7 +167,7 @@ function maybeSyncOnStartup() {
   }
 }
 
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
 
   // Kamal healthcheck endpoint
@@ -86,37 +177,37 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // Always serve the freshest schedule.json without aggressive caching
+  // Always revalidate schedule.json (fast 304 via ETag when unchanged)
   if (urlPath === '/schedule.json') {
-    const schedPath = getLiveSchedulePath();
-    if (!fs.existsSync(schedPath)) {
-      res.writeHead(404);
-      res.end('Not Found');
-      return;
-    }
-    res.writeHead(200, {
-      'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'no-cache, max-age=0',
-    });
-    fs.createReadStream(schedPath).pipe(res);
+    const schedPath = await getLiveSchedulePath();
+    await serveFile(req, res, schedPath, 'no-cache');
     return;
   }
 
   // Serve static files from dist/
   const safePath = path.normalize(urlPath).replace(/^(\.\.[/\\])+/, '');
   let filePath = path.join(DIST_DIR, safePath === '/' ? 'index.html' : safePath);
-  if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+  let isFallbackIndex = false;
+  try {
+    const stat = await fs.promises.stat(filePath);
+    if (stat.isDirectory()) {
+      filePath = path.join(DIST_DIR, 'index.html');
+      isFallbackIndex = true;
+    }
+  } catch {
     filePath = path.join(DIST_DIR, 'index.html');
+    isFallbackIndex = true;
   }
 
   const ext = path.extname(filePath);
-  const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-  const cacheControl = safePath.startsWith('/assets/')
-    ? 'public, max-age=31536000, immutable'
-    : 'no-cache';
+  let cacheControl = 'no-cache';
+  if (!isFallbackIndex && safePath.startsWith('/assets/')) {
+    cacheControl = 'public, max-age=31536000, immutable';
+  } else if (!isFallbackIndex && LONG_CACHE_EXTS.has(ext)) {
+    cacheControl = 'public, max-age=604800';
+  }
 
-  res.writeHead(200, { 'Content-Type': contentType, 'Cache-Control': cacheControl });
-  fs.createReadStream(filePath).pipe(res);
+  await serveFile(req, res, filePath, cacheControl);
 });
 
 server.listen(PORT, '0.0.0.0', () => {
