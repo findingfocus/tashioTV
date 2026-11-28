@@ -433,33 +433,25 @@ export function App() {
             </p>
           ) : (
             <div className="up-next-grid">
-              {broadcast.upcoming.map(({ episode, airTime }) => {
-                const nextDevlog =
-                  episode.devlogNumber != null
-                    ? String(episode.devlogNumber)
-                    : extractDevlogNumber(episode.title);
-                return (
-                  <a
-                    key={`${episode.id}-${airTime.getTime()}`}
-                    href={getYouTubeUrl(episode.id)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="glass-card up-next-card"
-                  >
-                    <div className="up-next-top">
-                      <span className="air-time">{formatLocalTime(airTime)}</span>
-                      <span className="mono ep-len">{formatTimecode(episode.durationSeconds)}</span>
-                    </div>
-                    <div className="up-next-title">{episode.title}</div>
-                    <div className="up-next-foot">
-                      <span className="mono">
-                        {nextDevlog ? `Devlog #${nextDevlog} • ` : ''}Ep {episode.index}
-                      </span>
-                      <span className="open-hint">YouTube ↗</span>
-                    </div>
-                  </a>
-                );
-              })}
+              {broadcast.upcoming.map(({ episode, airTime }) => (
+                <a
+                  key={`${episode.id}-${airTime.getTime()}`}
+                  href={getYouTubeUrl(episode.id)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-card up-next-card"
+                >
+                  <div className="up-next-top">
+                    <span className="air-time">{formatLocalTime(airTime)}</span>
+                    <span className="mono ep-len">{formatTimecode(episode.durationSeconds)}</span>
+                  </div>
+                  <div className="up-next-title">{episode.title}</div>
+                  <div className="up-next-foot">
+                    <span className="mono">Tashio Ep {episode.index}</span>
+                    <span className="open-hint">YouTube ↗</span>
+                  </div>
+                </a>
+              ))}
             </div>
           )}
         </section>
@@ -503,10 +495,6 @@ export function App() {
             <div className="modal-list">
               {filteredEpisodes.map((ep) => {
                 const isPlaying = ep.id === activeEpisode.id;
-                const rowDevlog =
-                  ep.devlogNumber != null
-                    ? String(ep.devlogNumber)
-                    : extractDevlogNumber(ep.title);
                 return (
                   <div key={ep.id} className={`guide-row ${isPlaying ? 'is-playing' : ''}`}>
                     <span className="mono row-num">Ep {ep.index}</span>
@@ -516,8 +504,7 @@ export function App() {
                         {ep.title}
                       </div>
                       <div className="row-meta mono">
-                        {rowDevlog ? `Devlog #${rowDevlog} • ` : ''}
-                        {formatTimecode(ep.durationSeconds)}
+                        Tashio Ep {ep.index} • {formatTimecode(ep.durationSeconds)}
                         {ep.publishedAt ? ` • ${new Date(ep.publishedAt).toLocaleDateString()}` : ''}
                       </div>
                     </div>
