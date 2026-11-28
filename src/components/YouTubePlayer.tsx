@@ -73,7 +73,6 @@ interface YouTubePlayerProps {
   loadNonce: number;
   muted: boolean;
   volume: number;
-  nativeMobileControls?: boolean;
   onVideoEnded: () => void;
   onVideoError: () => void;
   onReady?: () => void;
@@ -86,7 +85,6 @@ export function YouTubePlayer({
   loadNonce,
   muted,
   volume,
-  nativeMobileControls = false,
   onVideoEnded,
   onVideoError,
   onReady,
@@ -124,9 +122,9 @@ export function YouTubePlayer({
         playerVars: {
           autoplay: 1,
           mute: 1,
-          controls: nativeMobileControls ? 1 : 0,
-          disablekb: nativeMobileControls ? 0 : 1,
-          fs: nativeMobileControls ? 1 : 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
           modestbranding: 1,
           rel: 0,
           iv_load_policy: 3,
