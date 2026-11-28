@@ -21,6 +21,7 @@ export function App() {
   const [showBumper, setShowBumper] = useState(false);
   const [showGuideModal, setShowGuideModal] = useState(false);
   const [guideSearch, setGuideSearch] = useState('');
+  const [pseudoFullscreen, setPseudoFullscreen] = useState(false);
 
   // Active video loaded in the player
   const [activeEpisodeIdx, setActiveEpisodeIdx] = useState<number>(0);
@@ -91,14 +92,56 @@ export function App() {
   }, []);
 
   const handleToggleFullscreen = useCallback(() => {
-    const el = stageRef.current;
+    const el = stageRef.current as (HTMLDivElement & {
+      webkitRequestFullscreen?: () => Promise<void> | void;
+    }) | null;
     if (!el) return;
-    if (document.fullscreenElement) {
-      document.exitFullscreen().catch(() => {});
-    } else {
-      el.requestFullscreen().catch(() => {});
+
+    const doc = document as Document & {
+      webkitFullscreenElement?: Element | null;
+      webkitExitFullscreen?: () => Promise<void> | void;
+    };
+
+    if (doc.fullscreenElement || doc.webkitFullscreenElement) {
+      (doc.exitFullscreen?.() ?? doc.webkitExitFullscreen?.());
+      return;
     }
-  }, []);
+
+    if (pseudoFullscreen) {
+      setPseudoFullscreen(false);
+      return;
+    }
+
+    // Try native Fullscreen API (Desktop + Android); fall back to viewport fullscreen on iOS Safari
+    const req = el.requestFullscreen ?? el.webkitRequestFullscreen;
+    if (typeof req === 'function') {
+      try {
+        const result = req.call(el);
+        if (result && typeof (result as Promise<void>).catch === 'function') {
+          (result as Promise<void>).catch(() => setPseudoFullscreen(true));
+        }
+      } catch {
+        setPseudoFullscreen(true);
+      }
+    } else {
+      setPseudoFullscreen(true);
+    }
+  }, [pseudoFullscreen]);
+
+  // Lock body scroll & support Escape key when in mobile pseudo-fullscreen
+  useEffect(() => {
+    if (!pseudoFullscreen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPseudoFullscreen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [pseudoFullscreen]);
 
   const filteredEpisodes = useMemo(() => {
     if (!schedule) return [];
@@ -217,8 +260,8 @@ export function App() {
 
       {/* Main Broadcast Stage */}
       <main className="main-content">
-        <section className="glass-card tv-section">
-          <div className="tv-stage" ref={stageRef}>
+        <section className={`glass-card tv-section ${pseudoFullscreen ? 'has-pseudo-fullscreen' : ''}`}>
+          <div className={`tv-stage ${pseudoFullscreen ? 'is-pseudo-fullscreen' : ''}`} ref={stageRef}>
             <YouTubePlayer
               videoId={activeEpisode.id}
               startSeconds={activeStartSeconds}
@@ -239,6 +282,18 @@ export function App() {
               }}
               title={muted ? 'Click to unmute TashioTV' : 'TashioTV 24/7 Devlog Broadcast'}
             />
+
+            {/* Exit button for mobile pseudo-fullscreen */}
+            {pseudoFullscreen && (
+              <button
+                type="button"
+                className="exit-fs-btn"
+                onClick={() => setPseudoFullscreen(false)}
+                aria-label="Exit fullscreen"
+              >
+                ✕ Exit
+              </button>
+            )}
 
             {/* Subtle episode bug in top-right */}
             <div className="osd-bug" aria-hidden="true">
@@ -331,17 +386,18 @@ export function App() {
 
               <button
                 type="button"
-                className="icon-btn"
+                className="ghost-btn"
                 onClick={handleToggleFullscreen}
                 aria-label="Toggle fullscreen"
                 title="Fullscreen"
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <polyline points="15 3 21 3 21 9" />
                   <polyline points="9 21 3 21 3 15" />
                   <line x1="21" y1="3" x2="14" y2="10" />
                   <line x1="3" y1="21" x2="10" y2="14" />
                 </svg>
+                Fullscreen
               </button>
 
               <a
