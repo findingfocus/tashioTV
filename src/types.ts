@@ -1,5 +1,6 @@
 export interface Episode {
   index: number;
+  devlogNumber?: number | null;
   id: string;
   title: string;
   publishedAt: string | null;

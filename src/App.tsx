@@ -148,7 +148,10 @@ export function App() {
     const q = guideSearch.trim().toLowerCase();
     if (!q) return schedule.episodes;
     return schedule.episodes.filter(
-      (ep) => ep.title.toLowerCase().includes(q) || String(ep.index).includes(q)
+      (ep) =>
+        ep.title.toLowerCase().includes(q) ||
+        String(ep.index).includes(q) ||
+        (ep.devlogNumber != null && String(ep.devlogNumber).includes(q))
     );
   }, [schedule, guideSearch]);
 
@@ -183,7 +186,9 @@ export function App() {
     );
   }
 
-  const devlogNum = extractDevlogNumber(activeEpisode.title);
+  const devlogNum = activeEpisode.devlogNumber != null
+    ? String(activeEpisode.devlogNumber)
+    : extractDevlogNumber(activeEpisode.title);
   const displayElapsed = Math.min(activeEpisode.durationSeconds, Math.max(0, Math.floor(playerSeconds)));
   const displayProgress = Math.min(100, (displayElapsed / activeEpisode.durationSeconds) * 100);
   const watchOnYouTubeUrl = getYouTubeUrl(activeEpisode.id, displayElapsed);
@@ -301,16 +306,14 @@ export function App() {
               <span className="osd-secondary">TASHIO EP {activeEpisode.index}</span>
             </div>
 
-            {/* Transition Bumper / Tuning Overlay */}
+            {/* Transition Bumper / Loading Overlay */}
             {(showBumper || !playerReady) && (
               <div className="bumper-overlay">
                 <div className="bumper-card">
                   <div className="bumper-eyebrow">
-                    {devlogNum ? `DEVLOG #${devlogNum} • ` : ''}TASHIO EPISODE {activeEpisode.index} OF{' '}
-                    {schedule.totalEpisodes}
+                    {devlogNum ? `DEVLOG #${devlogNum}` : `EPISODE ${activeEpisode.index}`}
                   </div>
                   <div className="bumper-title">{activeEpisode.title}</div>
-                  <div className="bumper-sub">TashioTV • 24/7 Game Dev Archive</div>
                 </div>
               </div>
             )}
@@ -431,7 +434,10 @@ export function App() {
           ) : (
             <div className="up-next-grid">
               {broadcast.upcoming.map(({ episode, airTime }) => {
-                const nextDevlog = extractDevlogNumber(episode.title);
+                const nextDevlog =
+                  episode.devlogNumber != null
+                    ? String(episode.devlogNumber)
+                    : extractDevlogNumber(episode.title);
                 return (
                   <a
                     key={`${episode.id}-${airTime.getTime()}`}
@@ -497,7 +503,10 @@ export function App() {
             <div className="modal-list">
               {filteredEpisodes.map((ep) => {
                 const isPlaying = ep.id === activeEpisode.id;
-                const rowDevlog = extractDevlogNumber(ep.title);
+                const rowDevlog =
+                  ep.devlogNumber != null
+                    ? String(ep.devlogNumber)
+                    : extractDevlogNumber(ep.title);
                 return (
                   <div key={ep.id} className={`guide-row ${isPlaying ? 'is-playing' : ''}`}>
                     <span className="mono row-num">Ep {ep.index}</span>

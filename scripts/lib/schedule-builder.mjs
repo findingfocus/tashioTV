@@ -15,6 +15,24 @@ export function parseIsoDuration(iso) {
 }
 
 /**
+ * Extracts the YouTube devlog number from a video's title or description.
+ * Supports formats like:
+ *   "Lua Programming Devlog #305: ..."
+ *   "Lua Programming Devlog Episode 733 - ..."
+ */
+export function extractDevlogNumber(video) {
+  const title = video.title || '';
+  const titleMatch = title.match(/devlog\s+(?:episode\s+)?#?(\d+)/i) || title.match(/#(\d+)/);
+  if (titleMatch) return Number(titleMatch[1]);
+
+  const desc = video.description || '';
+  const descMatch = desc.match(/devlog\s+(?:episode\s+)?#?(\d+)/i);
+  if (descMatch) return Number(descMatch[1]);
+
+  return null;
+}
+
+/**
  * Filters candidate videos starting from config.startVideoId and builds
  * a deterministic broadcast schedule while preserving live playback continuity.
  */
@@ -41,7 +59,7 @@ export function buildSchedule({ candidates, config, existingSchedule }) {
     eligible = anchorIdx >= 0 ? candidates.slice(anchorIdx) : [...candidates];
   }
 
-  // Sort chronologically oldest -> newest
+  // Sort chronologically oldest -> newest first
   eligible.sort((a, b) => {
     if (a.publishedAt && b.publishedAt) {
       const diff = Date.parse(a.publishedAt) - Date.parse(b.publishedAt);
@@ -51,6 +69,32 @@ export function buildSchedule({ candidates, config, existingSchedule }) {
     if (b.id === config.startVideoId) return 1;
     return 0;
   });
+
+  // Within any contiguous run of numbered devlogs (from title or description),
+  // sort by devlog number (with publishedAt as tiebreaker) so out-of-order uploads
+  // play in proper sequence while keeping any unnumbered episodes in their chronological slot.
+  let runStart = 0;
+  while (runStart < eligible.length) {
+    if (extractDevlogNumber(eligible[runStart]) === null) {
+      runStart++;
+      continue;
+    }
+    let runEnd = runStart;
+    while (runEnd < eligible.length && extractDevlogNumber(eligible[runEnd]) !== null) {
+      runEnd++;
+    }
+    const slice = eligible.slice(runStart, runEnd);
+    slice.sort((a, b) => {
+      const diff = extractDevlogNumber(a) - extractDevlogNumber(b);
+      if (diff !== 0) return diff;
+      if (a.publishedAt && b.publishedAt) {
+        return Date.parse(a.publishedAt) - Date.parse(b.publishedAt);
+      }
+      return 0;
+    });
+    eligible.splice(runStart, runEnd - runStart, ...slice);
+    runStart = runEnd;
+  }
 
   const kept = [];
   const skipped = [];
@@ -106,6 +150,7 @@ export function buildSchedule({ candidates, config, existingSchedule }) {
   const episodes = kept.map((v, idx) => {
     const ep = {
       index: idx + 1,
+      devlogNumber: extractDevlogNumber(v),
       id: v.id,
       title: v.title,
       publishedAt: v.publishedAt || null,
