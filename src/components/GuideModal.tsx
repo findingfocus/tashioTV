@@ -1,28 +1,33 @@
 import { memo, useEffect, useMemo, useState } from 'react';
 import { formatCompactCount, formatTimecode, formatTotalHours, getYouTubeUrl } from '../lib/broadcast';
-import type { Schedule } from '../types';
+import type { Episode, Schedule } from '../types';
 
 interface GuideModalProps {
   schedule: Schedule;
   activeEpisodeId: string;
+  isChildModalOpen?: boolean;
+  onSelectEpisode: (episode: Episode) => void;
   onClose: () => void;
 }
 
 export const GuideModal = memo(function GuideModal({
   schedule,
   activeEpisodeId,
+  isChildModalOpen = false,
+  onSelectEpisode,
   onClose,
 }: GuideModalProps) {
   const [guideSearch, setGuideSearch] = useState('');
 
-  // Close on Escape
+  // Close on Escape (only when no episode detail modal is stacked on top)
   useEffect(() => {
+    if (isChildModalOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onClose]);
+  }, [onClose, isChildModalOpen]);
 
   // Pre-format dates and lowercase search fields once per schedule
   const preparedEpisodes = useMemo(() => {
@@ -54,7 +59,7 @@ export const GuideModal = memo(function GuideModal({
       <div className="glass-card modal-panel" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <div>
-            <h2>Complete Devlog Lineup</h2>
+            <h2>Tashio Tempo Archive</h2>
             <p className="modal-sub">
               {schedule.totalEpisodes} episodes • {formatTotalHours(schedule.totalDurationSeconds)} continuous loop
             </p>
@@ -78,7 +83,19 @@ export const GuideModal = memo(function GuideModal({
           {filteredEpisodes.map(({ ep, durationText, viewsText, publishedDate, youtubeUrl }) => {
             const isPlaying = ep.id === activeEpisodeId;
             return (
-              <div key={ep.id} className={`guide-row ${isPlaying ? 'is-playing' : ''}`}>
+              <div
+                key={ep.id}
+                role="button"
+                tabIndex={0}
+                onClick={() => onSelectEpisode(ep)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onSelectEpisode(ep);
+                  }
+                }}
+                className={`guide-row ${isPlaying ? 'is-playing' : ''}`}
+              >
                 <span className="mono row-num">Ep {ep.index}</span>
                 <div className="row-main">
                   <div className="row-title">
@@ -95,6 +112,7 @@ export const GuideModal = memo(function GuideModal({
                   href={youtubeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
                   className="row-yt-link"
                 >
                   YouTube ↗

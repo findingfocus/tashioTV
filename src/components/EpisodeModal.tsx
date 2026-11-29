@@ -1,6 +1,6 @@
 import { Fragment, memo, useEffect, useState } from 'react';
 import { formatLocalTime, formatTimecode, getYouTubeUrl } from '../lib/broadcast';
-import type { UpcomingEpisode } from '../types';
+import type { Episode } from '../types';
 
 type DescriptionsMap = Record<string, string>;
 
@@ -68,13 +68,20 @@ function renderLinkedText(text: string) {
   });
 }
 
+export interface EpisodeModalTarget {
+  episode: Episode;
+  airTime?: Date;
+  isLive?: boolean;
+  startSeconds?: number;
+}
+
 interface EpisodeModalProps {
-  item: UpcomingEpisode;
+  item: EpisodeModalTarget;
   onClose: () => void;
 }
 
 export const EpisodeModal = memo(function EpisodeModal({ item, onClose }: EpisodeModalProps) {
-  const { episode, airTime } = item;
+  const { episode, airTime, isLive, startSeconds } = item;
   const [description, setDescription] = useState<string | null>(
     () => (descriptionsCache ? (descriptionsCache[episode.id] ?? '') : null)
   );
@@ -104,7 +111,7 @@ export const EpisodeModal = memo(function EpisodeModal({ item, onClose }: Episod
     : null;
 
   return (
-    <div className="modal-backdrop" onClick={onClose}>
+    <div className="modal-backdrop ep-modal-backdrop" onClick={onClose}>
       <div
         className="glass-card modal-panel ep-modal-panel"
         role="dialog"
@@ -115,8 +122,12 @@ export const EpisodeModal = memo(function EpisodeModal({ item, onClose }: Episod
         <div className="modal-header">
           <div className="ep-modal-heading">
             <div className="ep-modal-kicker mono">
-              <span className="kicker-highlight">Airs {formatLocalTime(airTime)}</span>
-              <span className="dot-sep">•</span>
+              {isLive ? (
+                <span className="kicker-highlight">NOW PLAYING</span>
+              ) : airTime ? (
+                <span className="kicker-highlight">Airs {formatLocalTime(airTime)}</span>
+              ) : null}
+              {(isLive || airTime) && <span className="dot-sep">•</span>}
               <span>Tashio Ep {episode.index}</span>
               <span className="dot-sep">•</span>
               <span>{formatTimecode(episode.durationSeconds)}</span>
@@ -152,7 +163,7 @@ export const EpisodeModal = memo(function EpisodeModal({ item, onClose }: Episod
 
         <div className="ep-modal-footer">
           <a
-            href={getYouTubeUrl(episode.id)}
+            href={getYouTubeUrl(episode.id, startSeconds)}
             target="_blank"
             rel="noopener noreferrer"
             className="yt-link-btn"

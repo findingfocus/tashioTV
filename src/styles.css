@@ -288,6 +288,14 @@ body,
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.exit-fs-btn.is-visible {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .yt-iframe-host,
@@ -326,8 +334,26 @@ body,
   border: 1px solid rgba(147, 197, 253, 0.25);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.72rem;
-  pointer-events: none;
+  cursor: pointer;
   opacity: 0.85;
+  transition: opacity 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.osd-bug:hover {
+  opacity: 1;
+  border-color: rgba(147, 197, 253, 0.55);
+  background: rgba(30, 58, 138, 0.72);
+}
+
+.tv-stage.is-fullscreen .osd-bug {
+  pointer-events: none;
+  cursor: default;
+}
+
+.tv-stage.is-fullscreen .osd-bug:hover {
+  opacity: 0.85;
+  border-color: rgba(147, 197, 253, 0.25);
+  background: rgba(26, 15, 46, 0.65);
 }
 
 .osd-primary {
@@ -665,6 +691,60 @@ body,
   opacity: 0.85;
 }
 
+/* Social Links Bar matching tashio.dev */
+.social-bar {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 16px 6px;
+}
+
+.social-bar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 380px;
+  padding: 12px 0 8px 20px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-icon {
+  width: 64px;
+  height: 64px;
+  fill: #ffffff;
+  transition: fill 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.social-link:hover .social-icon {
+  transform: scale(1.2);
+}
+
+.social-youtube:hover .social-icon {
+  fill: #ff0000;
+}
+
+.social-github:hover .social-icon {
+  fill: #6cc644;
+}
+
+.social-twitch:hover .social-icon {
+  fill: #9146ff;
+}
+
+.social-steam:hover .social-icon {
+  fill: #0087b4;
+}
+
 /* Footer matching tashio.dev */
 .site-footer {
   position: relative;
@@ -680,22 +760,11 @@ body,
   margin: 0;
 }
 
-.footer-link {
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-.footer-link:hover {
-  color: var(--header-color);
-  text-decoration: underline;
-}
-
 /* Modal */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: 150;
   background: rgba(15, 8, 30, 0.78);
   backdrop-filter: blur(6px);
   display: flex;
@@ -765,6 +834,7 @@ body,
   gap: 12px;
   padding: 10px 12px;
   border-radius: 10px;
+  cursor: pointer;
 }
 
 .guide-row:hover {
@@ -826,6 +896,10 @@ body,
 }
 
 /* Episode Preview Modal */
+.ep-modal-backdrop {
+  z-index: 160;
+}
+
 .ep-modal-panel {
   max-width: 560px;
   max-height: 78vh;

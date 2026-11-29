@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { EpisodeModal, loadDescriptions } from './components/EpisodeModal';
+import { EpisodeModal, loadDescriptions, type EpisodeModalTarget } from './components/EpisodeModal';
 import { GuideModal } from './components/GuideModal';
 import { loadYouTubeIframeAPI, YouTubePlayer } from './components/YouTubePlayer';
 import {
@@ -10,7 +10,7 @@ import {
   getBroadcastPosition,
   getYouTubeUrl,
 } from './lib/broadcast';
-import type { BroadcastPosition, Schedule, UpcomingEpisode } from './types';
+import type { BroadcastPosition, Episode, Schedule, UpcomingEpisode } from './types';
 
 const VOLUME_STORAGE_KEY = 'tashiotv.volume';
 
@@ -92,8 +92,10 @@ export function App() {
   const [showLogoShield, setShowLogoShield] = useState(true);
   const [showBumper, setShowBumper] = useState(false);
   const [showGuideModal, setShowGuideModal] = useState(false);
-  const [selectedUpcoming, setSelectedUpcoming] = useState<UpcomingEpisode | null>(null);
+  const [selectedModalEpisode, setSelectedModalEpisode] = useState<EpisodeModalTarget | null>(null);
   const [pseudoFullscreen, setPseudoFullscreen] = useState(false);
+  const [nativeFullscreen, setNativeFullscreen] = useState(false);
+  const [exitBtnVisible, setExitBtnVisible] = useState(true);
 
   // Active video loaded in the player
   const [activeEpisodeIdx, setActiveEpisodeIdx] = useState<number>(0);
@@ -106,6 +108,7 @@ export function App() {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const bumperTimerRef = useRef<number | null>(null);
   const logoShieldTimerRef = useRef<number | null>(null);
+  const exitBtnTimerRef = useRef<number | null>(null);
   const errorTimerRef = useRef<number | null>(null);
   const consecutiveErrorsRef = useRef<number>(0);
   const playerSecondsRef = useRef<number>(0);
@@ -150,6 +153,7 @@ export function App() {
     return () => {
       if (bumperTimerRef.current) window.clearTimeout(bumperTimerRef.current);
       if (logoShieldTimerRef.current) window.clearTimeout(logoShieldTimerRef.current);
+      if (exitBtnTimerRef.current) window.clearTimeout(exitBtnTimerRef.current);
       if (errorTimerRef.current) window.clearTimeout(errorTimerRef.current);
     };
   }, []);
@@ -281,7 +285,27 @@ export function App() {
   }, []);
 
   const handleCloseEpisodeModal = useCallback(() => {
-    setSelectedUpcoming(null);
+    setSelectedModalEpisode(null);
+  }, []);
+
+  const handleSelectGuideEpisode = useCallback(
+    (episode: Episode) => {
+      const isLive = activeEpisode?.id === episode.id;
+      setSelectedModalEpisode({
+        episode,
+        isLive,
+        startSeconds: isLive ? Math.floor(playerSecondsRef.current) : undefined,
+      });
+    },
+    [activeEpisode?.id]
+  );
+
+  const showExitBtnTemporarily = useCallback(() => {
+    if (exitBtnTimerRef.current) window.clearTimeout(exitBtnTimerRef.current);
+    setExitBtnVisible(true);
+    exitBtnTimerRef.current = window.setTimeout(() => {
+      setExitBtnVisible(false);
+    }, 2500);
   }, []);
 
   const handleToggleFullscreen = useCallback(() => {
@@ -338,11 +362,13 @@ export function App() {
     }
   }, [pseudoFullscreen]);
 
-  // Unlock screen orientation if user exits native fullscreen via back gesture / Escape
+  // Track native fullscreen state & unlock orientation on exit
   useEffect(() => {
     const onFullscreenChange = () => {
       const doc = document as Document & { webkitFullscreenElement?: Element | null };
-      if (!doc.fullscreenElement && !doc.webkitFullscreenElement) {
+      const active = Boolean(doc.fullscreenElement || doc.webkitFullscreenElement);
+      setNativeFullscreen(active);
+      if (!active) {
         try {
           (screen.orientation as (ScreenOrientation & { unlock?: () => void }) | undefined)?.unlock?.();
         } catch {
@@ -358,9 +384,14 @@ export function App() {
     };
   }, []);
 
-  // Lock body scroll & support Escape key when in mobile pseudo-fullscreen
+  // Lock body scroll, auto-hide Exit button, & support Escape key when in mobile pseudo-fullscreen
   useEffect(() => {
-    if (!pseudoFullscreen) return;
+    if (!pseudoFullscreen) {
+      if (exitBtnTimerRef.current) window.clearTimeout(exitBtnTimerRef.current);
+      setExitBtnVisible(true);
+      return;
+    }
+    showExitBtnTemporarily();
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
@@ -371,7 +402,7 @@ export function App() {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [pseudoFullscreen]);
+  }, [pseudoFullscreen, showExitBtnTemporarily]);
 
   if (loadError) {
     return (
@@ -391,6 +422,7 @@ export function App() {
   }
 
   const isLoaded = Boolean(schedule && activeEpisode && broadcast);
+  const isAnyFullscreen = pseudoFullscreen || nativeFullscreen;
   const devlogNum = activeEpisode
     ? activeEpisode.devlogNumber != null
       ? String(activeEpisode.devlogNumber)
@@ -482,15 +514,6 @@ export function App() {
           >
             Subscribe
           </a>
-          <a
-            href="https://steam.tashio.dev"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ghost-btn"
-            title="Wishlist on Steam"
-          >
-            Steam ↗
-          </a>
           <button
             type="button"
             className="ghost-btn"
@@ -505,7 +528,10 @@ export function App() {
       {/* Main Broadcast Stage */}
       <main className="main-content">
         <section className={`glass-card tv-section ${pseudoFullscreen ? 'has-pseudo-fullscreen' : ''}`}>
-          <div className={`tv-stage ${pseudoFullscreen ? 'is-pseudo-fullscreen' : ''}`} ref={stageRef}>
+          <div
+            className={`tv-stage ${pseudoFullscreen ? 'is-pseudo-fullscreen' : ''} ${isAnyFullscreen ? 'is-fullscreen' : ''}`}
+            ref={stageRef}
+          >
             {activeEpisode && (
               <YouTubePlayer
                 videoId={activeEpisode.id}
@@ -521,20 +547,21 @@ export function App() {
               />
             )}
 
-            {/* Strict cable shield: prevents pausing/scrubbing; clicking unmutes if muted */}
+            {/* Strict cable shield: prevents pausing/scrubbing; clicking unmutes if muted or reveals Exit in fullscreen */}
             <div
               className={`cable-shield ${muted ? 'is-muted' : ''}`}
               onClick={() => {
                 if (muted) setMuted(false);
+                if (pseudoFullscreen) showExitBtnTemporarily();
               }}
               title={muted ? 'Click to unmute TashioTV' : 'TashioTV 24/7 Devlog Broadcast'}
             />
 
-            {/* Exit button for mobile pseudo-fullscreen */}
+            {/* Exit button for mobile pseudo-fullscreen (auto-hides after 2.5s, tap stage to reveal) */}
             {pseudoFullscreen && (
               <button
                 type="button"
-                className="exit-fs-btn"
+                className={`exit-fs-btn ${exitBtnVisible ? 'is-visible' : ''}`}
                 onClick={() => setPseudoFullscreen(false)}
                 aria-label="Exit fullscreen"
               >
@@ -542,12 +569,26 @@ export function App() {
               </button>
             )}
 
-            {/* Subtle episode bug in top-right */}
+            {/* Episode bug in top-right (click to toggle episode details modal outside fullscreen) */}
             {activeEpisode && (
-              <div className="osd-bug" aria-hidden="true">
+              <button
+                type="button"
+                className="osd-bug"
+                onClick={() => {
+                  const doc = document as Document & { webkitFullscreenElement?: Element | null };
+                  if (pseudoFullscreen || doc.fullscreenElement || doc.webkitFullscreenElement) return;
+                  setSelectedModalEpisode((prev) =>
+                    prev?.isLive && prev.episode.id === activeEpisode.id
+                      ? null
+                      : { episode: activeEpisode, isLive: true, startSeconds: displayElapsed }
+                  );
+                }}
+                title="View episode details"
+                aria-label="View current episode details"
+              >
                 {devlogNum && <span className="osd-primary">DEVLOG #{devlogNum}</span>}
                 <span className="osd-secondary">TASHIO EP {activeEpisode.index}</span>
-              </div>
+              </button>
             )}
 
             {/* Cinematic intro overlay: purple backdrop + blur fade smoothly together on play; logo + episode text fade as YouTube's pause icon leaves */}
@@ -689,29 +730,66 @@ export function App() {
           <UpNextSection
             upcoming={broadcast.upcoming}
             clockMs={clockMs}
-            onSelectEpisode={setSelectedUpcoming}
+            onSelectEpisode={setSelectedModalEpisode}
           />
         )}
       </main>
 
+      {/* Social links matching tashio.dev */}
+      <div className="social-bar">
+        <div className="social-bar-inner">
+          <a
+            href="https://www.youtube.com/findingfocus"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube Profile"
+            className="social-link social-youtube"
+          >
+            <svg className="social-icon" viewBox="0 0 24 24">
+              <path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z" />
+            </svg>
+          </a>
+          <a
+            href="https://www.github.com/findingfocus"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub Profile"
+            className="social-link social-github"
+          >
+            <svg className="social-icon" viewBox="0 0 24 24">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8" />
+            </svg>
+          </a>
+          <a
+            href="https://www.twitch.tv/findingfocusdev"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Twitch Profile"
+            className="social-link social-twitch"
+          >
+            <svg className="social-icon" viewBox="0 0 24 24">
+              <path d="M3.857 0 1 2.857v10.286h3.429V16l2.857-2.857H9.57L14.714 8V0zm9.714 7.429-2.285 2.285H9l-2 2v-2H4.429V1.143h9.142z" />
+              <path d="M11.857 3.143h-1.143V6.57h1.143zm-3.143 0H7.571V6.57h1.143z" />
+            </svg>
+          </a>
+          <a
+            href="https://store.steampowered.com/app/4316650"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Steam Page"
+            className="social-link social-steam"
+          >
+            <svg className="social-icon" viewBox="0 0 24 24">
+              <path d="M.329 10.333A8.01 8.01 0 0 0 7.99 16C12.414 16 16 12.418 16 8s-3.586-8-8.009-8A8.006 8.006 0 0 0 0 7.468l.003.006 4.304 1.769A2.2 2.2 0 0 1 5.62 8.88l1.96-2.844-.001-.04a3.046 3.046 0 0 1 3.042-3.043 3.046 3.046 0 0 1 3.042 3.043 3.047 3.047 0 0 1-3.111 3.044l-2.804 2a2.223 2.223 0 0 1-3.075 2.11 2.22 2.22 0 0 1-1.312-1.568L.33 10.333Z" />
+              <path d="M4.868 12.683a1.715 1.715 0 0 0 1.318-3.165 1.7 1.7 0 0 0-1.263-.02l1.023.424a1.261 1.261 0 1 1-.97 2.33l-.99-.41a1.7 1.7 0 0 0 .882.84Zm3.726-6.687a2.03 2.03 0 0 0 2.027 2.029 2.03 2.03 0 0 0 2.027-2.029 2.03 2.03 0 0 0-2.027-2.027 2.03 2.03 0 0 0-2.027 2.027m2.03-1.527a1.524 1.524 0 1 1-.002 3.048 1.524 1.524 0 0 1 .002-3.048" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
       {/* Footer matching tashio.dev */}
       <footer className="site-footer">
-        <p>
-          © 2026 Finding Focus Productions
-          {schedule?.subscriberCount != null && (
-            <>
-              {' • '}
-              <a
-                href={`https://www.youtube.com/${schedule.channelHandle || '@findingfocus'}?sub_confirmation=1`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-link"
-              >
-                {formatCompactCount(schedule.subscriberCount)} YouTube subscribers ↗
-              </a>
-            </>
-          )}
-        </p>
+        <p>© 2026 Finding Focus Productions</p>
       </footer>
 
       {/* Full Schedule Modal */}
@@ -719,14 +797,16 @@ export function App() {
         <GuideModal
           schedule={schedule}
           activeEpisodeId={activeEpisode.id}
+          isChildModalOpen={Boolean(selectedModalEpisode)}
+          onSelectEpisode={handleSelectGuideEpisode}
           onClose={handleCloseGuideModal}
         />
       )}
 
-      {/* Up Next Episode Preview Modal */}
-      {selectedUpcoming && (
+      {/* Episode Preview Modal (Up Next or Currently Playing) */}
+      {selectedModalEpisode && (
         <EpisodeModal
-          item={selectedUpcoming}
+          item={selectedModalEpisode}
           onClose={handleCloseEpisodeModal}
         />
       )}
