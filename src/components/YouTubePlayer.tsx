@@ -77,6 +77,7 @@ interface YouTubePlayerProps {
   onVideoEnded: () => void;
   onVideoError: () => void;
   onReady?: () => void;
+  onHudClear?: () => void;
   onTimeUpdate?: (seconds: number) => void;
 }
 
@@ -89,6 +90,7 @@ export function YouTubePlayer({
   onVideoEnded,
   onVideoError,
   onReady,
+  onHudClear,
   onTimeUpdate,
 }: YouTubePlayerProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -100,12 +102,14 @@ export function YouTubePlayer({
   const endedRef = useRef(onVideoEnded);
   const errorRef = useRef(onVideoError);
   const readyRef = useRef(onReady);
+  const hudClearRef = useRef(onHudClear);
   const timeUpdateRef = useRef(onTimeUpdate);
   const mutedRef = useRef(muted);
   const volumeRef = useRef(volume);
   endedRef.current = onVideoEnded;
   errorRef.current = onVideoError;
   readyRef.current = onReady;
+  hudClearRef.current = onHudClear;
   timeUpdateRef.current = onTimeUpdate;
   mutedRef.current = muted;
   volumeRef.current = volume;
@@ -113,18 +117,38 @@ export function YouTubePlayer({
   // Initial creation
   useEffect(() => {
     let cancelled = false;
-    let revealTimer: number | null = null;
+    let hudTimer: number | null = null;
     let fallbackTimer: number | null = null;
-    let revealed = false;
+    let playingNotified = false;
+    let hudCleared = false;
 
-    const markRevealed = () => {
-      if (cancelled || revealed) return;
-      revealed = true;
-      if (fallbackTimer) {
-        window.clearTimeout(fallbackTimer);
-        fallbackTimer = null;
-      }
+    const markPlaying = () => {
+      if (cancelled || playingNotified) return;
+      playingNotified = true;
       readyRef.current?.();
+      if (!hudCleared && !hudTimer) {
+        hudTimer = window.setTimeout(() => {
+          if (cancelled || hudCleared) return;
+          hudCleared = true;
+          if (fallbackTimer) {
+            window.clearTimeout(fallbackTimer);
+            fallbackTimer = null;
+          }
+          hudClearRef.current?.();
+        }, 4600);
+      }
+    };
+
+    const markFallbackClear = () => {
+      if (cancelled) return;
+      if (!playingNotified) {
+        playingNotified = true;
+        readyRef.current?.();
+      }
+      if (!hudCleared) {
+        hudCleared = true;
+        hudClearRef.current?.();
+      }
     };
 
     loadYouTubeIframeAPI().then(() => {
@@ -165,23 +189,19 @@ export function YouTubePlayer({
 
             const state = event.target.getPlayerState?.();
             if (window.YT && state === window.YT.PlayerState.PLAYING) {
-              if (!revealed && !revealTimer) {
-                revealTimer = window.setTimeout(markRevealed, 400);
-              }
+              markPlaying();
             } else {
               event.target.playVideo();
             }
 
             // Safety fallback in case autoplay is blocked by browser policy
-            fallbackTimer = window.setTimeout(markRevealed, 4000);
+            fallbackTimer = window.setTimeout(markFallbackClear, 7500);
           },
           onStateChange: (event) => {
             if (!window.YT) return;
             if (event.data === window.YT.PlayerState.PLAYING) {
-              // Brief settle so YouTube's startup HUD fades before bumper lifts
-              if (!revealed && !revealTimer) {
-                revealTimer = window.setTimeout(markRevealed, 400);
-              }
+              // Fade title card immediately; linger center logo until YouTube's pause icon fades
+              markPlaying();
             } else if (event.data === window.YT.PlayerState.PAUSED) {
               // Strict cable mode: never stay paused showing YouTube's pause UI
               event.target.playVideo();
@@ -198,7 +218,7 @@ export function YouTubePlayer({
 
     return () => {
       cancelled = true;
-      if (revealTimer) window.clearTimeout(revealTimer);
+      if (hudTimer) window.clearTimeout(hudTimer);
       if (fallbackTimer) window.clearTimeout(fallbackTimer);
       isReadyRef.current = false;
       playerRef.current?.destroy();

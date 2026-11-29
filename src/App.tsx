@@ -81,6 +81,7 @@ export function App() {
   const [muted, setMuted] = useState(true);
   const [volume, setVolume] = useState<number>(readStoredVolume);
   const [playerReady, setPlayerReady] = useState(false);
+  const [showLogoShield, setShowLogoShield] = useState(true);
   const [showBumper, setShowBumper] = useState(false);
   const [showGuideModal, setShowGuideModal] = useState(false);
   const [pseudoFullscreen, setPseudoFullscreen] = useState(false);
@@ -95,6 +96,7 @@ export function App() {
   const [clockMs, setClockMs] = useState<number>(() => Date.now());
   const stageRef = useRef<HTMLDivElement | null>(null);
   const bumperTimerRef = useRef<number | null>(null);
+  const logoShieldTimerRef = useRef<number | null>(null);
   const errorTimerRef = useRef<number | null>(null);
   const consecutiveErrorsRef = useRef<number>(0);
   const playerSecondsRef = useRef<number>(0);
@@ -138,6 +140,7 @@ export function App() {
   useEffect(() => {
     return () => {
       if (bumperTimerRef.current) window.clearTimeout(bumperTimerRef.current);
+      if (logoShieldTimerRef.current) window.clearTimeout(logoShieldTimerRef.current);
       if (errorTimerRef.current) window.clearTimeout(errorTimerRef.current);
     };
   }, []);
@@ -157,10 +160,15 @@ export function App() {
 
   const triggerBumper = useCallback(() => {
     if (bumperTimerRef.current) window.clearTimeout(bumperTimerRef.current);
+    if (logoShieldTimerRef.current) window.clearTimeout(logoShieldTimerRef.current);
     setShowBumper(true);
+    setShowLogoShield(true);
     bumperTimerRef.current = window.setTimeout(() => {
       setShowBumper(false);
-    }, 1100);
+    }, 600);
+    logoShieldTimerRef.current = window.setTimeout(() => {
+      setShowLogoShield(false);
+    }, 4600);
   }, []);
 
   // Snap playback to live broadcast schedule (used on tab wake / reconnect)
@@ -240,6 +248,10 @@ export function App() {
 
   const handlePlayerReady = useCallback(() => {
     setPlayerReady(true);
+  }, []);
+
+  const handleHudClear = useCallback(() => {
+    setShowLogoShield(false);
   }, []);
 
   const handleTimeUpdate = useCallback((seconds: number) => {
@@ -433,6 +445,7 @@ export function App() {
               onVideoEnded={advanceEpisode}
               onVideoError={handleVideoError}
               onReady={handlePlayerReady}
+              onHudClear={handleHudClear}
               onTimeUpdate={handleTimeUpdate}
             />
 
@@ -463,17 +476,27 @@ export function App() {
               <span className="osd-secondary">TASHIO EP {activeEpisode.index}</span>
             </div>
 
-            {/* Transition Bumper / Loading Overlay */}
-            {(showBumper || !playerReady) && (
-              <div className="bumper-overlay">
-                <div className="bumper-card">
-                  <div className="bumper-eyebrow">
-                    {devlogNum ? `DEVLOG #${devlogNum}` : `EPISODE ${activeEpisode.index}`}
-                  </div>
-                  <div className="bumper-title">{activeEpisode.title}</div>
-                </div>
+            {/* Cinematic intro overlay: purple backdrop + blur fade smoothly together on play; logo + episode text fade as YouTube's pause icon leaves */}
+            <div className="bumper-stage" aria-hidden={!(showBumper || !playerReady || showLogoShield)}>
+              <div
+                className={`bumper-backdrop ${
+                  showBumper || !playerReady
+                    ? 'is-full'
+                    : showLogoShield
+                      ? 'is-fading'
+                      : ''
+                }`}
+              />
+              <div className={`bumper-logo-wrap ${showBumper || !playerReady || showLogoShield ? 'is-visible' : ''}`}>
+                <img src="./tashiotempologo.webp" alt="TashioTV" className="bumper-logo" />
               </div>
-            )}
+              <div className={`bumper-text ${showBumper || !playerReady || showLogoShield ? 'is-visible' : ''}`}>
+                <div className="bumper-eyebrow">
+                  {devlogNum ? `DEVLOG #${devlogNum}` : `EPISODE ${activeEpisode.index}`}
+                </div>
+                <div className="bumper-title">{activeEpisode.title}</div>
+              </div>
+            </div>
           </div>
 
           {/* Read-only Broadcast Progress Bar */}
