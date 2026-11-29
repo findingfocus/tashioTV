@@ -7,7 +7,7 @@ type DescriptionsMap = Record<string, string>;
 let descriptionsCache: DescriptionsMap | null = null;
 let descriptionsPromise: Promise<DescriptionsMap> | null = null;
 
-function loadDescriptions(): Promise<DescriptionsMap> {
+export function loadDescriptions(): Promise<DescriptionsMap> {
   if (descriptionsCache) return Promise.resolve(descriptionsCache);
   if (descriptionsPromise) return descriptionsPromise;
 

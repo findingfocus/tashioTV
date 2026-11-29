@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { EpisodeModal } from './components/EpisodeModal';
+import { EpisodeModal, loadDescriptions } from './components/EpisodeModal';
 import { GuideModal } from './components/GuideModal';
 import { loadYouTubeIframeAPI, YouTubePlayer } from './components/YouTubePlayer';
 import {
@@ -254,6 +254,8 @@ export function App() {
 
   const handlePlayerReady = useCallback(() => {
     setPlayerReady(true);
+    // Warm up descriptions.json in the background once video is playing so Up Next modals open instantly
+    void loadDescriptions();
   }, []);
 
   const handleHudClear = useCallback(() => {
