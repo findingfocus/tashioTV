@@ -217,7 +217,7 @@ body,
   gap: 10px;
 }
 
-.about-btn-short {
+.btn-label-short {
   display: none;
 }
 
@@ -1258,10 +1258,10 @@ body,
     justify-content: flex-end;
     gap: 6px;
   }
-  .about-btn-long {
+  .btn-label-long {
     display: none;
   }
-  .about-btn-short {
+  .btn-label-short {
     display: inline;
   }
   .header-actions .ghost-btn,

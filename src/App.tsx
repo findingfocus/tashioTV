@@ -528,8 +528,8 @@ export function App() {
               className="ghost-btn about-btn"
               onClick={() => setShowAboutModal(true)}
             >
-              <span className="about-btn-long">What is Tashio Tempo?</span>
-              <span className="about-btn-short">About</span>
+              <span className="btn-label-long">What is Tashio Tempo?</span>
+              <span className="btn-label-short">About</span>
             </button>
             <a
               href={`https://www.youtube.com/${schedule?.channelHandle || '@findingfocus'}?sub_confirmation=1`}
@@ -546,7 +546,8 @@ export function App() {
               disabled={!schedule}
               onClick={() => setShowGuideModal(true)}
             >
-              Episode Guide
+              <span className="btn-label-long">Episode Guide</span>
+              <span className="btn-label-short">Episodes</span>
             </button>
           </div>
         </div>
