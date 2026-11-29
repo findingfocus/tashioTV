@@ -5,6 +5,9 @@ import { moderateChatSubmission } from './moderation.mjs';
 
 const MAX_HISTORY = 60;
 const MAX_BODY_BYTES = 4_096;
+const MAX_SSE_PER_IP = 20;
+const ADMIN_FAIL_WINDOW_MS = 15 * 60_000;
+const ADMIN_MAX_FAILS = 5;
 
 function sendJson(res, status, data) {
   res.writeHead(status, {
@@ -17,11 +20,17 @@ function sendJson(res, status, data) {
 function readJsonBody(req) {
   return new Promise((resolve, reject) => {
     let total = 0;
+    let done = false;
     const chunks = [];
+    const finish = (fn, val) => {
+      if (done) return;
+      done = true;
+      fn(val);
+    };
     req.on('data', (chunk) => {
       total += chunk.length;
       if (total > MAX_BODY_BYTES) {
-        reject(new Error('Payload too large'));
+        finish(reject, new Error('Payload too large'));
         req.destroy();
         return;
       }
@@ -30,19 +39,25 @@ function readJsonBody(req) {
     req.on('end', () => {
       try {
         const raw = Buffer.concat(chunks).toString('utf8');
-        resolve(raw ? JSON.parse(raw) : {});
+        finish(resolve, raw ? JSON.parse(raw) : {});
       } catch {
-        reject(new Error('Invalid JSON'));
+        finish(reject, new Error('Invalid JSON'));
       }
     });
-    req.on('error', reject);
+    req.on('error', (err) => finish(reject, err));
   });
 }
 
 function getClientIp(req) {
+  const cfIp = req.headers['cf-connecting-ip'];
+  if (typeof cfIp === 'string' && cfIp.trim()) return cfIp.trim();
+  const realIp = req.headers['x-real-ip'];
+  if (typeof realIp === 'string' && realIp.trim()) return realIp.trim();
   const fwd = req.headers['x-forwarded-for'];
   if (typeof fwd === 'string' && fwd.trim()) {
-    return fwd.split(',')[0].trim();
+    // Behind a single trusted reverse proxy (e.g., Kamal Proxy), the real client IP is appended last
+    const parts = fwd.split(',').map((s) => s.trim()).filter(Boolean);
+    if (parts.length > 0) return parts[parts.length - 1];
   }
   return req.socket?.remoteAddress || 'unknown';
 }
@@ -58,11 +73,38 @@ function isValidAdminKey(provided) {
 
 export function createLiveHub({ persistPath = null } = {}) {
   const viewerGroups = new Map(); // clientId -> Set<http.ServerResponse>
+  const sseCountByIp = new Map(); // ip -> count
+  const adminFailures = new Map(); // ip -> number[]
   const allResponses = new Set();
   let viewerSeq = 0;
   let lastBroadcastCount = -1;
   let broadcastTimer = null;
   let messages = [];
+
+  function checkAdminAuth(req, res) {
+    if (!process.env.CHAT_ADMIN_KEY) {
+      sendJson(res, 503, { error: 'Admin mode is not configured on this server.' });
+      return false;
+    }
+    const ip = getClientIp(req);
+    const now = Date.now();
+    const recentFails = (adminFailures.get(ip) || []).filter((t) => now - t < ADMIN_FAIL_WINDOW_MS);
+    if (recentFails.length >= ADMIN_MAX_FAILS) {
+      adminFailures.set(ip, recentFails);
+      sendJson(res, 429, { error: 'Too many failed admin attempts. Try again later.' });
+      return false;
+    }
+
+    const key = String(req.headers['x-admin-key'] || '');
+    if (!isValidAdminKey(key)) {
+      recentFails.push(now);
+      adminFailures.set(ip, recentFails);
+      sendJson(res, 403, { error: 'Invalid admin key.' });
+      return false;
+    }
+    adminFailures.delete(ip);
+    return true;
+  }
 
   // Load persisted chat history if available
   if (persistPath) {
@@ -119,6 +161,14 @@ export function createLiveHub({ persistPath = null } = {}) {
   }, 25_000).unref();
 
   function handleStream(req, res) {
+    const ip = getClientIp(req);
+    const ipCount = sseCountByIp.get(ip) || 0;
+    if (ipCount >= MAX_SSE_PER_IP) {
+      sendJson(res, 429, { error: 'Too many open streams.' });
+      return;
+    }
+    sseCountByIp.set(ip, ipCount + 1);
+
     const parsedUrl = new URL(req.url || '/api/viewers', 'http://localhost');
     const rawId = (parsedUrl.searchParams.get('id') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
     const clientId = rawId || `anon-${++viewerSeq}`;
@@ -129,6 +179,7 @@ export function createLiveHub({ persistPath = null } = {}) {
       Connection: 'keep-alive',
       'X-Accel-Buffering': 'no',
     });
+    res.flushHeaders?.();
 
     let group = viewerGroups.get(clientId);
     if (!group) {
@@ -150,6 +201,9 @@ export function createLiveHub({ persistPath = null } = {}) {
       if (cleaned) return;
       cleaned = true;
       allResponses.delete(res);
+      const nextIpCount = (sseCountByIp.get(ip) || 1) - 1;
+      if (nextIpCount <= 0) sseCountByIp.delete(ip);
+      else sseCountByIp.set(ip, nextIpCount);
       const clientSet = viewerGroups.get(clientId);
       if (clientSet) {
         clientSet.delete(res);
@@ -196,6 +250,7 @@ export function createLiveHub({ persistPath = null } = {}) {
       clientId,
       name: isDev ? 'FindingFocus' : body.name,
       text: body.text,
+      isDev,
     });
 
     if (!result.ok) {
@@ -226,15 +281,7 @@ export function createLiveHub({ persistPath = null } = {}) {
       sendJson(res, 405, { error: 'Method not allowed' });
       return;
     }
-    if (!process.env.CHAT_ADMIN_KEY) {
-      sendJson(res, 503, { error: 'Admin mode is not configured on this server.' });
-      return;
-    }
-    const key = String(req.headers['x-admin-key'] || '');
-    if (!isValidAdminKey(key)) {
-      sendJson(res, 403, { error: 'Invalid admin key.' });
-      return;
-    }
+    if (!checkAdminAuth(req, res)) return;
     sendJson(res, 200, { ok: true });
   }
 
@@ -243,11 +290,7 @@ export function createLiveHub({ persistPath = null } = {}) {
       sendJson(res, 405, { error: 'Method not allowed' });
       return;
     }
-    const key = String(req.headers['x-admin-key'] || '');
-    if (!isValidAdminKey(key)) {
-      sendJson(res, 403, { error: 'Unauthorized.' });
-      return;
-    }
+    if (!checkAdminAuth(req, res)) return;
 
     const before = messages.length;
     messages = messages.filter((m) => m.id !== messageId);
@@ -263,11 +306,7 @@ export function createLiveHub({ persistPath = null } = {}) {
       sendJson(res, 405, { error: 'Method not allowed' });
       return;
     }
-    const key = String(req.headers['x-admin-key'] || '');
-    if (!isValidAdminKey(key)) {
-      sendJson(res, 403, { error: 'Unauthorized.' });
-      return;
-    }
+    if (!checkAdminAuth(req, res)) return;
 
     messages = [];
     persistMessages();

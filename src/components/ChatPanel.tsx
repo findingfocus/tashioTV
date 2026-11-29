@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef, useState } from 'react';
+import { Fragment, memo, useEffect, useRef, useState } from 'react';
 import { formatLocalTime } from '../lib/broadcast';
 import { generateTashioUsername } from '../lib/usernames';
 import type { ChatMessage } from '../types';
@@ -6,6 +6,28 @@ import type { ChatMessage } from '../types';
 const NAME_STORAGE_KEY = 'tashiotv.chatName';
 const ADMIN_STORAGE_KEY = 'tashiotv.adminKey';
 const MAX_TEXT_LEN = 240;
+const MAX_DEV_TEXT_LEN = 400;
+const URL_REGEX = /(https?:\/\/[^\s<>"']+)/g;
+
+function renderDevMessageText(text: string) {
+  const parts = text.split(URL_REGEX);
+  return parts.map((part, idx) => {
+    if (part.startsWith('http://') || part.startsWith('https://')) {
+      return (
+        <a
+          key={idx}
+          href={part}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ep-desc-link"
+        >
+          {part}
+        </a>
+      );
+    }
+    return <Fragment key={idx}>{part}</Fragment>;
+  });
+}
 
 function readInitialName(): string {
   try {
@@ -216,7 +238,9 @@ export const ChatPanel = memo(function ChatPanel({
               <span className="chat-msg-time mono">{formatLocalTime(new Date(msg.ts))}</span>
               {msg.isDev && <span className="chat-dev-badge mono">✓ DEV</span>}
               <span className={`chat-msg-name ${msg.isDev ? 'is-dev' : ''}`}>{msg.name}</span>
-              <span className="chat-msg-text">{msg.text}</span>
+              <span className="chat-msg-text">
+                {msg.isDev ? renderDevMessageText(msg.text) : msg.text}
+              </span>
               {adminKey && (
                 <button
                   type="button"
@@ -243,7 +267,7 @@ export const ChatPanel = memo(function ChatPanel({
         <input
           type="text"
           value={draft}
-          maxLength={MAX_TEXT_LEN}
+          maxLength={adminKey ? MAX_DEV_TEXT_LEN : MAX_TEXT_LEN}
           onChange={(e) => {
             setDraft(e.target.value);
             if (error) setError(null);
@@ -254,7 +278,7 @@ export const ChatPanel = memo(function ChatPanel({
         />
         {draft.length > 180 && (
           <span className="chat-char-count mono">
-            {draft.length}/{MAX_TEXT_LEN}
+            {draft.length}/{adminKey ? MAX_DEV_TEXT_LEN : MAX_TEXT_LEN}
           </span>
         )}
         <button

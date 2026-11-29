@@ -11,6 +11,7 @@ const matcher = new RegExpMatcher({
 
 const MAX_NAME_LEN = 24;
 const MAX_TEXT_LEN = 240;
+const MAX_DEV_TEXT_LEN = 400;
 const MIN_INTERVAL_MS = 3_000;
 const WINDOW_MS = 60_000;
 const MAX_PER_WINDOW = 12;
@@ -41,6 +42,7 @@ function getEntry(key) {
     entry = {
       lastSent: 0,
       lastSeen: 0,
+      inFlight: false,
       recent: [],
       strikes: [],
       mutedUntil: 0,
@@ -114,13 +116,32 @@ async function checkOpenAIModeration(input) {
   }
 }
 
-export async function moderateChatSubmission({ ip, clientId, name, text }) {
+export async function moderateChatSubmission({ ip, clientId, name, text, isDev = false }) {
   const now = Date.now();
+  const cleanedName = cleanText(name).slice(0, MAX_NAME_LEN) || 'Viewer';
+  const cleanedText = cleanText(text);
+
+  if (!cleanedText) {
+    return { ok: false, status: 400, reason: 'Message cannot be empty.' };
+  }
+
+  // Verified dev/admin account can post links and bypass viewer cooldown/moderation
+  if (isDev) {
+    if (cleanedText.length > MAX_DEV_TEXT_LEN) {
+      return {
+        ok: false,
+        status: 400,
+        reason: `Message is too long (max ${MAX_DEV_TEXT_LEN} characters).`,
+      };
+    }
+    return { ok: true, name: 'FindingFocus', text: cleanedText };
+  }
+
   const keys = [];
   if (ip) keys.push(`ip:${ip}`);
   if (clientId) keys.push(`cid:${clientId}`);
 
-  // 1. Check mute / rate limits
+  // 1. Check mute / in-flight / rate limits
   for (const key of keys) {
     const entry = getEntry(key);
     entry.lastSeen = now;
@@ -132,7 +153,7 @@ export async function moderateChatSubmission({ ip, clientId, name, text }) {
         reason: `You are temporarily muted from chat (${mins}m remaining).`,
       };
     }
-    if (now - entry.lastSent < MIN_INTERVAL_MS) {
+    if (entry.inFlight || now - entry.lastSent < MIN_INTERVAL_MS) {
       return {
         ok: false,
         status: 429,
@@ -149,13 +170,7 @@ export async function moderateChatSubmission({ ip, clientId, name, text }) {
     }
   }
 
-  // 2. Sanitize & validate lengths / links
-  const cleanedName = cleanText(name).slice(0, MAX_NAME_LEN) || 'Viewer';
-  const cleanedText = cleanText(text);
-
-  if (!cleanedText) {
-    return { ok: false, status: 400, reason: 'Message cannot be empty.' };
-  }
+  // 2. Validate lengths / links
   if (cleanedText.length > MAX_TEXT_LEN) {
     return {
       ok: false,
@@ -177,26 +192,38 @@ export async function moderateChatSubmission({ ip, clientId, name, text }) {
     return { ok: false, status: 400, reason: 'Message was blocked by chat moderation.' };
   }
 
-  // 4. OpenAI Moderation API (fail-closed when OPENAI_API_KEY is configured)
-  const aiCheck = await checkOpenAIModeration(`${cleanedName}: ${cleanedText}`);
-  if (aiCheck.error) {
-    return {
-      ok: false,
-      status: 503,
-      reason: 'Chat moderation is temporarily busy. Please try again in a moment.',
-    };
-  }
-  if (aiCheck.flagged) {
-    recordStrike(keys, now);
-    return { ok: false, status: 400, reason: 'Message was blocked by chat moderation.' };
-  }
-
-  // Record accepted message timestamps
+  // Acquire per-key in-flight lock before async OpenAI moderation call
   for (const key of keys) {
-    const entry = getEntry(key);
-    entry.lastSent = now;
-    entry.recent.push(now);
+    getEntry(key).inFlight = true;
   }
 
-  return { ok: true, name: cleanedName, text: cleanedText };
+  try {
+    // 4. OpenAI Moderation API (fail-closed when OPENAI_API_KEY is configured)
+    const aiCheck = await checkOpenAIModeration(`${cleanedName}: ${cleanedText}`);
+    if (aiCheck.error) {
+      return {
+        ok: false,
+        status: 503,
+        reason: 'Chat moderation is temporarily busy. Please try again in a moment.',
+      };
+    }
+    if (aiCheck.flagged) {
+      recordStrike(keys, now);
+      return { ok: false, status: 400, reason: 'Message was blocked by chat moderation.' };
+    }
+
+    // Record accepted message timestamps
+    const acceptedAt = Date.now();
+    for (const key of keys) {
+      const entry = getEntry(key);
+      entry.lastSent = acceptedAt;
+      entry.recent.push(acceptedAt);
+    }
+
+    return { ok: true, name: cleanedName, text: cleanedText };
+  } finally {
+    for (const key of keys) {
+      getEntry(key).inFlight = false;
+    }
+  }
 }

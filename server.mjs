@@ -187,52 +187,62 @@ function maybeSyncOnStartup() {
 }
 
 const server = http.createServer(async (req, res) => {
-  const urlPath = (req.url || '/').split('?')[0];
-
-  // Kamal healthcheck endpoint
-  if (urlPath === '/up') {
-    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('OK\n');
-    return;
-  }
-
-  // Live viewer count + chat API (SSE & REST)
-  if (urlPath.startsWith('/api/')) {
-    const handled = await liveHub.handleApiRequest(req, res, urlPath);
-    if (handled) return;
-  }
-
-  // Always revalidate schedule.json & descriptions.json (fast 304 via ETag when unchanged)
-  if (urlPath === '/schedule.json' || urlPath === '/descriptions.json') {
-    const dataPath = await getLiveDataFilePath(urlPath.slice(1));
-    await serveFile(req, res, dataPath, 'no-cache');
-    return;
-  }
-
-  // Serve static files from dist/
-  const safePath = path.normalize(urlPath).replace(/^(\.\.[/\\])+/, '');
-  let filePath = path.join(DIST_DIR, safePath === '/' ? 'index.html' : safePath);
-  let isFallbackIndex = false;
   try {
-    const stat = await fs.promises.stat(filePath);
-    if (stat.isDirectory()) {
+    const urlPath = (req.url || '/').split('?')[0];
+
+    // Kamal healthcheck endpoint
+    if (urlPath === '/up') {
+      res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('OK\n');
+      return;
+    }
+
+    // Live viewer count + chat API (SSE & REST)
+    if (urlPath.startsWith('/api/')) {
+      const handled = await liveHub.handleApiRequest(req, res, urlPath);
+      if (handled) return;
+    }
+
+    // Always revalidate schedule.json & descriptions.json (fast 304 via ETag when unchanged)
+    if (urlPath === '/schedule.json' || urlPath === '/descriptions.json') {
+      const dataPath = await getLiveDataFilePath(urlPath.slice(1));
+      await serveFile(req, res, dataPath, 'no-cache');
+      return;
+    }
+
+    // Serve static files from dist/
+    const safePath = path.normalize(urlPath).replace(/^(\.\.[/\\])+/, '');
+    let filePath = path.join(DIST_DIR, safePath === '/' ? 'index.html' : safePath);
+    let isFallbackIndex = false;
+    try {
+      const stat = await fs.promises.stat(filePath);
+      if (stat.isDirectory()) {
+        filePath = path.join(DIST_DIR, 'index.html');
+        isFallbackIndex = true;
+      }
+    } catch {
       filePath = path.join(DIST_DIR, 'index.html');
       isFallbackIndex = true;
     }
-  } catch {
-    filePath = path.join(DIST_DIR, 'index.html');
-    isFallbackIndex = true;
-  }
 
-  const ext = path.extname(filePath);
-  let cacheControl = 'no-cache';
-  if (!isFallbackIndex && safePath.startsWith('/assets/')) {
-    cacheControl = 'public, max-age=31536000, immutable';
-  } else if (!isFallbackIndex && LONG_CACHE_EXTS.has(ext)) {
-    cacheControl = 'public, max-age=604800';
-  }
+    const ext = path.extname(filePath);
+    let cacheControl = 'no-cache';
+    if (!isFallbackIndex && safePath.startsWith('/assets/')) {
+      cacheControl = 'public, max-age=31536000, immutable';
+    } else if (!isFallbackIndex && LONG_CACHE_EXTS.has(ext)) {
+      cacheControl = 'public, max-age=604800';
+    }
 
-  await serveFile(req, res, filePath, cacheControl);
+    await serveFile(req, res, filePath, cacheControl);
+  } catch (err) {
+    console.error('[server] Unhandled request error:', err?.message || err);
+    if (!res.headersSent) {
+      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+    }
+    if (!res.writableEnded) {
+      res.end('Internal Server Error');
+    }
+  }
 });
 
 server.listen(PORT, '0.0.0.0', () => {
