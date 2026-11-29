@@ -36,6 +36,7 @@ export interface YTPlayerInstance {
   isMuted: () => boolean;
   setVolume: (volume: number) => void;
   getCurrentTime: () => number;
+  getPlayerState?: () => number;
   destroy: () => void;
 }
 
@@ -112,6 +113,19 @@ export function YouTubePlayer({
   // Initial creation
   useEffect(() => {
     let cancelled = false;
+    let revealTimer: number | null = null;
+    let fallbackTimer: number | null = null;
+    let revealed = false;
+
+    const markRevealed = () => {
+      if (cancelled || revealed) return;
+      revealed = true;
+      if (fallbackTimer) {
+        window.clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+      }
+      readyRef.current?.();
+    };
 
     loadYouTubeIframeAPI().then(() => {
       if (cancelled || !containerRef.current || !window.YT?.Player) return;
@@ -139,18 +153,39 @@ export function YouTubePlayer({
         events: {
           onReady: (event) => {
             isReadyRef.current = true;
-            event.target.setVolume(volumeRef.current);
             if (mutedRef.current) {
-              event.target.mute();
+              // Avoid calling setVolume() while muted — it can unmute and trip autoplay blocking
+              if (!event.target.isMuted?.()) {
+                event.target.mute();
+              }
             } else {
+              event.target.setVolume(volumeRef.current);
               event.target.unMute();
             }
-            event.target.playVideo();
-            readyRef.current?.();
+
+            const state = event.target.getPlayerState?.();
+            if (window.YT && state === window.YT.PlayerState.PLAYING) {
+              if (!revealed && !revealTimer) {
+                revealTimer = window.setTimeout(markRevealed, 400);
+              }
+            } else {
+              event.target.playVideo();
+            }
+
+            // Safety fallback in case autoplay is blocked by browser policy
+            fallbackTimer = window.setTimeout(markRevealed, 4000);
           },
           onStateChange: (event) => {
             if (!window.YT) return;
-            if (event.data === window.YT.PlayerState.ENDED) {
+            if (event.data === window.YT.PlayerState.PLAYING) {
+              // Brief settle so YouTube's startup HUD fades before bumper lifts
+              if (!revealed && !revealTimer) {
+                revealTimer = window.setTimeout(markRevealed, 400);
+              }
+            } else if (event.data === window.YT.PlayerState.PAUSED) {
+              // Strict cable mode: never stay paused showing YouTube's pause UI
+              event.target.playVideo();
+            } else if (event.data === window.YT.PlayerState.ENDED) {
               endedRef.current();
             }
           },
@@ -163,6 +198,8 @@ export function YouTubePlayer({
 
     return () => {
       cancelled = true;
+      if (revealTimer) window.clearTimeout(revealTimer);
+      if (fallbackTimer) window.clearTimeout(fallbackTimer);
       isReadyRef.current = false;
       playerRef.current?.destroy();
       playerRef.current = null;
@@ -188,10 +225,10 @@ export function YouTubePlayer({
   // Sync mute & volume
   useEffect(() => {
     if (!isReadyRef.current || !playerRef.current) return;
-    playerRef.current.setVolume(volume);
     if (muted) {
       playerRef.current.mute();
     } else {
+      playerRef.current.setVolume(volume);
       playerRef.current.unMute();
       playerRef.current.playVideo();
     }
