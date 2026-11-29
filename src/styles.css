@@ -254,6 +254,15 @@ body,
   contain: layout paint;
 }
 
+.app-shell.is-pseudo-fullscreen-active .audio-banner,
+.app-shell.is-pseudo-fullscreen-active .site-header {
+  display: none;
+}
+
+.app-shell.is-pseudo-fullscreen-active .main-content {
+  z-index: 100;
+}
+
 .tv-stage.is-pseudo-fullscreen {
   position: fixed;
   inset: 0;
@@ -262,6 +271,7 @@ body,
   height: 100dvh;
   aspect-ratio: auto;
   background: #000;
+  contain: none;
 }
 
 .exit-fs-btn {

@@ -410,7 +410,7 @@ export function App() {
     : null;
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${pseudoFullscreen ? 'is-pseudo-fullscreen-active' : ''}`}>
       {/* Shared tashio.dev volcano + purple gradient backdrop */}
       <div className="bg-backdrop" aria-hidden="true">
         <img src="./volcano.webp" alt="" className="bg-image" />
