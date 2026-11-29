@@ -135,7 +135,7 @@ export function YouTubePlayer({
             fallbackTimer = null;
           }
           hudClearRef.current?.();
-        }, 4600);
+        }, 6500);
       }
     };
 
@@ -195,7 +195,7 @@ export function YouTubePlayer({
             }
 
             // Safety fallback in case autoplay is blocked by browser policy
-            fallbackTimer = window.setTimeout(markFallbackClear, 7500);
+            fallbackTimer = window.setTimeout(markFallbackClear, 9000);
           },
           onStateChange: (event) => {
             if (!window.YT) return;

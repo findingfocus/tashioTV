@@ -120,6 +120,12 @@ export const EpisodeModal = memo(function EpisodeModal({ item, onClose }: Episod
               <span>Tashio Ep {episode.index}</span>
               <span className="dot-sep">•</span>
               <span>{formatTimecode(episode.durationSeconds)}</span>
+              {episode.viewCount != null && (
+                <>
+                  <span className="dot-sep">•</span>
+                  <span>{episode.viewCount.toLocaleString()} views</span>
+                </>
+              )}
               {publishedDate && (
                 <>
                   <span className="dot-sep">•</span>

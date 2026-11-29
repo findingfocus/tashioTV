@@ -209,6 +209,7 @@ body,
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+  margin-left: auto;
 }
 
 .meta-stat {
@@ -352,7 +353,7 @@ body,
 
 .bumper-backdrop.is-fading {
   opacity: 0;
-  transition: opacity 4.8s cubic-bezier(0.65, 0, 0.8, 1);
+  transition: opacity 6.6s cubic-bezier(0.65, 0, 0.8, 1) 0.8s;
 }
 
 .bumper-logo-wrap {
@@ -364,7 +365,7 @@ body,
   align-items: center;
   justify-content: center;
   opacity: 0;
-  transition: opacity 0.55s ease;
+  transition: opacity 0.9s ease;
 }
 
 .bumper-logo-wrap.is-visible {
@@ -387,7 +388,7 @@ body,
   text-align: center;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
   opacity: 0;
-  transition: opacity 0.55s ease;
+  transition: opacity 0.9s ease;
 }
 
 .bumper-text.is-visible {
@@ -669,6 +670,17 @@ body,
   margin: 0;
 }
 
+.footer-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.footer-link:hover {
+  color: var(--header-color);
+  text-decoration: underline;
+}
+
 /* Modal */
 .modal-backdrop {
   position: fixed;
@@ -889,9 +901,25 @@ body,
   color: var(--header-color);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 1120px) {
   .meta-stat {
     display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    padding: 14px 16px 12px;
+    gap: 10px;
+  }
+  .header-meta {
+    margin-left: 0;
+    gap: 8px;
+  }
+  .header-meta .ghost-btn,
+  .header-meta .yt-link-btn {
+    padding: 7px 11px;
+    font-size: 0.78rem;
   }
   .brand-logo {
     height: 38px;

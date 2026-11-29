@@ -1,5 +1,5 @@
 import { memo, useEffect, useMemo, useState } from 'react';
-import { formatTimecode, formatTotalHours, getYouTubeUrl } from '../lib/broadcast';
+import { formatCompactCount, formatTimecode, formatTotalHours, getYouTubeUrl } from '../lib/broadcast';
 import type { Schedule } from '../types';
 
 interface GuideModalProps {
@@ -32,6 +32,7 @@ export const GuideModal = memo(function GuideModal({
       indexStr: String(ep.index),
       devlogStr: ep.devlogNumber != null ? String(ep.devlogNumber) : '',
       durationText: formatTimecode(ep.durationSeconds),
+      viewsText: ep.viewCount != null ? `${formatCompactCount(ep.viewCount)} views` : null,
       publishedDate: ep.publishedAt ? new Date(ep.publishedAt).toLocaleDateString() : null,
       youtubeUrl: getYouTubeUrl(ep.id),
     }));
@@ -74,7 +75,7 @@ export const GuideModal = memo(function GuideModal({
         </div>
 
         <div className="modal-list">
-          {filteredEpisodes.map(({ ep, durationText, publishedDate, youtubeUrl }) => {
+          {filteredEpisodes.map(({ ep, durationText, viewsText, publishedDate, youtubeUrl }) => {
             const isPlaying = ep.id === activeEpisodeId;
             return (
               <div key={ep.id} className={`guide-row ${isPlaying ? 'is-playing' : ''}`}>
@@ -86,6 +87,7 @@ export const GuideModal = memo(function GuideModal({
                   </div>
                   <div className="row-meta mono">
                     Tashio Ep {ep.index} • {durationText}
+                    {viewsText ? ` • ${viewsText}` : ''}
                     {publishedDate ? ` • ${publishedDate}` : ''}
                   </div>
                 </div>

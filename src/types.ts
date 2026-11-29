@@ -5,12 +5,14 @@ export interface Episode {
   title: string;
   publishedAt: string | null;
   durationSeconds: number;
+  viewCount?: number | null;
   startOffset: number;
 }
 
 export interface Schedule {
   channelName: string;
   channelHandle: string;
+  subscriberCount?: number | null;
   updatedAt: string;
   epoch: string;
   totalEpisodes: number;

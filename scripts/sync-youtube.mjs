@@ -55,10 +55,10 @@ async function ytGet(endpoint, params) {
   return res.json();
 }
 
-async function getUploadsPlaylistId(handle) {
+async function getChannelInfo(handle) {
   const cleanHandle = handle.startsWith('@') ? handle : `@${handle}`;
   const data = await ytGet('channels', {
-    part: 'contentDetails,snippet',
+    part: 'contentDetails,snippet,statistics',
     forHandle: cleanHandle,
   });
   const channel = data.items?.[0];
@@ -69,8 +69,12 @@ async function getUploadsPlaylistId(handle) {
   if (!uploadsId) {
     throw new Error(`Channel ${cleanHandle} has no uploads playlist.`);
   }
-  console.log(`Found channel: ${channel.snippet.title} (uploads playlist: ${uploadsId})`);
-  return uploadsId;
+  const rawSubs = channel.statistics?.subscriberCount;
+  const subscriberCount = rawSubs != null && !Number.isNaN(Number(rawSubs)) ? Number(rawSubs) : null;
+  console.log(
+    `Found channel: ${channel.snippet.title} (uploads playlist: ${uploadsId}, subscribers: ${subscriberCount ?? 'hidden'})`
+  );
+  return { uploadsId, subscriberCount };
 }
 
 async function fetchPlaylistVideoIds(playlistId, startVideoId) {
@@ -127,19 +131,21 @@ async function fetchVideoDetails(videoIds) {
   for (let i = 0; i < videoIds.length; i += 50) {
     const batch = videoIds.slice(i, i + 50);
     const data = await ytGet('videos', {
-      part: 'snippet,contentDetails,status',
+      part: 'snippet,contentDetails,status,statistics',
       id: batch.join(','),
       maxResults: 50,
     });
 
     for (const item of data.items || []) {
       if (item.status?.privacyStatus !== 'public') continue;
+      const rawViews = item.statistics?.viewCount;
       details.push({
         id: item.id,
         title: item.snippet?.title || 'Untitled',
         description: item.snippet?.description || '',
         publishedAt: item.snippet?.publishedAt || null,
         durationSeconds: parseIsoDuration(item.contentDetails?.duration),
+        viewCount: rawViews != null && !Number.isNaN(Number(rawViews)) ? Number(rawViews) : null,
         embeddable: item.status?.embeddable !== false,
       });
     }
@@ -150,11 +156,16 @@ async function fetchVideoDetails(videoIds) {
 }
 
 async function main() {
-  const uploadsId = await getUploadsPlaylistId(config.channelHandle);
+  const { uploadsId, subscriberCount } = await getChannelInfo(config.channelHandle);
   const videoIds = await fetchPlaylistVideoIds(uploadsId, config.startVideoId);
   const candidates = await fetchVideoDetails(videoIds);
 
-  const { schedule, descriptions, skipped } = buildSchedule({ candidates, config, existingSchedule });
+  const { schedule, descriptions, skipped } = buildSchedule({
+    candidates,
+    config,
+    existingSchedule,
+    subscriberCount,
+  });
   const skippedPath = path.join(rootDir, 'scripts', 'skipped.json');
   const descriptionsPath = path.join(path.dirname(outputSchedulePath), 'descriptions.json');
   fs.mkdirSync(path.dirname(outputSchedulePath), { recursive: true });

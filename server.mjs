@@ -164,6 +164,7 @@ function maybeSyncOnStartup() {
     const ageHours = (Date.now() - Date.parse(current.updatedAt || 0)) / 36e5;
     if (
       !hasDescriptions ||
+      current.subscriberCount === undefined ||
       (current.totalEpisodes || 0) <= 1 ||
       Number.isNaN(ageHours) ||
       ageHours >= SYNC_INTERVAL_HOURS

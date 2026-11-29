@@ -46,7 +46,7 @@ export function extractDevlogNumber(video) {
  * Filters candidate videos starting from config.startVideoId and builds
  * a deterministic broadcast schedule while preserving live playback continuity.
  */
-export function buildSchedule({ candidates, config, existingSchedule }) {
+export function buildSchedule({ candidates, config, existingSchedule, subscriberCount = null }) {
   const excludeSet = new Set(config.exclude || []);
   const includeSet = new Set(config.include || []);
   const keywords = (config.descriptionKeywords || []).map((k) => k.toLowerCase());
@@ -166,6 +166,7 @@ export function buildSchedule({ candidates, config, existingSchedule }) {
       title: v.title,
       publishedAt: v.publishedAt || null,
       durationSeconds: Math.round(v.durationSeconds),
+      viewCount: typeof v.viewCount === 'number' && Number.isFinite(v.viewCount) ? v.viewCount : null,
       startOffset: cursor,
     };
     const cleanDesc = sanitizeDescription(v.description);
@@ -211,6 +212,10 @@ export function buildSchedule({ candidates, config, existingSchedule }) {
   const schedule = {
     channelName: config.channelName || 'TashioTV',
     channelHandle: config.channelHandle || '@findingfocus',
+    subscriberCount:
+      typeof subscriberCount === 'number' && Number.isFinite(subscriberCount)
+        ? subscriberCount
+        : (existingSchedule?.subscriberCount ?? null),
     updatedAt: new Date().toISOString(),
     epoch: epochIso,
     totalEpisodes: episodes.length,

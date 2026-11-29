@@ -4,9 +4,9 @@ import { GuideModal } from './components/GuideModal';
 import { loadYouTubeIframeAPI, YouTubePlayer } from './components/YouTubePlayer';
 import {
   extractDevlogNumber,
+  formatCompactCount,
   formatLocalTime,
   formatTimecode,
-  formatTotalHours,
   getBroadcastPosition,
   getYouTubeUrl,
 } from './lib/broadcast';
@@ -66,7 +66,10 @@ const UpNextSection = memo(function UpNextSection({
                 </div>
                 <div className="up-next-title">{episode.title}</div>
                 <div className="up-next-foot">
-                  <span className="mono">Tashio Ep {episode.index}</span>
+                  <span className="mono">
+                    Tashio Ep {episode.index}
+                    {episode.viewCount != null ? ` • ${formatCompactCount(episode.viewCount)} views` : ''}
+                  </span>
                   <span className="open-hint">Details</span>
                 </div>
               </button>
@@ -174,7 +177,7 @@ export function App() {
     }, 600);
     logoShieldTimerRef.current = window.setTimeout(() => {
       setShowLogoShield(false);
-    }, 4600);
+    }, 6500);
   }, []);
 
   // Snap playback to live broadcast schedule (used on tab wake / reconnect)
@@ -463,9 +466,22 @@ export function App() {
         <div className="header-meta">
           <span className="meta-stat">
             {schedule
-              ? `${schedule.totalEpisodes} devlogs • ${formatTotalHours(schedule.totalDurationSeconds)} loop`
+              ? `${schedule.totalEpisodes} devlogs • ${Math.round(schedule.totalDurationSeconds / 3600)}h loop${
+                  schedule.subscriberCount != null
+                    ? ` • ${formatCompactCount(schedule.subscriberCount)} subs`
+                    : ''
+                }`
               : '24/7 Devlog Broadcast'}
           </span>
+          <a
+            href={`https://www.youtube.com/${schedule?.channelHandle || '@findingfocus'}?sub_confirmation=1`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="yt-link-btn"
+            title="Subscribe on YouTube"
+          >
+            Subscribe
+          </a>
           <a
             href="https://steam.tashio.dev"
             target="_blank"
@@ -480,7 +496,7 @@ export function App() {
             disabled={!schedule}
             onClick={() => setShowGuideModal(true)}
           >
-            Full Guide
+            Episode Guide
           </button>
         </div>
       </header>
@@ -537,11 +553,7 @@ export function App() {
             <div className="bumper-stage" aria-hidden={!(showBumper || !playerReady || showLogoShield)}>
               <div
                 className={`bumper-backdrop ${
-                  showBumper || !playerReady
-                    ? 'is-full'
-                    : showLogoShield
-                      ? 'is-fading'
-                      : ''
+                  showBumper || !playerReady ? 'is-full' : 'is-fading'
                 }`}
               />
               <div className={`bumper-logo-wrap ${showBumper || !playerReady || showLogoShield ? 'is-visible' : ''}`}>
@@ -683,7 +695,22 @@ export function App() {
 
       {/* Footer matching tashio.dev */}
       <footer className="site-footer">
-        <p>© 2026 Finding Focus Productions</p>
+        <p>
+          © 2026 Finding Focus Productions
+          {schedule?.subscriberCount != null && (
+            <>
+              {' • '}
+              <a
+                href={`https://www.youtube.com/${schedule.channelHandle || '@findingfocus'}?sub_confirmation=1`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-link"
+              >
+                {formatCompactCount(schedule.subscriberCount)} YouTube subscribers ↗
+              </a>
+            </>
+          )}
+        </p>
       </footer>
 
       {/* Full Schedule Modal */}

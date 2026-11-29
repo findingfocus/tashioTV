@@ -99,3 +99,15 @@ export function extractDevlogNumber(title: string): string | null {
   const match = title.match(/#(\d+)/);
   return match ? match[1] : null;
 }
+
+export function formatCompactCount(count: number): string {
+  if (count >= 1_000_000) {
+    const m = count / 1_000_000;
+    return `${m >= 10 ? Math.round(m) : m.toFixed(1).replace(/\.0$/, '')}M`;
+  }
+  if (count >= 1_000) {
+    const k = count / 1_000;
+    return `${k >= 100 ? Math.round(k) : k.toFixed(1).replace(/\.0$/, '')}K`;
+  }
+  return count.toLocaleString();
+}
