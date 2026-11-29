@@ -15,7 +15,23 @@ import {
 import type { BroadcastPosition, Episode, Schedule, UpcomingEpisode } from './types';
 
 const VOLUME_STORAGE_KEY = 'tashiotv.volume';
+const VIEWER_ID_STORAGE_KEY = 'tashiotv.viewerId';
 const FS_HUD_HIDE_MS = 1500;
+
+function getViewerClientId(): string {
+  try {
+    const existing = window.localStorage.getItem(VIEWER_ID_STORAGE_KEY);
+    if (existing) return existing;
+    const generated =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+    window.localStorage.setItem(VIEWER_ID_STORAGE_KEY, generated);
+    return generated;
+  } catch {
+    return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+  }
+}
 
 function readStoredVolume(): number {
   try {
@@ -87,6 +103,7 @@ const UpNextSection = memo(function UpNextSection({
 export function App() {
   const [schedule, setSchedule] = useState<Schedule | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [viewerCount, setViewerCount] = useState<number | null>(null);
 
   // Playback state
   const [muted, setMuted] = useState(true);
@@ -151,6 +168,26 @@ export function App() {
       // Ignore storage write errors
     }
   }, [volume]);
+
+  // Subscribe to live viewer count via SSE
+  useEffect(() => {
+    if (typeof EventSource === 'undefined') return;
+    const clientId = getViewerClientId();
+    const es = new EventSource(`./api/viewers?id=${encodeURIComponent(clientId)}`);
+    es.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data) as { count?: unknown };
+        if (typeof data.count === 'number' && Number.isFinite(data.count) && data.count >= 1) {
+          setViewerCount(data.count);
+        }
+      } catch {
+        // Ignore malformed payloads
+      }
+    };
+    return () => {
+      es.close();
+    };
+  }, []);
 
   // Cleanup timers on unmount
   useEffect(() => {
@@ -656,6 +693,15 @@ export function App() {
           <div className="control-bar">
             <div className="now-playing">
               <div className="now-playing-kicker">
+                {viewerCount !== null && (
+                  <>
+                    <span className="viewer-badge mono" title="Currently tuned in to TashioTV">
+                      <span className="viewer-dot" aria-hidden="true" />
+                      {viewerCount.toLocaleString()} watching
+                    </span>
+                    <span className="dot-sep">•</span>
+                  </>
+                )}
                 {activeEpisode && schedule ? (
                   <>
                     {devlogNum && <span className="mono kicker-highlight">Devlog #{devlogNum}</span>}

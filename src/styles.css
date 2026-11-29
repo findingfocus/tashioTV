@@ -504,6 +504,33 @@ body,
   font-weight: 700;
 }
 
+.viewer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #bbf7d0;
+  font-weight: 600;
+}
+
+.viewer-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.75);
+  animation: viewer-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes viewer-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
 .dot-sep {
   opacity: 0.45;
 }
