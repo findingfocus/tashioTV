@@ -7,7 +7,7 @@ servers:
 
 proxy:
   ssl: true
-  host: watch.tashio.dev
+  host: tashio.tv
   app_port: 3000
   healthcheck:
     path: /up
