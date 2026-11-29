@@ -1561,6 +1561,18 @@ body,
   .about-downloads {
     grid-template-columns: 1fr;
   }
+  .chat-msg {
+    flex-wrap: wrap;
+    row-gap: 2px;
+    column-gap: 6px;
+  }
+  .chat-msg-text {
+    flex: 1 0 100%;
+    order: 4;
+  }
+  .chat-del-btn {
+    margin-left: auto;
+  }
   .meta-stat {
     display: block;
     grid-column: 1 / -1;
