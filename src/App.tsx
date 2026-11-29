@@ -17,7 +17,18 @@ import type { BroadcastPosition, ChatMessage, Episode, Schedule, UpcomingEpisode
 
 const VOLUME_STORAGE_KEY = 'tashiotv.volume';
 const VIEWER_ID_STORAGE_KEY = 'tashiotv.viewerId';
+const CHAT_OPEN_STORAGE_KEY = 'tashiotv.chatOpen';
 const FS_HUD_HIDE_MS = 1500;
+
+function readInitialChatOpen(): boolean {
+  try {
+    const raw = window.localStorage.getItem(CHAT_OPEN_STORAGE_KEY);
+    if (raw === '0') return false;
+  } catch {
+    // Ignore storage access errors
+  }
+  return true;
+}
 
 function getViewerClientId(): string {
   try {
@@ -106,7 +117,7 @@ export function App() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [viewerCount, setViewerCount] = useState<number | null>(null);
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
-  const [showChat, setShowChat] = useState(false);
+  const [showChat, setShowChat] = useState<boolean>(readInitialChatOpen);
   const [unreadChatCount, setUnreadChatCount] = useState(0);
   const clientIdRef = useRef<string>(getViewerClientId());
   const showChatRef = useRef(showChat);
@@ -166,6 +177,15 @@ export function App() {
         setLoadError(err instanceof Error ? err.message : 'Unable to load broadcast schedule.');
       });
   }, []);
+
+  // Persist chat panel open/hidden preference
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(CHAT_OPEN_STORAGE_KEY, showChat ? '1' : '0');
+    } catch {
+      // Ignore storage write errors
+    }
+  }, [showChat]);
 
   // Persist volume preference
   useEffect(() => {
