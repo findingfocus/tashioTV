@@ -487,8 +487,9 @@ export function App() {
             target="_blank"
             rel="noopener noreferrer"
             className="ghost-btn"
+            title="Wishlist on Steam"
           >
-            Wishlist on Steam ↗
+            Steam ↗
           </a>
           <button
             type="button"

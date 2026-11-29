@@ -909,23 +909,51 @@ body,
 
 @media (max-width: 640px) {
   .site-header {
-    padding: 14px 16px 12px;
+    padding: 14px 14px 12px;
     gap: 10px;
   }
-  .header-meta {
-    margin-left: 0;
+  .brand {
+    width: 100%;
+    flex-wrap: nowrap;
     gap: 8px;
+  }
+  .brand-logo {
+    height: 30px;
+  }
+  .episode-pills {
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin-left: auto;
+  }
+  .pill {
+    font-size: 0.66rem;
+    padding: 4px 7px;
+    letter-spacing: 0.02em;
+  }
+  .pill-devlog {
+    min-width: 11.5ch;
+  }
+  .pill-tashio {
+    min-width: 17.5ch;
+  }
+  .header-meta {
+    width: 100%;
+    justify-content: flex-end;
+    margin-left: auto;
+    gap: 8px;
+  }
+  .meta-stat {
+    display: block;
+    order: 2;
+    width: 100%;
+    text-align: right;
+    margin-right: 0;
+    font-size: 0.76rem;
   }
   .header-meta .ghost-btn,
   .header-meta .yt-link-btn {
-    padding: 7px 11px;
+    padding: 7px 12px;
     font-size: 0.78rem;
-  }
-  .brand-logo {
-    height: 38px;
-  }
-  .episode-pills {
-    flex-basis: 100%;
   }
   .control-bar {
     padding: 14px;
