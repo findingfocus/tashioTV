@@ -292,7 +292,17 @@ export function App() {
       webkitExitFullscreen?: () => Promise<void> | void;
     };
 
+    const orientation = screen.orientation as (ScreenOrientation & {
+      lock?: (orientation: string) => Promise<void>;
+      unlock?: () => void;
+    }) | undefined;
+
     if (doc.fullscreenElement || doc.webkitFullscreenElement) {
+      try {
+        orientation?.unlock?.();
+      } catch {
+        // Ignore unsupported orientation unlock
+      }
       (doc.exitFullscreen?.() ?? doc.webkitExitFullscreen?.());
       return;
     }
@@ -302,13 +312,20 @@ export function App() {
       return;
     }
 
-    // Try native Fullscreen API (Desktop + Android); fall back to viewport fullscreen on iOS Safari
+    // Try native Fullscreen API (Desktop + Android); lock landscape on mobile where supported;
+    // fall back to viewport fullscreen on iOS Safari
     const req = el.requestFullscreen ?? el.webkitRequestFullscreen;
     if (typeof req === 'function') {
       try {
         const result = req.call(el);
-        if (result && typeof (result as Promise<void>).catch === 'function') {
-          (result as Promise<void>).catch(() => setPseudoFullscreen(true));
+        if (result && typeof (result as Promise<void>).then === 'function') {
+          (result as Promise<void>)
+            .then(() => {
+              if (window.matchMedia('(pointer: coarse)').matches) {
+                orientation?.lock?.('landscape')?.catch(() => {});
+              }
+            })
+            .catch(() => setPseudoFullscreen(true));
         }
       } catch {
         setPseudoFullscreen(true);
@@ -317,6 +334,26 @@ export function App() {
       setPseudoFullscreen(true);
     }
   }, [pseudoFullscreen]);
+
+  // Unlock screen orientation if user exits native fullscreen via back gesture / Escape
+  useEffect(() => {
+    const onFullscreenChange = () => {
+      const doc = document as Document & { webkitFullscreenElement?: Element | null };
+      if (!doc.fullscreenElement && !doc.webkitFullscreenElement) {
+        try {
+          (screen.orientation as (ScreenOrientation & { unlock?: () => void }) | undefined)?.unlock?.();
+        } catch {
+          // Ignore unsupported orientation unlock
+        }
+      }
+    };
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', onFullscreenChange);
+      document.removeEventListener('webkitfullscreenchange', onFullscreenChange);
+    };
+  }, []);
 
   // Lock body scroll & support Escape key when in mobile pseudo-fullscreen
   useEffect(() => {
