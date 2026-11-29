@@ -14,6 +14,7 @@ import {
 import type { BroadcastPosition, Episode, Schedule, UpcomingEpisode } from './types';
 
 const VOLUME_STORAGE_KEY = 'tashiotv.volume';
+const FS_HUD_HIDE_MS = 1500;
 
 function readStoredVolume(): number {
   try {
@@ -96,7 +97,7 @@ export function App() {
   const [selectedModalEpisode, setSelectedModalEpisode] = useState<EpisodeModalTarget | null>(null);
   const [pseudoFullscreen, setPseudoFullscreen] = useState(false);
   const [nativeFullscreen, setNativeFullscreen] = useState(false);
-  const [exitBtnVisible, setExitBtnVisible] = useState(true);
+  const [fsHudVisible, setFsHudVisible] = useState(true);
 
   // Active video loaded in the player
   const [activeEpisodeIdx, setActiveEpisodeIdx] = useState<number>(0);
@@ -109,7 +110,7 @@ export function App() {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const bumperTimerRef = useRef<number | null>(null);
   const logoShieldTimerRef = useRef<number | null>(null);
-  const exitBtnTimerRef = useRef<number | null>(null);
+  const fsHudTimerRef = useRef<number | null>(null);
   const errorTimerRef = useRef<number | null>(null);
   const consecutiveErrorsRef = useRef<number>(0);
   const playerSecondsRef = useRef<number>(0);
@@ -154,7 +155,7 @@ export function App() {
     return () => {
       if (bumperTimerRef.current) window.clearTimeout(bumperTimerRef.current);
       if (logoShieldTimerRef.current) window.clearTimeout(logoShieldTimerRef.current);
-      if (exitBtnTimerRef.current) window.clearTimeout(exitBtnTimerRef.current);
+      if (fsHudTimerRef.current) window.clearTimeout(fsHudTimerRef.current);
       if (errorTimerRef.current) window.clearTimeout(errorTimerRef.current);
     };
   }, []);
@@ -301,12 +302,12 @@ export function App() {
     [activeEpisode?.id]
   );
 
-  const showExitBtnTemporarily = useCallback(() => {
-    if (exitBtnTimerRef.current) window.clearTimeout(exitBtnTimerRef.current);
-    setExitBtnVisible(true);
-    exitBtnTimerRef.current = window.setTimeout(() => {
-      setExitBtnVisible(false);
-    }, 2500);
+  const showFsHudTemporarily = useCallback(() => {
+    if (fsHudTimerRef.current) window.clearTimeout(fsHudTimerRef.current);
+    setFsHudVisible(true);
+    fsHudTimerRef.current = window.setTimeout(() => {
+      setFsHudVisible(false);
+    }, FS_HUD_HIDE_MS);
   }, []);
 
   const handleToggleFullscreen = useCallback(() => {
@@ -385,14 +386,9 @@ export function App() {
     };
   }, []);
 
-  // Lock body scroll, auto-hide Exit button, & support Escape key when in mobile pseudo-fullscreen
+  // Lock body scroll & support Escape key when in mobile pseudo-fullscreen
   useEffect(() => {
-    if (!pseudoFullscreen) {
-      if (exitBtnTimerRef.current) window.clearTimeout(exitBtnTimerRef.current);
-      setExitBtnVisible(true);
-      return;
-    }
-    showExitBtnTemporarily();
+    if (!pseudoFullscreen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
@@ -403,7 +399,22 @@ export function App() {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [pseudoFullscreen, showExitBtnTemporarily]);
+  }, [pseudoFullscreen]);
+
+  const isAnyFullscreen = pseudoFullscreen || nativeFullscreen;
+
+  // Auto-hide fullscreen HUD (Exit button + devlog OSD) after inactivity on both desktop & mobile
+  useEffect(() => {
+    if (!isAnyFullscreen) {
+      if (fsHudTimerRef.current) window.clearTimeout(fsHudTimerRef.current);
+      setFsHudVisible(true);
+      return;
+    }
+    showFsHudTemporarily();
+    return () => {
+      if (fsHudTimerRef.current) window.clearTimeout(fsHudTimerRef.current);
+    };
+  }, [isAnyFullscreen, showFsHudTemporarily]);
 
   if (loadError) {
     return (
@@ -423,7 +434,6 @@ export function App() {
   }
 
   const isLoaded = Boolean(schedule && activeEpisode && broadcast);
-  const isAnyFullscreen = pseudoFullscreen || nativeFullscreen;
   const devlogNum = activeEpisode
     ? activeEpisode.devlogNumber != null
       ? String(activeEpisode.devlogNumber)
@@ -534,6 +544,9 @@ export function App() {
           <div
             className={`tv-stage ${pseudoFullscreen ? 'is-pseudo-fullscreen' : ''} ${isAnyFullscreen ? 'is-fullscreen' : ''}`}
             ref={stageRef}
+            onMouseMove={() => {
+              if (isAnyFullscreen) showFsHudTemporarily();
+            }}
           >
             {activeEpisode && (
               <YouTubePlayer
@@ -550,22 +563,22 @@ export function App() {
               />
             )}
 
-            {/* Strict cable shield: prevents pausing/scrubbing; clicking unmutes if muted or reveals Exit in fullscreen */}
+            {/* Strict cable shield: prevents pausing/scrubbing; clicking/tapping unmutes if muted or reveals fullscreen HUD */}
             <div
               className={`cable-shield ${muted ? 'is-muted' : ''}`}
               onClick={() => {
                 if (muted) setMuted(false);
-                if (pseudoFullscreen) showExitBtnTemporarily();
+                if (isAnyFullscreen) showFsHudTemporarily();
               }}
               title={muted ? 'Click to unmute TashioTV' : 'TashioTV 24/7 Devlog Broadcast'}
             />
 
-            {/* Exit button for mobile pseudo-fullscreen (auto-hides after 2.5s, tap stage to reveal) */}
-            {pseudoFullscreen && (
+            {/* Exit button for fullscreen (auto-hides with devlog OSD; mouse move on desktop or tap on mobile reveals) */}
+            {isAnyFullscreen && (
               <button
                 type="button"
-                className={`exit-fs-btn ${exitBtnVisible ? 'is-visible' : ''}`}
-                onClick={() => setPseudoFullscreen(false)}
+                className={`exit-fs-btn ${fsHudVisible ? 'is-visible' : ''}`}
+                onClick={handleToggleFullscreen}
                 aria-label="Exit fullscreen"
               >
                 ✕ Exit
@@ -576,7 +589,7 @@ export function App() {
             {activeEpisode && (
               <button
                 type="button"
-                className="osd-bug"
+                className={`osd-bug ${fsHudVisible ? 'is-visible' : ''}`}
                 onClick={() => {
                   const doc = document as Document & { webkitFullscreenElement?: Element | null };
                   if (pseudoFullscreen || doc.fullscreenElement || doc.webkitFullscreenElement) return;
