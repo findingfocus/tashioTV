@@ -891,6 +891,9 @@ body,
   .brand-logo {
     height: 38px;
   }
+  .episode-pills {
+    flex-basis: 100%;
+  }
   .control-bar {
     padding: 14px;
   }
