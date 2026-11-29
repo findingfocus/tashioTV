@@ -506,23 +506,25 @@ export function App() {
                 }`
               : '24/7 Devlog Broadcast'}
           </span>
-          <a
-            href={`https://www.youtube.com/${schedule?.channelHandle || '@findingfocus'}?sub_confirmation=1`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="yt-link-btn"
-            title="Subscribe on YouTube"
-          >
-            Subscribe
-          </a>
-          <button
-            type="button"
-            className="ghost-btn"
-            disabled={!schedule}
-            onClick={() => setShowGuideModal(true)}
-          >
-            Episode Guide
-          </button>
+          <div className="header-actions">
+            <a
+              href={`https://www.youtube.com/${schedule?.channelHandle || '@findingfocus'}?sub_confirmation=1`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="yt-link-btn"
+              title="Subscribe on YouTube"
+            >
+              Subscribe
+            </a>
+            <button
+              type="button"
+              className="ghost-btn"
+              disabled={!schedule}
+              onClick={() => setShowGuideModal(true)}
+            >
+              Episode Guide
+            </button>
+          </div>
         </div>
       </header>
 
