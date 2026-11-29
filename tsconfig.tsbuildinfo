@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/types.ts","./src/components/guidemodal.tsx","./src/components/youtubeplayer.tsx","./src/lib/broadcast.ts"],"version":"5.9.3"}
+{"root":["./src/app.tsx","./src/main.tsx","./src/types.ts","./src/components/episodemodal.tsx","./src/components/guidemodal.tsx","./src/components/youtubeplayer.tsx","./src/lib/broadcast.ts"],"version":"5.9.3"}

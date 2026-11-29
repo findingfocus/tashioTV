@@ -1,6 +1,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+export function sanitizeDescription(text) {
+  if (typeof text !== 'string') return '';
+  return text
+    .replace(/\s*that takes place in the world of The Name of the Wind/gi, '')
+    .replace(/https?:\/\/github\.com\/findingfocus\/kvotheDX/gi, 'https://github.com/findingfocus/tashio')
+    .replace(/\bkvothe\b/gi, (m) => (m[0] === m[0].toUpperCase() ? 'Tashio' : 'tashio'))
+    .replace(/[ \t]+\n/g, '\n')
+    .trim();
+}
+
 /**
  * Parses an ISO 8601 duration string (e.g. "PT1H12M34S") into total seconds.
  */
@@ -145,8 +155,9 @@ export function buildSchedule({ candidates, config, existingSchedule }) {
     kept.push(video);
   }
 
-  // Build cumulative offsets
+  // Build cumulative offsets & separate descriptions map (lazy-loaded by frontend)
   let cursor = 0;
+  const descriptions = {};
   const episodes = kept.map((v, idx) => {
     const ep = {
       index: idx + 1,
@@ -157,6 +168,10 @@ export function buildSchedule({ candidates, config, existingSchedule }) {
       durationSeconds: Math.round(v.durationSeconds),
       startOffset: cursor,
     };
+    const cleanDesc = sanitizeDescription(v.description);
+    if (cleanDesc.length > 0) {
+      descriptions[v.id] = cleanDesc;
+    }
     cursor += ep.durationSeconds;
     return ep;
   });
@@ -203,18 +218,26 @@ export function buildSchedule({ candidates, config, existingSchedule }) {
     episodes,
   };
 
-  return { schedule, skipped };
+  return { schedule, descriptions, skipped };
 }
 
-export function writeScheduleFiles({ rootDir, schedule, skipped }) {
+export function writeScheduleFiles({ rootDir, schedule, descriptions, skipped }) {
   const schedulePath = path.join(rootDir, 'public', 'schedule.json');
+  const descriptionsPath = path.join(rootDir, 'public', 'descriptions.json');
   const skippedPath = path.join(rootDir, 'scripts', 'skipped.json');
 
   fs.mkdirSync(path.dirname(schedulePath), { recursive: true });
   const tmpSchedulePath = `${schedulePath}.tmp`;
   fs.writeFileSync(tmpSchedulePath, JSON.stringify(schedule, null, 2) + '\n', 'utf8');
   fs.renameSync(tmpSchedulePath, schedulePath);
+
+  if (descriptions) {
+    const tmpDescPath = `${descriptionsPath}.tmp`;
+    fs.writeFileSync(tmpDescPath, JSON.stringify(descriptions) + '\n', 'utf8');
+    fs.renameSync(tmpDescPath, descriptionsPath);
+  }
+
   fs.writeFileSync(skippedPath, JSON.stringify(skipped, null, 2) + '\n', 'utf8');
 
-  return { schedulePath, skippedPath };
+  return { schedulePath, descriptionsPath, skippedPath };
 }

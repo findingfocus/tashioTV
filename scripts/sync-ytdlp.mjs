@@ -64,8 +64,8 @@ const candidates = sliceOldestFirst.map((item) => {
   };
 });
 
-const { schedule, skipped } = buildSchedule({ candidates, config, existingSchedule });
-const { schedulePath, skippedPath } = writeScheduleFiles({ rootDir, schedule, skipped });
+const { schedule, descriptions, skipped } = buildSchedule({ candidates, config, existingSchedule });
+const { schedulePath, skippedPath } = writeScheduleFiles({ rootDir, schedule, descriptions, skipped });
 
 const totalHours = (schedule.totalDurationSeconds / 3600).toFixed(1);
 console.log(`\nSync complete (yt-dlp)!`);

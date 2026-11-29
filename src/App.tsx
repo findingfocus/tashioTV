@@ -1,4 +1,5 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { EpisodeModal } from './components/EpisodeModal';
 import { GuideModal } from './components/GuideModal';
 import { loadYouTubeIframeAPI, YouTubePlayer } from './components/YouTubePlayer';
 import {
@@ -31,9 +32,11 @@ function readStoredVolume(): number {
 const UpNextSection = memo(function UpNextSection({
   upcoming,
   clockMs,
+  onSelectEpisode,
 }: {
   upcoming: UpcomingEpisode[];
   clockMs: number;
+  onSelectEpisode: (item: UpcomingEpisode) => void;
 }) {
   return (
     <section className="guide-section">
@@ -48,25 +51,27 @@ const UpNextSection = memo(function UpNextSection({
         </p>
       ) : (
         <div className="up-next-grid">
-          {upcoming.map(({ episode, airTime }, idx) => (
-            <a
-              key={`${episode.id}-${idx}`}
-              href={getYouTubeUrl(episode.id)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass-card up-next-card"
-            >
-              <div className="up-next-top">
-                <span className="air-time">{formatLocalTime(airTime)}</span>
-                <span className="mono ep-len">{formatTimecode(episode.durationSeconds)}</span>
-              </div>
-              <div className="up-next-title">{episode.title}</div>
-              <div className="up-next-foot">
-                <span className="mono">Tashio Ep {episode.index}</span>
-                <span className="open-hint">YouTube ↗</span>
-              </div>
-            </a>
-          ))}
+          {upcoming.map((item, idx) => {
+            const { episode, airTime } = item;
+            return (
+              <button
+                key={`${episode.id}-${idx}`}
+                type="button"
+                onClick={() => onSelectEpisode(item)}
+                className="glass-card up-next-card"
+              >
+                <div className="up-next-top">
+                  <span className="air-time">{formatLocalTime(airTime)}</span>
+                  <span className="mono ep-len">{formatTimecode(episode.durationSeconds)}</span>
+                </div>
+                <div className="up-next-title">{episode.title}</div>
+                <div className="up-next-foot">
+                  <span className="mono">Tashio Ep {episode.index}</span>
+                  <span className="open-hint">Details</span>
+                </div>
+              </button>
+            );
+          })}
         </div>
       )}
     </section>
@@ -84,6 +89,7 @@ export function App() {
   const [showLogoShield, setShowLogoShield] = useState(true);
   const [showBumper, setShowBumper] = useState(false);
   const [showGuideModal, setShowGuideModal] = useState(false);
+  const [selectedUpcoming, setSelectedUpcoming] = useState<UpcomingEpisode | null>(null);
   const [pseudoFullscreen, setPseudoFullscreen] = useState(false);
 
   // Active video loaded in the player
@@ -267,6 +273,10 @@ export function App() {
 
   const handleCloseGuideModal = useCallback(() => {
     setShowGuideModal(false);
+  }, []);
+
+  const handleCloseEpisodeModal = useCallback(() => {
+    setSelectedUpcoming(null);
   }, []);
 
   const handleToggleFullscreen = useCallback(() => {
@@ -601,7 +611,11 @@ export function App() {
         </section>
 
         {/* Up Next TV Guide Strip */}
-        <UpNextSection upcoming={broadcast.upcoming} clockMs={clockMs} />
+        <UpNextSection
+          upcoming={broadcast.upcoming}
+          clockMs={clockMs}
+          onSelectEpisode={setSelectedUpcoming}
+        />
       </main>
 
       {/* Footer matching tashio.dev */}
@@ -615,6 +629,14 @@ export function App() {
           schedule={schedule}
           activeEpisodeId={activeEpisode.id}
           onClose={handleCloseGuideModal}
+        />
+      )}
+
+      {/* Up Next Episode Preview Modal */}
+      {selectedUpcoming && (
+        <EpisodeModal
+          item={selectedUpcoming}
+          onClose={handleCloseEpisodeModal}
         />
       )}
     </div>

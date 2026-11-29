@@ -27,25 +27,25 @@ const MIME_TYPES = {
 const COMPRESSIBLE_EXTS = new Set(['.html', '.js', '.css', '.json', '.svg', '.webmanifest']);
 const LONG_CACHE_EXTS = new Set(['.webp', '.png', '.ico', '.svg', '.woff2']);
 
-async function getLiveSchedulePath() {
+async function getLiveDataFilePath(filename) {
   if (DATA_DIR) {
-    const persisted = path.join(DATA_DIR, 'schedule.json');
+    const persisted = path.join(DATA_DIR, filename);
     try {
       await fs.promises.access(persisted);
       return persisted;
     } catch {
-      // Fall back to bundled schedule.json
+      // Fall back to bundled file in dist/
     }
   }
-  return path.join(DIST_DIR, 'schedule.json');
+  return path.join(DIST_DIR, filename);
 }
 
-function getLiveSchedulePathSync() {
+function getLiveDataFilePathSync(filename) {
   if (DATA_DIR) {
-    const persisted = path.join(DATA_DIR, 'schedule.json');
+    const persisted = path.join(DATA_DIR, filename);
     if (fs.existsSync(persisted)) return persisted;
   }
-  return path.join(DIST_DIR, 'schedule.json');
+  return path.join(DIST_DIR, filename);
 }
 
 function makeEtag(stat) {
@@ -122,13 +122,15 @@ async function serveFile(req, res, filePath, cacheControl) {
   }
 }
 
-// Seed DATA_DIR/schedule.json from bundled dist/schedule.json on first boot
+// Seed DATA_DIR files from bundled dist/ on first boot
 if (DATA_DIR) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
-  const persisted = path.join(DATA_DIR, 'schedule.json');
-  const bundled = path.join(DIST_DIR, 'schedule.json');
-  if (!fs.existsSync(persisted) && fs.existsSync(bundled)) {
-    fs.copyFileSync(bundled, persisted);
+  for (const filename of ['schedule.json', 'descriptions.json']) {
+    const persisted = path.join(DATA_DIR, filename);
+    const bundled = path.join(DIST_DIR, filename);
+    if (!fs.existsSync(persisted) && fs.existsSync(bundled)) {
+      fs.copyFileSync(bundled, persisted);
+    }
   }
 }
 
@@ -157,9 +159,15 @@ function maybeSyncOnStartup() {
     return;
   }
   try {
-    const current = JSON.parse(fs.readFileSync(getLiveSchedulePathSync(), 'utf8'));
+    const current = JSON.parse(fs.readFileSync(getLiveDataFilePathSync('schedule.json'), 'utf8'));
+    const hasDescriptions = fs.existsSync(getLiveDataFilePathSync('descriptions.json'));
     const ageHours = (Date.now() - Date.parse(current.updatedAt || 0)) / 36e5;
-    if ((current.totalEpisodes || 0) <= 1 || Number.isNaN(ageHours) || ageHours >= SYNC_INTERVAL_HOURS) {
+    if (
+      !hasDescriptions ||
+      (current.totalEpisodes || 0) <= 1 ||
+      Number.isNaN(ageHours) ||
+      ageHours >= SYNC_INTERVAL_HOURS
+    ) {
       runBackgroundSync();
     }
   } catch {
@@ -177,10 +185,10 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Always revalidate schedule.json (fast 304 via ETag when unchanged)
-  if (urlPath === '/schedule.json') {
-    const schedPath = await getLiveSchedulePath();
-    await serveFile(req, res, schedPath, 'no-cache');
+  // Always revalidate schedule.json & descriptions.json (fast 304 via ETag when unchanged)
+  if (urlPath === '/schedule.json' || urlPath === '/descriptions.json') {
+    const dataPath = await getLiveDataFilePath(urlPath.slice(1));
+    await serveFile(req, res, dataPath, 'no-cache');
     return;
   }
 

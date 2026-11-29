@@ -154,12 +154,19 @@ async function main() {
   const videoIds = await fetchPlaylistVideoIds(uploadsId, config.startVideoId);
   const candidates = await fetchVideoDetails(videoIds);
 
-  const { schedule, skipped } = buildSchedule({ candidates, config, existingSchedule });
+  const { schedule, descriptions, skipped } = buildSchedule({ candidates, config, existingSchedule });
   const skippedPath = path.join(rootDir, 'scripts', 'skipped.json');
+  const descriptionsPath = path.join(path.dirname(outputSchedulePath), 'descriptions.json');
   fs.mkdirSync(path.dirname(outputSchedulePath), { recursive: true });
+
   const tmpSchedulePath = `${outputSchedulePath}.tmp`;
   fs.writeFileSync(tmpSchedulePath, JSON.stringify(schedule, null, 2) + '\n', 'utf8');
   fs.renameSync(tmpSchedulePath, outputSchedulePath);
+
+  const tmpDescPath = `${descriptionsPath}.tmp`;
+  fs.writeFileSync(tmpDescPath, JSON.stringify(descriptions) + '\n', 'utf8');
+  fs.renameSync(tmpDescPath, descriptionsPath);
+
   fs.writeFileSync(skippedPath, JSON.stringify(skipped, null, 2) + '\n', 'utf8');
 
   const totalHours = (schedule.totalDurationSeconds / 3600).toFixed(1);
