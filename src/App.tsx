@@ -704,9 +704,7 @@ export function App() {
                 )}
                 {activeEpisode && schedule ? (
                   <>
-                    {devlogNum && <span className="mono kicker-highlight">Devlog #{devlogNum}</span>}
-                    {devlogNum && <span className="dot-sep">•</span>}
-                    <span className="mono">
+                    <span className="mono kicker-highlight">
                       Tashio Ep {activeEpisode.index} / {schedule.totalEpisodes}
                     </span>
                     <span className="dot-sep">•</span>
