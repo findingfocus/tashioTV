@@ -1,4 +1,5 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AboutModal } from './components/AboutModal';
 import { EpisodeModal, loadDescriptions, type EpisodeModalTarget } from './components/EpisodeModal';
 import { GuideModal } from './components/GuideModal';
 import { loadYouTubeIframeAPI, YouTubePlayer } from './components/YouTubePlayer';
@@ -94,6 +95,7 @@ export function App() {
   const [showLogoShield, setShowLogoShield] = useState(true);
   const [showBumper, setShowBumper] = useState(false);
   const [showGuideModal, setShowGuideModal] = useState(false);
+  const [showAboutModal, setShowAboutModal] = useState(false);
   const [selectedModalEpisode, setSelectedModalEpisode] = useState<EpisodeModalTarget | null>(null);
   const [pseudoFullscreen, setPseudoFullscreen] = useState(false);
   const [nativeFullscreen, setNativeFullscreen] = useState(false);
@@ -284,6 +286,10 @@ export function App() {
 
   const handleCloseGuideModal = useCallback(() => {
     setShowGuideModal(false);
+  }, []);
+
+  const handleCloseAboutModal = useCallback(() => {
+    setShowAboutModal(false);
   }, []);
 
   const handleCloseEpisodeModal = useCallback(() => {
@@ -517,6 +523,14 @@ export function App() {
               : '24/7 Devlog Broadcast'}
           </span>
           <div className="header-actions">
+            <button
+              type="button"
+              className="ghost-btn about-btn"
+              onClick={() => setShowAboutModal(true)}
+            >
+              <span className="about-btn-long">What is Tashio Tempo?</span>
+              <span className="about-btn-short">About</span>
+            </button>
             <a
               href={`https://www.youtube.com/${schedule?.channelHandle || '@findingfocus'}?sub_confirmation=1`}
               target="_blank"
@@ -824,6 +838,14 @@ export function App() {
         <EpisodeModal
           item={selectedModalEpisode}
           onClose={handleCloseEpisodeModal}
+        />
+      )}
+
+      {/* About Tashio Tempo Modal */}
+      {showAboutModal && (
+        <AboutModal
+          schedule={schedule}
+          onClose={handleCloseAboutModal}
         />
       )}
     </div>

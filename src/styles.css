@@ -217,6 +217,10 @@ body,
   gap: 10px;
 }
 
+.about-btn-short {
+  display: none;
+}
+
 .meta-stat {
   font-size: 0.84rem;
   color: var(--text-muted);
@@ -968,6 +972,212 @@ body,
   gap: 10px;
 }
 
+/* About Tashio Tempo Modal */
+.about-modal-backdrop {
+  z-index: 165;
+}
+
+.about-modal-panel {
+  max-width: 540px;
+  max-height: 85vh;
+}
+
+.about-modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.about-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.about-logo {
+  height: 54px;
+  width: auto;
+  aspect-ratio: 543 / 243;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.about-text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-lead {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.about-copy {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.about-copy strong {
+  color: var(--text);
+}
+
+.about-primary-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.about-release {
+  border-top: 1px solid var(--glass-border);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-release-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.about-release-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--header-color);
+}
+
+.about-release-link {
+  font-size: 0.78rem;
+  color: #93c5fd;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.about-release-link:hover {
+  color: #dbeafe;
+  text-decoration: underline;
+}
+
+.about-downloads {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.about-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(220, 38, 38, 0.45);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.about-dl-btn:hover {
+  background: rgba(239, 68, 68, 0.62);
+  transform: translateY(-1px);
+}
+
+.about-dl-icon {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+  display: block;
+}
+
+.about-modal-footer {
+  padding: 13px 20px;
+  border-top: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.about-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.about-btn-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.about-source-link {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.about-source-link:hover {
+  color: var(--header-color);
+  text-decoration: underline;
+}
+
+.about-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #ffffff;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.about-cta-play {
+  background: rgba(147, 51, 234, 0.72);
+  border: 1px solid rgba(216, 180, 254, 0.55);
+}
+
+.about-cta-steam {
+  background: rgba(0, 135, 180, 0.72);
+  border: 1px solid rgba(125, 211, 252, 0.5);
+}
+
+.about-cta-forgejo {
+  background: rgba(234, 88, 12, 0.72);
+  border: 1px solid rgba(253, 186, 116, 0.5);
+}
+
+.about-cta-github {
+  background: var(--green-glass);
+  border: 1px solid var(--green-border);
+}
+
+.about-cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
 /* Error / Loading */
 .error-screen {
   position: relative;
@@ -995,7 +1205,7 @@ body,
   color: var(--header-color);
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1220px) {
   .meta-stat {
     display: none;
   }
@@ -1046,12 +1256,26 @@ body,
     grid-column: 2;
     grid-row: 2;
     justify-content: flex-end;
-    gap: 8px;
+    gap: 6px;
+  }
+  .about-btn-long {
+    display: none;
+  }
+  .about-btn-short {
+    display: inline;
   }
   .header-actions .ghost-btn,
   .header-actions .yt-link-btn {
-    padding: 6px 11px;
-    font-size: 0.78rem;
+    padding: 6px 10px;
+    font-size: 0.76rem;
+  }
+  .about-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .about-primary-actions,
+  .about-downloads {
+    grid-template-columns: 1fr;
   }
   .meta-stat {
     display: block;
