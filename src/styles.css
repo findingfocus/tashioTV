@@ -178,11 +178,10 @@ body,
 }
 
 .pill {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-variant-numeric: tabular-nums;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   padding: 5px 11px;
   border-radius: 10px;
   backdrop-filter: blur(8px);
@@ -191,14 +190,14 @@ body,
 }
 
 .pill-devlog {
-  min-width: 13ch;
+  min-width: 11.5ch;
   background: rgba(30, 58, 138, 0.55);
   border: 1px solid rgba(147, 197, 253, 0.4);
   color: var(--header-color);
 }
 
 .pill-tashio {
-  min-width: 21ch;
+  min-width: 18.5ch;
   background: rgba(88, 28, 135, 0.48);
   border: 1px solid rgba(192, 132, 252, 0.35);
   color: #e9d5ff;
@@ -1015,10 +1014,10 @@ body,
     letter-spacing: 0.02em;
   }
   .pill-devlog {
-    min-width: 11.5ch;
+    min-width: 10.5ch;
   }
   .pill-tashio {
-    min-width: 17.5ch;
+    min-width: 16.5ch;
   }
   .header-meta {
     width: 100%;

@@ -7,6 +7,7 @@ import {
   formatCompactCount,
   formatLocalTime,
   formatTimecode,
+  formatTotalHours,
   getBroadcastPosition,
   getYouTubeUrl,
 } from './lib/broadcast';
@@ -476,7 +477,7 @@ export function App() {
             target="_blank"
             rel="noopener noreferrer"
             className="logo-link"
-            title="Visit tashio.dev"
+            title="Tashio Tempo - Official Website"
           >
             <img src="./tashiotempologo.webp" alt="Tashio Tempo" className="brand-logo" />
           </a>
@@ -498,9 +499,9 @@ export function App() {
         <div className="header-meta">
           <span className="meta-stat">
             {schedule
-              ? `${schedule.totalEpisodes} devlogs • ${Math.round(schedule.totalDurationSeconds / 3600)}h loop${
+              ? `${schedule.totalEpisodes} devlogs • ${formatTotalHours(schedule.totalDurationSeconds)} loop${
                   schedule.subscriberCount != null
-                    ? ` • ${formatCompactCount(schedule.subscriberCount)} subs`
+                    ? ` • ${formatCompactCount(schedule.subscriberCount)} subscribers`
                     : ''
                 }`
               : '24/7 Devlog Broadcast'}
