@@ -26,6 +26,8 @@ env:
     SYNC_INTERVAL_HOURS: 24
   secret:
     - YOUTUBE_API_KEY
+    - OPENAI_API_KEY
+    - CHAT_ADMIN_KEY
 
 # Persist schedule.json across deploys so broadcast epoch stays seamless
 volumes:

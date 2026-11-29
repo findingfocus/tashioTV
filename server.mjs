@@ -4,8 +4,14 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
+import { createLiveHub } from './server/chat.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const envPath = path.join(__dirname, '.env');
+if (fs.existsSync(envPath) && typeof process.loadEnvFile === 'function') {
+  process.loadEnvFile(envPath);
+}
+
 const PORT = Number(process.env.PORT || 3000);
 const DIST_DIR = path.join(__dirname, 'dist');
 const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : null;
@@ -27,88 +33,9 @@ const MIME_TYPES = {
 const COMPRESSIBLE_EXTS = new Set(['.html', '.js', '.css', '.json', '.svg', '.webmanifest']);
 const LONG_CACHE_EXTS = new Set(['.webp', '.png', '.ico', '.svg', '.woff2']);
 
-// Live viewer tracking via Server-Sent Events (deduplicated per browser clientId)
-const viewerGroups = new Map(); // clientId -> Set<http.ServerResponse>
-const allViewerResponses = new Set();
-let viewerSeq = 0;
-let lastBroadcastCount = -1;
-let broadcastTimer = null;
-
-function flushViewerBroadcast() {
-  broadcastTimer = null;
-  const count = viewerGroups.size;
-  if (count === lastBroadcastCount) return;
-  lastBroadcastCount = count;
-  const payload = `data: ${JSON.stringify({ count })}\n\n`;
-  for (const res of allViewerResponses) {
-    try {
-      res.write(payload);
-    } catch {
-      // Closed socket will be cleaned up by its close/error handler
-    }
-  }
-}
-
-function scheduleViewerBroadcast() {
-  if (broadcastTimer) return;
-  broadcastTimer = setTimeout(flushViewerBroadcast, 300);
-}
-
-function handleViewersStream(req, res) {
-  const parsedUrl = new URL(req.url || '/api/viewers', 'http://localhost');
-  const rawId = (parsedUrl.searchParams.get('id') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
-  const clientId = rawId || `anon-${++viewerSeq}`;
-
-  res.writeHead(200, {
-    'Content-Type': 'text/event-stream; charset=utf-8',
-    'Cache-Control': 'no-cache, no-transform',
-    Connection: 'keep-alive',
-    'X-Accel-Buffering': 'no',
-  });
-
-  let group = viewerGroups.get(clientId);
-  if (!group) {
-    group = new Set();
-    viewerGroups.set(clientId, group);
-  }
-  group.add(res);
-  allViewerResponses.add(res);
-
-  const currentCount = viewerGroups.size;
-  res.write(`data: ${JSON.stringify({ count: currentCount })}\n\n`);
-  if (currentCount !== lastBroadcastCount) {
-    scheduleViewerBroadcast();
-  }
-
-  let cleaned = false;
-  const cleanup = () => {
-    if (cleaned) return;
-    cleaned = true;
-    allViewerResponses.delete(res);
-    const clientSet = viewerGroups.get(clientId);
-    if (clientSet) {
-      clientSet.delete(res);
-      if (clientSet.size === 0) {
-        viewerGroups.delete(clientId);
-      }
-    }
-    scheduleViewerBroadcast();
-  };
-
-  req.on('close', cleanup);
-  res.on('error', cleanup);
-}
-
-// Keep SSE connections alive through reverse proxies (e.g., Kamal Proxy)
-setInterval(() => {
-  for (const res of allViewerResponses) {
-    try {
-      res.write(': ping\n\n');
-    } catch {
-      // Ignore write errors; close/error handler cleans up
-    }
-  }
-}, 25_000).unref();
+const liveHub = createLiveHub({
+  persistPath: DATA_DIR ? path.join(DATA_DIR, 'chat.json') : null,
+});
 
 async function getLiveDataFilePath(filename) {
   if (DATA_DIR) {
@@ -269,10 +196,10 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Live viewer count stream (SSE)
-  if (urlPath === '/api/viewers') {
-    handleViewersStream(req, res);
-    return;
+  // Live viewer count + chat API (SSE & REST)
+  if (urlPath.startsWith('/api/')) {
+    const handled = await liveHub.handleApiRequest(req, res, urlPath);
+    if (handled) return;
   }
 
   // Always revalidate schedule.json & descriptions.json (fast 304 via ETag when unchanged)

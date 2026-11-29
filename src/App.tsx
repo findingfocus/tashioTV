@@ -1,5 +1,6 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AboutModal } from './components/AboutModal';
+import { ChatPanel } from './components/ChatPanel';
 import { EpisodeModal, loadDescriptions, type EpisodeModalTarget } from './components/EpisodeModal';
 import { GuideModal } from './components/GuideModal';
 import { loadYouTubeIframeAPI, YouTubePlayer } from './components/YouTubePlayer';
@@ -12,7 +13,7 @@ import {
   getBroadcastPosition,
   getYouTubeUrl,
 } from './lib/broadcast';
-import type { BroadcastPosition, Episode, Schedule, UpcomingEpisode } from './types';
+import type { BroadcastPosition, ChatMessage, Episode, Schedule, UpcomingEpisode } from './types';
 
 const VOLUME_STORAGE_KEY = 'tashiotv.volume';
 const VIEWER_ID_STORAGE_KEY = 'tashiotv.viewerId';
@@ -104,6 +105,12 @@ export function App() {
   const [schedule, setSchedule] = useState<Schedule | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [viewerCount, setViewerCount] = useState<number | null>(null);
+  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
+  const [showChat, setShowChat] = useState(false);
+  const [unreadChatCount, setUnreadChatCount] = useState(0);
+  const clientIdRef = useRef<string>(getViewerClientId());
+  const showChatRef = useRef(showChat);
+  showChatRef.current = showChat;
 
   // Playback state
   const [muted, setMuted] = useState(true);
@@ -169,11 +176,10 @@ export function App() {
     }
   }, [volume]);
 
-  // Subscribe to live viewer count via SSE
+  // Subscribe to live viewer count & chat events via SSE
   useEffect(() => {
     if (typeof EventSource === 'undefined') return;
-    const clientId = getViewerClientId();
-    const es = new EventSource(`./api/viewers?id=${encodeURIComponent(clientId)}`);
+    const es = new EventSource(`./api/viewers?id=${encodeURIComponent(clientIdRef.current)}`);
     es.onmessage = (event) => {
       try {
         const data = JSON.parse(event.data) as { count?: unknown };
@@ -184,6 +190,43 @@ export function App() {
         // Ignore malformed payloads
       }
     };
+    es.addEventListener('chat_history', (event) => {
+      try {
+        const history = JSON.parse((event as MessageEvent).data) as ChatMessage[];
+        if (Array.isArray(history)) {
+          setChatMessages(history);
+        }
+      } catch {
+        // Ignore malformed payloads
+      }
+    });
+    es.addEventListener('chat_message', (event) => {
+      try {
+        const msg = JSON.parse((event as MessageEvent).data) as ChatMessage;
+        if (msg && typeof msg.id === 'string') {
+          setChatMessages((prev) => [...prev.slice(-59), msg]);
+          if (!showChatRef.current) {
+            setUnreadChatCount((n) => n + 1);
+          }
+        }
+      } catch {
+        // Ignore malformed payloads
+      }
+    });
+    es.addEventListener('chat_delete', (event) => {
+      try {
+        const { id } = JSON.parse((event as MessageEvent).data) as { id?: string };
+        if (id) {
+          setChatMessages((prev) => prev.filter((m) => m.id !== id));
+        }
+      } catch {
+        // Ignore malformed payloads
+      }
+    });
+    es.addEventListener('chat_clear', () => {
+      setChatMessages([]);
+      setUnreadChatCount(0);
+    });
     return () => {
       es.close();
     };
@@ -327,6 +370,18 @@ export function App() {
 
   const handleCloseAboutModal = useCallback(() => {
     setShowAboutModal(false);
+  }, []);
+
+  const handleToggleChat = useCallback(() => {
+    setShowChat((open) => {
+      const next = !open;
+      if (next) setUnreadChatCount(0);
+      return next;
+    });
+  }, []);
+
+  const handleCloseChat = useCallback(() => {
+    setShowChat(false);
   }, []);
 
   const handleCloseEpisodeModal = useCallback(() => {
@@ -769,6 +824,24 @@ export function App() {
 
               <button
                 type="button"
+                className={`ghost-btn chat-toggle-btn ${showChat ? 'is-active' : ''}`}
+                onClick={handleToggleChat}
+                aria-expanded={showChat}
+                title={showChat ? 'Hide chat' : 'Open channel chat'}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+                Chat
+                {!showChat && unreadChatCount > 0 && (
+                  <span className="chat-unread-badge mono">
+                    {unreadChatCount > 99 ? '99+' : unreadChatCount}
+                  </span>
+                )}
+              </button>
+
+              <button
+                type="button"
                 className="ghost-btn"
                 onClick={handleToggleFullscreen}
                 aria-label="Toggle fullscreen"
@@ -799,6 +872,16 @@ export function App() {
             </div>
           </div>
         </section>
+
+        {/* Collapsible Live Channel Chat */}
+        {showChat && (
+          <ChatPanel
+            messages={chatMessages}
+            clientId={clientIdRef.current}
+            viewerCount={viewerCount}
+            onClose={handleCloseChat}
+          />
+        )}
 
         {/* Up Next TV Guide Strip */}
         {broadcast && (

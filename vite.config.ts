@@ -1,67 +1,40 @@
-import type { ServerResponse } from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { createLiveHub } from './server/chat.mjs';
 
-function devViewersSsePlugin(): Plugin {
-  const groups = new Map<string, Set<ServerResponse>>();
-  const all = new Set<ServerResponse>();
-  let seq = 0;
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-  const broadcast = () => {
-    const payload = `data: ${JSON.stringify({ count: groups.size })}\n\n`;
-    for (const res of all) {
-      try {
-        res.write(payload);
-      } catch {
-        // Ignore closed streams
-      }
-    }
-  };
+function devLiveHubPlugin(): Plugin {
+  const envPath = path.join(__dirname, '.env');
+  if (fs.existsSync(envPath) && typeof process.loadEnvFile === 'function') {
+    process.loadEnvFile(envPath);
+  }
+  const liveHub = createLiveHub();
 
   return {
-    name: 'dev-viewers-sse',
+    name: 'dev-live-hub',
     configureServer(server) {
-      server.middlewares.use('/api/viewers', (req, res) => {
-        const parsed = new URL(req.url || '/', 'http://localhost');
-        const rawId = (parsed.searchParams.get('id') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
-        const clientId = rawId || `dev-${++seq}`;
-
-        res.writeHead(200, {
-          'Content-Type': 'text/event-stream; charset=utf-8',
-          'Cache-Control': 'no-cache, no-transform',
-          Connection: 'keep-alive',
-        });
-
-        let group = groups.get(clientId);
-        if (!group) {
-          group = new Set();
-          groups.set(clientId, group);
+      server.middlewares.use((req, res, next) => {
+        const urlPath = (req.url || '/').split('?')[0];
+        if (!urlPath.startsWith('/api/')) {
+          next();
+          return;
         }
-        group.add(res);
-        all.add(res);
-        broadcast();
-
-        let cleaned = false;
-        const cleanup = () => {
-          if (cleaned) return;
-          cleaned = true;
-          all.delete(res);
-          const set = groups.get(clientId);
-          if (set) {
-            set.delete(res);
-            if (set.size === 0) groups.delete(clientId);
-          }
-          broadcast();
-        };
-
-        req.on('close', cleanup);
-        res.on('error', cleanup);
+        void liveHub
+          .handleApiRequest(req, res, urlPath)
+          .then((handled) => {
+            if (!handled) next();
+          })
+          .catch(next);
       });
     },
   };
 }
 
 export default defineConfig({
-  plugins: [react(), devViewersSsePlugin()],
+  plugins: [react(), devLiveHubPlugin()],
   base: './',
 });

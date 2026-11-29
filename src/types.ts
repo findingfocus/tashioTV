@@ -33,3 +33,11 @@ export interface BroadcastPosition {
   progressPercent: number;
   upcoming: UpcomingEpisode[];
 }
+
+export interface ChatMessage {
+  id: string;
+  name: string;
+  text: string;
+  ts: number;
+  isDev?: boolean;
+}
