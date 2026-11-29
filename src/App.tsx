@@ -449,13 +449,13 @@ export function App() {
           <div className="episode-pills">
             {(!isLoaded || devlogNum) && (
               <span className="pill pill-devlog">
-                {isLoaded && devlogNum ? `DEVLOG #${devlogNum}` : 'DEVLOG #'}
+                {isLoaded && devlogNum ? `DEVLOG #${devlogNum}` : 'DEVLOG #---'}
               </span>
             )}
             <span className="pill pill-tashio">
               {isLoaded && activeEpisode && schedule
                 ? `TASHIO EP ${activeEpisode.index} / ${schedule.totalEpisodes}`
-                : 'TASHIO EP'}
+                : 'TASHIO EP --- / ---'}
             </span>
           </div>
         </div>
