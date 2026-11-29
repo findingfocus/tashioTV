@@ -387,27 +387,22 @@ export function App() {
     );
   }
 
-  if (!schedule || !activeEpisode || !broadcast) {
-    return (
-      <div className="app-shell">
-        <div className="bg-backdrop" aria-hidden="true">
-          <img src="./volcano.webp" alt="" className="bg-image" />
-          <div className="bg-gradient" />
-        </div>
-        <div className="error-screen">
-          <div className="loading-badge">TUNING TASHIO TV...</div>
-        </div>
-      </div>
-    );
-  }
-
-  const devlogNum = activeEpisode.devlogNumber != null
-    ? String(activeEpisode.devlogNumber)
-    : extractDevlogNumber(activeEpisode.title);
-  const displayElapsed = Math.min(activeEpisode.durationSeconds, Math.max(0, Math.floor(playerSeconds)));
-  const displayProgress = Math.min(100, (displayElapsed / activeEpisode.durationSeconds) * 100);
-  const watchOnYouTubeUrl = getYouTubeUrl(activeEpisode.id, displayElapsed);
-  const activePublishedDate = activeEpisode.publishedAt
+  const isLoaded = Boolean(schedule && activeEpisode && broadcast);
+  const devlogNum = activeEpisode
+    ? activeEpisode.devlogNumber != null
+      ? String(activeEpisode.devlogNumber)
+      : extractDevlogNumber(activeEpisode.title)
+    : null;
+  const displayElapsed = activeEpisode
+    ? Math.min(activeEpisode.durationSeconds, Math.max(0, Math.floor(playerSeconds)))
+    : 0;
+  const displayProgress = activeEpisode
+    ? Math.min(100, (displayElapsed / activeEpisode.durationSeconds) * 100)
+    : 0;
+  const watchOnYouTubeUrl = activeEpisode
+    ? getYouTubeUrl(activeEpisode.id, displayElapsed)
+    : 'https://www.youtube.com/@findingfocus';
+  const activePublishedDate = activeEpisode?.publishedAt
     ? new Date(activeEpisode.publishedAt).toLocaleDateString()
     : null;
 
@@ -454,14 +449,18 @@ export function App() {
           <div className="episode-pills">
             {devlogNum && <span className="pill pill-devlog">DEVLOG #{devlogNum}</span>}
             <span className="pill pill-tashio">
-              TASHIO EP {activeEpisode.index} / {schedule.totalEpisodes}
+              {isLoaded && activeEpisode && schedule
+                ? `TASHIO EP ${activeEpisode.index} / ${schedule.totalEpisodes}`
+                : 'TASHIO TV'}
             </span>
           </div>
         </div>
 
         <div className="header-meta">
           <span className="meta-stat">
-            {schedule.totalEpisodes} devlogs • {formatTotalHours(schedule.totalDurationSeconds)} loop
+            {schedule
+              ? `${schedule.totalEpisodes} devlogs • ${formatTotalHours(schedule.totalDurationSeconds)} loop`
+              : '24/7 Devlog Broadcast'}
           </span>
           <a
             href="https://steam.tashio.dev"
@@ -474,6 +473,7 @@ export function App() {
           <button
             type="button"
             className="ghost-btn"
+            disabled={!schedule}
             onClick={() => setShowGuideModal(true)}
           >
             Full Guide
@@ -485,18 +485,20 @@ export function App() {
       <main className="main-content">
         <section className={`glass-card tv-section ${pseudoFullscreen ? 'has-pseudo-fullscreen' : ''}`}>
           <div className={`tv-stage ${pseudoFullscreen ? 'is-pseudo-fullscreen' : ''}`} ref={stageRef}>
-            <YouTubePlayer
-              videoId={activeEpisode.id}
-              startSeconds={activeStartSeconds}
-              loadNonce={loadNonce}
-              muted={muted}
-              volume={volume}
-              onVideoEnded={advanceEpisode}
-              onVideoError={handleVideoError}
-              onReady={handlePlayerReady}
-              onHudClear={handleHudClear}
-              onTimeUpdate={handleTimeUpdate}
-            />
+            {activeEpisode && (
+              <YouTubePlayer
+                videoId={activeEpisode.id}
+                startSeconds={activeStartSeconds}
+                loadNonce={loadNonce}
+                muted={muted}
+                volume={volume}
+                onVideoEnded={advanceEpisode}
+                onVideoError={handleVideoError}
+                onReady={handlePlayerReady}
+                onHudClear={handleHudClear}
+                onTimeUpdate={handleTimeUpdate}
+              />
+            )}
 
             {/* Strict cable shield: prevents pausing/scrubbing; clicking unmutes if muted */}
             <div
@@ -520,10 +522,12 @@ export function App() {
             )}
 
             {/* Subtle episode bug in top-right */}
-            <div className="osd-bug" aria-hidden="true">
-              {devlogNum && <span className="osd-primary">DEVLOG #{devlogNum}</span>}
-              <span className="osd-secondary">TASHIO EP {activeEpisode.index}</span>
-            </div>
+            {activeEpisode && (
+              <div className="osd-bug" aria-hidden="true">
+                {devlogNum && <span className="osd-primary">DEVLOG #{devlogNum}</span>}
+                <span className="osd-secondary">TASHIO EP {activeEpisode.index}</span>
+              </div>
+            )}
 
             {/* Cinematic intro overlay: purple backdrop + blur fade smoothly together on play; logo + episode text fade as YouTube's pause icon leaves */}
             <div className="bumper-stage" aria-hidden={!(showBumper || !playerReady || showLogoShield)}>
@@ -541,9 +545,15 @@ export function App() {
               </div>
               <div className={`bumper-text ${showBumper || !playerReady || showLogoShield ? 'is-visible' : ''}`}>
                 <div className="bumper-eyebrow">
-                  {devlogNum ? `DEVLOG #${devlogNum}` : `EPISODE ${activeEpisode.index}`}
+                  {activeEpisode
+                    ? devlogNum
+                      ? `DEVLOG #${devlogNum}`
+                      : `EPISODE ${activeEpisode.index}`
+                    : '24/7 BROADCAST'}
                 </div>
-                <div className="bumper-title">{activeEpisode.title}</div>
+                <div className="bumper-title">
+                  {activeEpisode ? activeEpisode.title : 'Tuning TashioTV...'}
+                </div>
               </div>
             </div>
           </div>
@@ -557,23 +567,31 @@ export function App() {
           <div className="control-bar">
             <div className="now-playing">
               <div className="now-playing-kicker">
-                {devlogNum && <span className="mono kicker-highlight">Devlog #{devlogNum}</span>}
-                {devlogNum && <span className="dot-sep">•</span>}
-                <span className="mono">
-                  Tashio Ep {activeEpisode.index} / {schedule.totalEpisodes}
-                </span>
-                <span className="dot-sep">•</span>
-                <span className="mono">
-                  {formatTimecode(displayElapsed)} / {formatTimecode(activeEpisode.durationSeconds)}
-                </span>
-                {activePublishedDate && (
+                {activeEpisode && schedule ? (
                   <>
+                    {devlogNum && <span className="mono kicker-highlight">Devlog #{devlogNum}</span>}
+                    {devlogNum && <span className="dot-sep">•</span>}
+                    <span className="mono">
+                      Tashio Ep {activeEpisode.index} / {schedule.totalEpisodes}
+                    </span>
                     <span className="dot-sep">•</span>
-                    <span>{activePublishedDate}</span>
+                    <span className="mono">
+                      {formatTimecode(displayElapsed)} / {formatTimecode(activeEpisode.durationSeconds)}
+                    </span>
+                    {activePublishedDate && (
+                      <>
+                        <span className="dot-sep">•</span>
+                        <span>{activePublishedDate}</span>
+                      </>
+                    )}
                   </>
+                ) : (
+                  <span className="mono">Tuning broadcast schedule...</span>
                 )}
               </div>
-              <h1 className="episode-title">{activeEpisode.title}</h1>
+              <h1 className="episode-title">
+                {activeEpisode ? activeEpisode.title : 'TashioTV — 24/7 Tashio Tempo Devlogs'}
+              </h1>
             </div>
 
             <div className="controls-right">
@@ -650,11 +668,13 @@ export function App() {
         </section>
 
         {/* Up Next TV Guide Strip */}
-        <UpNextSection
-          upcoming={broadcast.upcoming}
-          clockMs={clockMs}
-          onSelectEpisode={setSelectedUpcoming}
-        />
+        {broadcast && (
+          <UpNextSection
+            upcoming={broadcast.upcoming}
+            clockMs={clockMs}
+            onSelectEpisode={setSelectedUpcoming}
+          />
+        )}
       </main>
 
       {/* Footer matching tashio.dev */}
@@ -663,7 +683,7 @@ export function App() {
       </footer>
 
       {/* Full Schedule Modal */}
-      {showGuideModal && (
+      {showGuideModal && schedule && activeEpisode && (
         <GuideModal
           schedule={schedule}
           activeEpisodeId={activeEpisode.id}
