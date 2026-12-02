@@ -28,12 +28,12 @@ jobs:
 
       - name: Commit updated schedule if changed
         run: |
-          if git diff --quiet public/schedule.json; then
+          if git diff --quiet public/schedule.json public/descriptions.json; then
             echo "No schedule changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/schedule.json
+          git add public/schedule.json public/descriptions.json
           git commit -m "chore: sync YouTube devlog schedule"
           git push

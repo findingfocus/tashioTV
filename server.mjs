@@ -132,14 +132,79 @@ async function serveFile(req, res, filePath, cacheControl) {
   }
 }
 
-// Seed DATA_DIR files from bundled dist/ on first boot
+function preserveLiveEpoch(existingSchedule, incomingSchedule) {
+  const nowSec = Math.floor(Date.now() / 1000);
+  if (
+    existingSchedule?.epoch &&
+    existingSchedule.totalDurationSeconds > 0 &&
+    Array.isArray(existingSchedule.episodes) &&
+    existingSchedule.episodes.length > 0 &&
+    incomingSchedule?.totalDurationSeconds > 0 &&
+    Array.isArray(incomingSchedule.episodes)
+  ) {
+    const oldEpochSec = Math.floor(Date.parse(existingSchedule.epoch) / 1000);
+    const oldTotal = existingSchedule.totalDurationSeconds;
+    const oldElapsed = (((nowSec - oldEpochSec) % oldTotal) + oldTotal) % oldTotal;
+    const currentOldEp = existingSchedule.episodes.find(
+      (ep) => oldElapsed >= ep.startOffset && oldElapsed < ep.startOffset + ep.durationSeconds
+    );
+    if (currentOldEp) {
+      const inEpisodeOffset = oldElapsed - currentOldEp.startOffset;
+      const matchingNewEp = incomingSchedule.episodes.find((ep) => ep.id === currentOldEp.id);
+      if (matchingNewEp) {
+        const desiredElapsed =
+          matchingNewEp.startOffset + Math.min(inEpisodeOffset, matchingNewEp.durationSeconds - 1);
+        const adjustedEpochSec = nowSec - desiredElapsed;
+        return { ...incomingSchedule, epoch: new Date(adjustedEpochSec * 1000).toISOString() };
+      }
+    }
+  }
+  return incomingSchedule;
+}
+
+function writeFileAtomic(destPath, content) {
+  const tmpPath = `${destPath}.tmp`;
+  fs.writeFileSync(tmpPath, content, 'utf8');
+  fs.renameSync(tmpPath, destPath);
+}
+
+// Seed DATA_DIR files from bundled dist/ on first boot, or refresh if bundled schedule is newer
 if (DATA_DIR) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
-  for (const filename of ['schedule.json', 'descriptions.json']) {
-    const persisted = path.join(DATA_DIR, filename);
-    const bundled = path.join(DIST_DIR, filename);
-    if (!fs.existsSync(persisted) && fs.existsSync(bundled)) {
-      fs.copyFileSync(bundled, persisted);
+  const persistedSchedulePath = path.join(DATA_DIR, 'schedule.json');
+  const bundledSchedulePath = path.join(DIST_DIR, 'schedule.json');
+  const persistedDescPath = path.join(DATA_DIR, 'descriptions.json');
+  const bundledDescPath = path.join(DIST_DIR, 'descriptions.json');
+
+  let updatedFromBundle = false;
+  if (fs.existsSync(bundledSchedulePath)) {
+    if (!fs.existsSync(persistedSchedulePath)) {
+      fs.copyFileSync(bundledSchedulePath, persistedSchedulePath);
+      updatedFromBundle = true;
+    } else {
+      try {
+        const persisted = JSON.parse(fs.readFileSync(persistedSchedulePath, 'utf8'));
+        const bundled = JSON.parse(fs.readFileSync(bundledSchedulePath, 'utf8'));
+        const persistedTs = Date.parse(persisted.updatedAt || 0);
+        const bundledTs = Date.parse(bundled.updatedAt || 0);
+        if (!Number.isNaN(bundledTs) && (Number.isNaN(persistedTs) || bundledTs > persistedTs)) {
+          const merged = preserveLiveEpoch(persisted, bundled);
+          writeFileAtomic(persistedSchedulePath, JSON.stringify(merged, null, 2) + '\n');
+          updatedFromBundle = true;
+          console.log(`[boot] Updated ${persistedSchedulePath} from newer bundled schedule (${bundled.updatedAt})`);
+        }
+      } catch (err) {
+        console.error('[boot] Failed comparing bundled vs persisted schedule:', err?.message || err);
+      }
+    }
+  }
+
+  if (fs.existsSync(bundledDescPath) && (updatedFromBundle || !fs.existsSync(persistedDescPath))) {
+    const tmpDescPath = `${persistedDescPath}.tmp`;
+    fs.copyFileSync(bundledDescPath, tmpDescPath);
+    fs.renameSync(tmpDescPath, persistedDescPath);
+    if (updatedFromBundle) {
+      console.log(`[boot] Updated ${persistedDescPath} from bundle`);
     }
   }
 }
