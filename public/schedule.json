@@ -2,16 +2,16 @@
   "channelName": "TashioTV",
   "channelHandle": "@findingfocus",
   "subscriberCount": 512,
-  "updatedAt": "2026-11-29T03:39:02.486Z",
+  "updatedAt": "2026-12-02T03:03:29.130Z",
   "epoch": "2026-11-28T22:00:00.000Z",
-  "totalEpisodes": 430,
-  "totalDurationSeconds": 2211193,
+  "totalEpisodes": 425,
+  "totalDurationSeconds": 2184836,
   "episodes": [
     {
       "index": 1,
       "devlogNumber": 305,
       "id": "7AtBudR8tX0",
-      "title": "Lua Programming Devlog #305: February 5th, 2024",
+      "title": "Tashio Tempo Initial Commit - Love2d",
       "publishedAt": "2024-02-06T07:43:59Z",
       "durationSeconds": 7031,
       "viewCount": 282,
@@ -21,7 +21,7 @@
       "index": 2,
       "devlogNumber": 306,
       "id": "qRd59DGY45Q",
-      "title": "Lua Programming Devlog #306: February 6th, 2024",
+      "title": "Player Walking Sprites and Animations - Love2d + Aseprite",
       "publishedAt": "2024-02-07T07:37:35Z",
       "durationSeconds": 9553,
       "viewCount": 123,
@@ -31,7 +31,7 @@
       "index": 3,
       "devlogNumber": 307,
       "id": "HTBVd9SdOeE",
-      "title": "Lua Programming Devlog #307: February 7th, 2024",
+      "title": "Normalizing Diagonal Movement and Fixing Quads - Love2d",
       "publishedAt": "2024-02-08T06:15:16Z",
       "durationSeconds": 5570,
       "viewCount": 85,
@@ -41,7 +41,7 @@
       "index": 4,
       "devlogNumber": 308,
       "id": "pNvFwxgc2so",
-      "title": "Lua Programming Devlog #308: February 8th, 2024",
+      "title": "Last Input Animation Override and Screen Bounds - Love2d",
       "publishedAt": "2024-02-09T05:03:02Z",
       "durationSeconds": 4474,
       "viewCount": 35,
@@ -51,7 +51,7 @@
       "index": 5,
       "devlogNumber": 309,
       "id": "etuveCq893w",
-      "title": "Lua Programming Devlog #309: February 9th, 2024",
+      "title": "Adding an On-Screen Keylogger and Vector Helper - Love2d",
       "publishedAt": "2024-02-10T05:49:04Z",
       "durationSeconds": 4834,
       "viewCount": 29,
@@ -61,7 +61,7 @@
       "index": 6,
       "devlogNumber": 310,
       "id": "6yoo_FzZPIk",
-      "title": "Lua Programming Devlog #310: February 10th, 2024",
+      "title": "Walking Borders, Input Animation Limits, and Dirt Tiles - Love2d",
       "publishedAt": "2024-02-11T04:31:46Z",
       "durationSeconds": 4440,
       "viewCount": 43,
@@ -71,7 +71,7 @@
       "index": 7,
       "devlogNumber": 311,
       "id": "h93f4K-JUwM",
-      "title": "Lua Programming Devlog #311: February 11th, 2024",
+      "title": "Drawing Grass and Sand Overworld Tiles - Love2d + Aseprite",
       "publishedAt": "2024-02-12T06:42:17Z",
       "durationSeconds": 4985,
       "viewCount": 77,
@@ -81,7 +81,7 @@
       "index": 8,
       "devlogNumber": 312,
       "id": "JvxL-VOO1YA",
-      "title": "Lua Programming Devlog #312: February 12th, 2024",
+      "title": "Generating Tile Quads and Assigning Tile IDs - Love2d",
       "publishedAt": "2024-02-13T05:40:29Z",
       "durationSeconds": 3794,
       "viewCount": 36,
@@ -91,7 +91,7 @@
       "index": 9,
       "devlogNumber": 313,
       "id": "L84TZ9iTLNs",
-      "title": "Lua Programming Devlog #313: February 13th, 2024",
+      "title": "Rendering Full Tile Grids From Map Tables - Love2d",
       "publishedAt": "2024-02-14T04:58:23Z",
       "durationSeconds": 3384,
       "viewCount": 50,
@@ -101,7 +101,7 @@
       "index": 10,
       "devlogNumber": 314,
       "id": "2hv-O4dUgBE",
-      "title": "Lua Programming Devlog #314: February 14th, 2024",
+      "title": "First Attempt at Room Transition Scrolling - Love2d",
       "publishedAt": "2024-02-15T08:10:10Z",
       "durationSeconds": 9211,
       "viewCount": 59,
@@ -111,7 +111,7 @@
       "index": 11,
       "devlogNumber": 315,
       "id": "CnoB03Ce2u4",
-      "title": "Lua Programming Devlog #315: February 15th, 2024",
+      "title": "Refactoring Map Class and Scene Transitions - Love2d",
       "publishedAt": "2024-02-16T06:30:42Z",
       "durationSeconds": 7382,
       "viewCount": 67,
@@ -121,7 +121,7 @@
       "index": 12,
       "devlogNumber": 316,
       "id": "noRpJ0m12ms",
-      "title": "Lua Programming Devlog #316: February 16th, 2024",
+      "title": "Implementing Screen-Scrolling Scene Transitions - Love2d",
       "publishedAt": "2024-02-17T06:49:38Z",
       "durationSeconds": 10402,
       "viewCount": 19,
@@ -131,7 +131,7 @@
       "index": 13,
       "devlogNumber": 317,
       "id": "xjj93xRUNLg",
-      "title": "Lua Programming Devlog #317: February 17th, 2024",
+      "title": "Adding Legal Scene Transitions and Map Debug Info - Love2d",
       "publishedAt": "2024-02-18T05:17:08Z",
       "durationSeconds": 5810,
       "viewCount": 14,
@@ -141,7 +141,7 @@
       "index": 14,
       "devlogNumber": 318,
       "id": "i-w3Xo9yT28",
-      "title": "Lua Programming Devlog #318: February 18th, 2024",
+      "title": "Populating a 10x10 Map Grid with Default Tiles - Love2d",
       "publishedAt": "2024-02-19T03:55:52Z",
       "durationSeconds": 3315,
       "viewCount": 21,
@@ -151,7 +151,7 @@
       "index": 15,
       "devlogNumber": 319,
       "id": "j3JrRxChUiU",
-      "title": "Lua Programming Devlog #319: February 19th, 2024",
+      "title": "Setting Up the Master Sprite Sheet and Test Tiles - Love2d",
       "publishedAt": "2024-02-20T05:19:46Z",
       "durationSeconds": 5391,
       "viewCount": 42,
@@ -161,7 +161,7 @@
       "index": 16,
       "devlogNumber": 320,
       "id": "x6lAdNlHBv4",
-      "title": "Lua Programming Devlog #320: February 20th, 2024",
+      "title": "Expanding the Master Sprite Sheet and Key Logger Offset - Love2d",
       "publishedAt": "2024-02-21T04:51:50Z",
       "durationSeconds": 5207,
       "viewCount": 280,
@@ -171,7 +171,7 @@
       "index": 17,
       "devlogNumber": 321,
       "id": "JEhsnAV47Zk",
-      "title": "Lua Programming Devlog #321: February 21st, 2024",
+      "title": "Drawing Tree Tiles and Populating More Maps - Love2d",
       "publishedAt": "2024-02-22T04:44:43Z",
       "durationSeconds": 4628,
       "viewCount": 18,
@@ -181,17 +181,17 @@
       "index": 18,
       "devlogNumber": 322,
       "id": "vn4IHFG9NM4",
-      "title": "Lua Programming Devlog #322: February 22nd, 2024",
+      "title": "Starting Overworld Tile Animations - Love2d",
       "publishedAt": "2024-02-23T06:12:25Z",
       "durationSeconds": 7669,
-      "viewCount": 31,
+      "viewCount": 32,
       "startOffset": 99411
     },
     {
       "index": 19,
       "devlogNumber": 323,
       "id": "I14gZ4jb13o",
-      "title": "Lua Programming Devlog #323: February 23rd, 2024",
+      "title": "Adding an InsertAnimation Class for Scene Tiles - Love2d",
       "publishedAt": "2024-02-25T05:40:06Z",
       "durationSeconds": 8830,
       "viewCount": 55,
@@ -201,7 +201,7 @@
       "index": 20,
       "devlogNumber": 324,
       "id": "vbVOxReRFRg",
-      "title": "Lua Programming Devlog #324: February 24th, 2024",
+      "title": "Beginning the Entity and Animation System - Love2d",
       "publishedAt": "2024-02-25T03:53:39Z",
       "durationSeconds": 8386,
       "viewCount": 14,
@@ -211,7 +211,7 @@
       "index": 21,
       "devlogNumber": 325,
       "id": "UtW3hatl0e4",
-      "title": "Lua Programming Devlog #325: February 25th, 2024",
+      "title": "Player Walking with the Entity System - Love2d",
       "publishedAt": "2024-02-26T08:13:56Z",
       "durationSeconds": 12211,
       "viewCount": 27,
@@ -221,7 +221,7 @@
       "index": 22,
       "devlogNumber": 326,
       "id": "PPFxuppegBU",
-      "title": "Lua Programming Devlog #326: February 26th, 2024",
+      "title": "Player Animation State Based on Last Input Held - Love2d",
       "publishedAt": "2024-02-27T06:28:09Z",
       "durationSeconds": 8295,
       "viewCount": 24,
@@ -231,7 +231,7 @@
       "index": 23,
       "devlogNumber": 327,
       "id": "TAJc-gPaEv0",
-      "title": "Lua Programming Devlog #327: February 27th, 2024",
+      "title": "Player Position Updates in the Entity System - Love2d",
       "publishedAt": "2024-02-28T07:24:37Z",
       "durationSeconds": 9147,
       "viewCount": 17,
@@ -241,7 +241,7 @@
       "index": 24,
       "devlogNumber": 328,
       "id": "jJkBjLMQ4k0",
-      "title": "Lua Programming Devlog #328: February 28th, 2024",
+      "title": "Fixing Player Rendering on Scene Transitions - Love2d",
       "publishedAt": "2024-02-29T05:43:25Z",
       "durationSeconds": 6374,
       "viewCount": 17,
@@ -251,17 +251,17 @@
       "index": 25,
       "devlogNumber": 329,
       "id": "c21ymMhAiCk",
-      "title": "Lua Programming Devlog #329: February 29th, 2024",
+      "title": "Adding the Gecko Entity and Fixing Transition Bugs - Love2d",
       "publishedAt": "2024-03-01T06:56:24Z",
       "durationSeconds": 9008,
-      "viewCount": 32,
+      "viewCount": 33,
       "startOffset": 160323
     },
     {
       "index": 26,
       "devlogNumber": 330,
       "id": "ec47gc4_8DE",
-      "title": "Lua Programming Devlog #330: March 1st, 2024",
+      "title": "Redesigning the Main Character Sprite for Tashio - Love2d + Aseprite",
       "publishedAt": "2024-03-02T06:23:54Z",
       "durationSeconds": 9076,
       "viewCount": 89,
@@ -271,7 +271,7 @@
       "index": 27,
       "devlogNumber": 331,
       "id": "F-XEg-YrojE",
-      "title": "Lua Programming Devlog #331: March 2nd, 2024",
+      "title": "Spawning and Despawning Hundreds of Gecko Entities - Love2d",
       "publishedAt": "2024-03-04T06:13:55Z",
       "durationSeconds": 3598,
       "viewCount": 27,
@@ -281,7 +281,7 @@
       "index": 28,
       "devlogNumber": 332,
       "id": "YMSgtSgr__E",
-      "title": "Lua Programming Devlog #332: March 3rd, 2024",
+      "title": "Adding Magic Cast Bar and Unfocus Mechanics - Love2d",
       "publishedAt": "2024-03-04T07:57:28Z",
       "durationSeconds": 7040,
       "viewCount": 20,
@@ -291,7 +291,7 @@
       "index": 29,
       "devlogNumber": 333,
       "id": "kRf9DB6kWkU",
-      "title": "Lua Programming Devlog #333: March 5th, 2024",
+      "title": "Windows Development Environment Setup - Love2d",
       "publishedAt": "2024-03-06T06:41:37Z",
       "durationSeconds": 8604,
       "viewCount": 23,
@@ -301,7 +301,7 @@
       "index": 30,
       "devlogNumber": 334,
       "id": "VJQzRd3-b0Y",
-      "title": "Lua Programming Devlog #334: March 6th, 2024",
+      "title": "Configuring Neovim and Terminal Tools on Windows - Love2d",
       "publishedAt": "2024-03-07T04:38:08Z",
       "durationSeconds": 6133,
       "viewCount": 109,
@@ -311,7 +311,7 @@
       "index": 31,
       "devlogNumber": 335,
       "id": "chAcxAmBFKc",
-      "title": "Lua Programming Devlog #335: March 7th, 2024",
+      "title": "Windows Neovim and Terminal Config - Love2d",
       "publishedAt": "2024-03-09T06:09:15Z",
       "durationSeconds": 7404,
       "viewCount": 28,
@@ -321,7 +321,7 @@
       "index": 32,
       "devlogNumber": 336,
       "id": "xpuG7vSx6g4",
-      "title": "Lua Programming Devlog #336: March 8th, 2024",
+      "title": "Directional Gecko Sprites and Walk State Fix - Love2d + Aseprite",
       "publishedAt": "2024-03-09T06:07:32Z",
       "durationSeconds": 6229,
       "viewCount": 29,
@@ -331,7 +331,7 @@
       "index": 33,
       "devlogNumber": 337,
       "id": "uR1hmIVqqpE",
-      "title": "Lua Programming Devlog #337: March 9th, 2024",
+      "title": "Map Object Collision Detection - Love2d",
       "publishedAt": "2024-03-10T08:01:17Z",
       "durationSeconds": 7957,
       "viewCount": 35,
@@ -341,7 +341,7 @@
       "index": 34,
       "devlogNumber": 338,
       "id": "3YCDGaBfvcU",
-      "title": "Lua Programming Devlog #338: March 10th, 2024",
+      "title": "Refining Map Object Collision Hitboxes - Love2d",
       "publishedAt": "2024-03-11T05:46:58Z",
       "durationSeconds": 6341,
       "viewCount": 17,
@@ -351,7 +351,7 @@
       "index": 35,
       "devlogNumber": 339,
       "id": "8mPrQZxY8C8",
-      "title": "Lua Programming Devlog #339: March 11th, 2024",
+      "title": "Perspective-Based Map Collision Detection - Love2d",
       "publishedAt": "2024-03-12T05:16:22Z",
       "durationSeconds": 5985,
       "viewCount": 53,
@@ -361,7 +361,7 @@
       "index": 36,
       "devlogNumber": 340,
       "id": "xf6y_VyekRY",
-      "title": "Lua Programming Devlog #340: March 12th, 2024",
+      "title": "Attempting an Animatables Class Refactor - Love2d",
       "publishedAt": "2024-03-13T06:05:52Z",
       "durationSeconds": 7319,
       "viewCount": 24,
@@ -371,7 +371,7 @@
       "index": 37,
       "devlogNumber": 341,
       "id": "s3mTayXu7bs",
-      "title": "Lua Programming Devlog #341: March 13th, 2024",
+      "title": "Fixing Overworld Flower Animations - Love2d",
       "publishedAt": "2024-03-14T01:29:49Z",
       "durationSeconds": 4704,
       "viewCount": 16,
@@ -381,7 +381,7 @@
       "index": 38,
       "devlogNumber": 342,
       "id": "TpY9OvJq_wk",
-      "title": "Lua Programming Devlog #342: March 14th, 2024",
+      "title": "Orbiting Spell Orb Prototype - Love2d",
       "publishedAt": "2024-03-15T06:01:22Z",
       "durationSeconds": 8155,
       "viewCount": 20,
@@ -391,7 +391,7 @@
       "index": 39,
       "devlogNumber": 343,
       "id": "3l5R8nDIt34",
-      "title": "Lua Programming Devlog #343: March 15th, 2024",
+      "title": "Fire Spellcast Orbiting Animation - Love2d",
       "publishedAt": "2024-03-16T10:23:26Z",
       "durationSeconds": 11298,
       "viewCount": 108,
@@ -401,7 +401,7 @@
       "index": 40,
       "devlogNumber": 344,
       "id": "8qdJrRna0cs",
-      "title": "Lua Programming Devlog #344: March 16th, 2024",
+      "title": "Testing Multi-Orb Orbit Math in a Sandbox - Love2d",
       "publishedAt": "2024-03-17T07:53:10Z",
       "durationSeconds": 5728,
       "viewCount": 64,
@@ -411,7 +411,7 @@
       "index": 41,
       "devlogNumber": 345,
       "id": "6qa3WlgawiE",
-      "title": "Lua Programming Devlog #345: March 17th, 2024",
+      "title": "Casting Rotating Flame Entities - Love2d",
       "publishedAt": "2024-03-18T05:28:25Z",
       "durationSeconds": 6337,
       "viewCount": 32,
@@ -421,7 +421,7 @@
       "index": 42,
       "devlogNumber": 346,
       "id": "YktKGNhW3dk",
-      "title": "Lua Programming Devlog #346: March 18th, 2024",
+      "title": "Adding a Particle Emitter for Spellcasting - Love2d",
       "publishedAt": "2024-03-19T04:39:40Z",
       "durationSeconds": 7289,
       "viewCount": 10,
@@ -431,7 +431,7 @@
       "index": 43,
       "devlogNumber": 347,
       "id": "0W67GTcOqk8",
-      "title": "Lua Programming Devlog #347: March 19th, 2024",
+      "title": "Particle Systems for All Spellcast Entities - Love2d",
       "publishedAt": "2024-03-20T03:40:16Z",
       "durationSeconds": 4949,
       "viewCount": 14,
@@ -441,7 +441,7 @@
       "index": 44,
       "devlogNumber": 348,
       "id": "fHi7Rm7U-lo",
-      "title": "Lua Programming Devlog #348: March 20th, 2024",
+      "title": "Spellcast Entity Transitions and Particle Fixes - Love2d",
       "publishedAt": "2024-03-21T04:43:22Z",
       "durationSeconds": 7427,
       "viewCount": 10,
@@ -451,7 +451,7 @@
       "index": 45,
       "devlogNumber": 349,
       "id": "hF7Na1qtX9A",
-      "title": "Lua Programming Devlog #349: March 21st, 2024",
+      "title": "Collidable Map Objects and Corrupted Gecko Sprite - Love2d",
       "publishedAt": "2024-03-22T05:43:56Z",
       "durationSeconds": 10495,
       "viewCount": 19,
@@ -461,7 +461,7 @@
       "index": 46,
       "devlogNumber": 350,
       "id": "vKHJdIGvflo",
-      "title": "Lua Programming Devlog #350: March 22nd, 2024",
+      "title": "Adding Entity State AI for Corrupted Geckos - Love2d",
       "publishedAt": "2024-03-24T04:50:43Z",
       "durationSeconds": 8905,
       "viewCount": 38,
@@ -471,7 +471,7 @@
       "index": 47,
       "devlogNumber": 351,
       "id": "DHT54HGmc-c",
-      "title": "Lua Programming Devlog #351: March 23rd, 2024",
+      "title": "Corrupted Gecko Player-Tracking AI - Love2d",
       "publishedAt": "2024-03-24T12:57:30Z",
       "durationSeconds": 6214,
       "viewCount": 22,
@@ -481,7 +481,7 @@
       "index": 48,
       "devlogNumber": 352,
       "id": "h_UjUAwqRmE",
-      "title": "Lua Programming Devlog #352: March 24th, 2024",
+      "title": "Moving Entities to the Map Class for Transitions - Love2d",
       "publishedAt": "2024-03-25T04:45:13Z",
       "durationSeconds": 7505,
       "viewCount": 14,
@@ -491,7 +491,7 @@
       "index": 49,
       "devlogNumber": 353,
       "id": "UlWpxOkIIIw",
-      "title": "Lua Programming Devlog #353: March 25th, 2024",
+      "title": "Resetting Entity Positions After Map Transitions - Love2d",
       "publishedAt": "2024-03-26T03:29:46Z",
       "durationSeconds": 4842,
       "viewCount": 13,
@@ -501,7 +501,7 @@
       "index": 50,
       "devlogNumber": 354,
       "id": "UVOXZZ3OtCQ",
-      "title": "Lua Programming Devlog #354: March 26th, 2024",
+      "title": "Comment Cleanup and Removing Unused Files - Love2d",
       "publishedAt": "2024-03-29T18:00:14Z",
       "durationSeconds": 2595,
       "viewCount": 14,
@@ -511,7 +511,7 @@
       "index": 51,
       "devlogNumber": 355,
       "id": "VK3XL8YBLXI",
-      "title": "Lua Programming Devlog #355: March 27th, 2024",
+      "title": "Testing Lute Sounds in Equator 2 - Love2d",
       "publishedAt": "2024-03-29T19:00:27Z",
       "durationSeconds": 3619,
       "viewCount": 20,
@@ -521,7 +521,7 @@
       "index": 52,
       "devlogNumber": 356,
       "id": "IuT2f-2YdlQ",
-      "title": "Lua Programming Devlog #356: March 28th, 2024",
+      "title": "Spellcast to Enemy Collision and Knockback - Love2d",
       "publishedAt": "2024-03-29T21:00:13Z",
       "durationSeconds": 4537,
       "viewCount": 3,
@@ -531,7 +531,7 @@
       "index": 53,
       "devlogNumber": 357,
       "id": "STWGWoDb7q8",
-      "title": "Lua Programming Devlog #357: March 29th, 2024",
+      "title": "Corrupted Gecko Random Walk Speeds and AI Paths - Love2d",
       "publishedAt": "2024-03-30T03:47:47Z",
       "durationSeconds": 4696,
       "viewCount": 9,
@@ -541,7 +541,7 @@
       "index": 54,
       "devlogNumber": 358,
       "id": "jDVntdriDiA",
-      "title": "Lua Programming Devlog #358: March 30th, 2024",
+      "title": "Enemy Health and Cleansing Logic for Geckos - Love2d",
       "publishedAt": "2024-03-31T04:05:41Z",
       "durationSeconds": 2048,
       "viewCount": 18,
@@ -551,7 +551,7 @@
       "index": 55,
       "devlogNumber": 359,
       "id": "eL1o1vNsAEk",
-      "title": "Lua Programming Devlog #359: March 31st, 2024",
+      "title": "Adding Damage Flash to Entities - Love2d",
       "publishedAt": "2024-04-01T05:05:03Z",
       "durationSeconds": 5784,
       "viewCount": 23,
@@ -561,7 +561,7 @@
       "index": 56,
       "devlogNumber": 360,
       "id": "qinrd7DYDdc",
-      "title": "Lua Programming Devlog #360: April 1st, 2024",
+      "title": "Designing the Health Heart HUD Sprite - Love2d",
       "publishedAt": "2024-04-03T18:15:01Z",
       "durationSeconds": 5095,
       "viewCount": 34,
@@ -571,7 +571,7 @@
       "index": 57,
       "devlogNumber": 361,
       "id": "xgWCuL4XxS8",
-      "title": "Lua Programming Devlog #361: April 2nd, 2024",
+      "title": "Dynamic Heart HUD Rendering Based on Health - Love2d",
       "publishedAt": "2024-04-03T20:45:03Z",
       "durationSeconds": 5374,
       "viewCount": 14,
@@ -581,7 +581,7 @@
       "index": 58,
       "devlogNumber": 362,
       "id": "609G_9T7H50",
-      "title": "Lua Programming Devlog #362: April 3rd, 2024",
+      "title": "Player to Enemy Collision and Knockback - Love2d",
       "publishedAt": "2024-04-05T06:58:27Z",
       "durationSeconds": 7239,
       "viewCount": 50,
@@ -591,7 +591,7 @@
       "index": 59,
       "devlogNumber": 363,
       "id": "Fh4YMQpScgY",
-      "title": "Lua Programming Devlog #363: April 4th, 2024",
+      "title": "Offscreen Entity Fixes and Map Resets - Love2d",
       "publishedAt": "2024-04-05T13:47:30Z",
       "durationSeconds": 6172,
       "viewCount": 18,
@@ -601,7 +601,7 @@
       "index": 60,
       "devlogNumber": 364,
       "id": "wxLAr4d5xCE",
-      "title": "Lua Programming Devlog #364: April 5th, 2024",
+      "title": "Boundary Locking for Player and Enemies - Love2d",
       "publishedAt": "2024-04-06T06:52:28Z",
       "durationSeconds": 5764,
       "viewCount": 12,
@@ -611,7 +611,7 @@
       "index": 61,
       "devlogNumber": 365,
       "id": "k13JzdMhqAk",
-      "title": "Lua Programming Devlog #365: April 6th, 2024",
+      "title": "Fixing Gecko Entity Collision Bugs - Love2d",
       "publishedAt": "2024-04-07T06:06:06Z",
       "durationSeconds": 5130,
       "viewCount": 13,
@@ -621,7 +621,7 @@
       "index": 62,
       "devlogNumber": 366,
       "id": "9JkGYRSeGeI",
-      "title": "Lua Programming Devlog #366: April 7th, 2024",
+      "title": "Making and Adding Sound Effects - Love2d",
       "publishedAt": "2024-04-09T23:51:32Z",
       "durationSeconds": 2315,
       "viewCount": 132,
@@ -631,7 +631,7 @@
       "index": 63,
       "devlogNumber": 367,
       "id": "te79e6nudco",
-      "title": "Lua Programming Devlog #367: April 9th, 2024",
+      "title": "Implementing Sound Effects - Love2d",
       "publishedAt": "2024-05-16T14:31:07Z",
       "durationSeconds": 2307,
       "viewCount": 136,
@@ -639,3673 +639,3623 @@
     },
     {
       "index": 64,
-      "devlogNumber": 368,
-      "id": "jK3jfk__HBU",
-      "title": "Lua Programming Devlog #368: April 16th, 2024",
-      "publishedAt": "2024-05-16T15:46:43Z",
-      "durationSeconds": 3797,
-      "viewCount": 67,
+      "devlogNumber": 372,
+      "id": "HEfsCB0cFN4",
+      "title": "Importing Tiled Maps with STI - Love2d + Tiled",
+      "publishedAt": "2024-06-25T03:25:46Z",
+      "durationSeconds": 5900,
+      "viewCount": 71,
       "startOffset": 401540
     },
     {
       "index": 65,
-      "devlogNumber": 369,
-      "id": "GICaREMV7-I",
-      "title": "Learning Programming Devlog #369: April 23rd, 2024",
-      "publishedAt": "2024-05-16T16:55:52Z",
-      "durationSeconds": 9230,
-      "viewCount": 19,
-      "startOffset": 405337
-    },
-    {
-      "index": 66,
-      "devlogNumber": 370,
-      "id": "33u0ltMjZJc",
-      "title": "Learning Programming Devlog #370: April 30th, 2024",
-      "publishedAt": "2024-05-16T19:42:31Z",
-      "durationSeconds": 5191,
-      "viewCount": 14,
-      "startOffset": 414567
-    },
-    {
-      "index": 67,
-      "devlogNumber": 371,
-      "id": "EliNArrjtAw",
-      "title": "Learning Programming Devlog #371: May 2nd, 2024",
-      "publishedAt": "2024-05-16T21:06:42Z",
-      "durationSeconds": 5161,
-      "viewCount": 104,
-      "startOffset": 419758
-    },
-    {
-      "index": 68,
-      "devlogNumber": 372,
-      "id": "HEfsCB0cFN4",
-      "title": "Lua Programming Devlog #372: June 24th, 2024",
-      "publishedAt": "2024-06-25T03:25:46Z",
-      "durationSeconds": 5900,
-      "viewCount": 71,
-      "startOffset": 424919
-    },
-    {
-      "index": 69,
       "devlogNumber": 373,
       "id": "sixQOHVEo9I",
-      "title": "Lua Programming Devlog #373: June 25th, 2024",
+      "title": "Debugging Tiled Map Scene Transitions - Love2d + Tiled",
       "publishedAt": "2024-06-26T03:27:07Z",
       "durationSeconds": 6129,
       "viewCount": 153,
-      "startOffset": 430819
+      "startOffset": 407440
     },
     {
-      "index": 70,
+      "index": 66,
       "devlogNumber": 374,
       "id": "Vo2yiXeoa1M",
-      "title": "Lua Programming Devlog #374: June 26th, 2024",
+      "title": "Using Exported Tiled Map Data for Collisions - Love2d + Tiled",
       "publishedAt": "2024-06-27T01:47:17Z",
       "durationSeconds": 4566,
       "viewCount": 105,
-      "startOffset": 436948
+      "startOffset": 413569
     },
     {
-      "index": 71,
+      "index": 67,
       "devlogNumber": 375,
       "id": "FLKk-FV5F3M",
-      "title": "Lua Programming Devlog #375: June 27th, 2024",
+      "title": "Starting a Tiled Map Data Downloader - Love2d + Tiled",
       "publishedAt": "2024-06-28T02:50:57Z",
       "durationSeconds": 4663,
       "viewCount": 104,
-      "startOffset": 441514
+      "startOffset": 418135
     },
     {
-      "index": 72,
+      "index": 68,
       "devlogNumber": 376,
       "id": "fo-2bhQX1qg",
-      "title": "Lua Programming Devlog #376: June 28th, 2024",
+      "title": "Tiled Map Downloader First Attempt - Love2d + Tiled",
       "publishedAt": "2024-06-30T04:03:57Z",
       "durationSeconds": 3970,
       "viewCount": 27,
-      "startOffset": 446177
+      "startOffset": 422798
     },
     {
-      "index": 73,
+      "index": 69,
       "devlogNumber": 377,
       "id": "uR0Ev83dxB4",
-      "title": "Lua Programming Devlog #377: June 29th, 2024",
+      "title": "Setting Up MobDebug and Finishing the Map Downloader - Love2d",
       "publishedAt": "2024-06-30T04:21:15Z",
       "durationSeconds": 7115,
       "viewCount": 141,
-      "startOffset": 450147
+      "startOffset": 426768
     },
     {
-      "index": 74,
+      "index": 70,
       "devlogNumber": 378,
       "id": "cFJ_5fmwWFM",
-      "title": "Lua Programming Devlog #378: June 30th, 2024",
+      "title": "Painting an Overworld with Placeholder Biomes - Love2d + Tiled",
       "publishedAt": "2024-07-01T15:06:52Z",
       "durationSeconds": 4270,
       "viewCount": 62,
-      "startOffset": 457262
+      "startOffset": 433883
     },
     {
-      "index": 75,
+      "index": 71,
       "devlogNumber": 379,
       "id": "e4F2BvUs9zw",
-      "title": "Lua Programming Devlog #379: July 1st, 2024",
+      "title": "Drawing New Map Tiles and Water Animations - Love2d + Aseprite",
       "publishedAt": "2024-07-02T15:06:25Z",
       "durationSeconds": 7414,
       "viewCount": 49,
-      "startOffset": 461532
+      "startOffset": 438153
     },
     {
-      "index": 76,
+      "index": 72,
       "devlogNumber": 380,
       "id": "wZK66spiPL4",
-      "title": "Lua Programming Devlog #380: July 2nd, 2024",
+      "title": "Fixing Water Animations on Scene Load - Love2d",
       "publishedAt": "2024-07-03T14:45:17Z",
       "durationSeconds": 5454,
       "viewCount": 617,
-      "startOffset": 468946
+      "startOffset": 445567
     },
     {
-      "index": 77,
+      "index": 73,
       "devlogNumber": 381,
       "id": "nyUx1nFAVho",
-      "title": "Lua Programming Devlog #381: July 3rd, 2024",
+      "title": "Refactoring Animatables and Drawing Hedge Tiles - Love2d + Aseprite",
       "publishedAt": "2024-07-05T05:21:16Z",
       "durationSeconds": 6240,
       "viewCount": 128,
-      "startOffset": 474400
+      "startOffset": 451021
     },
     {
-      "index": 78,
+      "index": 74,
       "devlogNumber": 382,
       "id": "FThi_fAUqiw",
-      "title": "Lua Programming Devlog #382: July 4th, 2024",
+      "title": "Hunting the Scene Transition Walk Bug - Love2d",
       "publishedAt": "2024-07-05T05:12:32Z",
       "durationSeconds": 3351,
       "viewCount": 219,
-      "startOffset": 480640
+      "startOffset": 457261
     },
     {
-      "index": 79,
+      "index": 75,
       "devlogNumber": 383,
       "id": "CmuoGTAsZvc",
-      "title": "Lua Programming Devlog #383: July 5th, 2024",
+      "title": "Fixing Spellcast Screen Edge Collisions - Love2d",
       "publishedAt": "2024-07-06T02:38:04Z",
       "durationSeconds": 4763,
       "viewCount": 91,
-      "startOffset": 483991
+      "startOffset": 460612
     },
     {
-      "index": 80,
+      "index": 76,
       "devlogNumber": 384,
       "id": "llV3SBrzD4k",
-      "title": "Lua Programming Devlog #384: July 6th, 2024",
+      "title": "Fixing Gecko Health and Adding Flower Animations - Love2d",
       "publishedAt": "2024-07-07T02:57:54Z",
       "durationSeconds": 5320,
       "viewCount": 206,
-      "startOffset": 488754
+      "startOffset": 465375
     },
     {
-      "index": 81,
+      "index": 77,
       "devlogNumber": 385,
       "id": "WJDhNXhS6n0",
-      "title": "Lua Programming Devlog #385: July 7th, 2024",
+      "title": "Fixing Corrupted Gecko Health Bars - Love2d",
       "publishedAt": "2024-07-08T02:36:11Z",
       "durationSeconds": 3947,
       "viewCount": 126,
-      "startOffset": 494074
+      "startOffset": 470695
     },
     {
-      "index": 82,
+      "index": 78,
       "devlogNumber": 386,
       "id": "pKn9V1egRGM",
-      "title": "Lua Programming Devlog #386: July 8th, 2024",
+      "title": "Rehauling the Map Data Downloader for Multiple Layers - Love2d + Tiled",
       "publishedAt": "2024-07-09T03:04:31Z",
       "durationSeconds": 5165,
       "viewCount": 216,
-      "startOffset": 498021
+      "startOffset": 474642
     },
     {
-      "index": 83,
+      "index": 79,
       "devlogNumber": 387,
       "id": "-9nI_bl3JiM",
-      "title": "Lua Programming Devlog #387: July 9th, 2024",
+      "title": "Debugging Automatic Animatable Tile Inserts - Love2d",
       "publishedAt": "2024-07-10T06:57:38Z",
       "durationSeconds": 9010,
       "viewCount": 130,
-      "startOffset": 503186
+      "startOffset": 479807
     },
     {
-      "index": 84,
+      "index": 80,
       "devlogNumber": 388,
       "id": "7dbQKlj8DVk",
-      "title": "Lua Programming Devlog #388: July 10th, 2024",
+      "title": "Fixing Animatable Tile Insert Loops - Love2d",
       "publishedAt": "2024-07-11T02:26:09Z",
       "durationSeconds": 3287,
       "viewCount": 67,
-      "startOffset": 512196
+      "startOffset": 488817
     },
     {
-      "index": 85,
+      "index": 81,
       "devlogNumber": 389,
       "id": "brYVlHCsXc4",
-      "title": "Lua Programming Devlog #389: July 11th, 2024",
+      "title": "Rendering Top-Level Tiles for Cabin Stenciling - Love2d",
       "publishedAt": "2024-07-12T04:27:39Z",
       "durationSeconds": 6444,
       "viewCount": 44,
-      "startOffset": 515483
+      "startOffset": 492104
     },
     {
-      "index": 86,
+      "index": 82,
       "devlogNumber": 390,
       "id": "dCbV_ieuI50",
-      "title": "Lua Programming Devlog #390: July 12th, 2024",
+      "title": "Blending Cliffside Tiles in Pixel Art - Love2d + Aseprite",
       "publishedAt": "2024-07-13T00:44:56Z",
       "durationSeconds": 5221,
       "viewCount": 69,
-      "startOffset": 521927
+      "startOffset": 498548
     },
     {
-      "index": 87,
+      "index": 83,
       "devlogNumber": 391,
       "id": "DYFJjaaAjw8",
-      "title": "Lua Programming Devlog #391: July 13th, 2024",
+      "title": "Adding an Above-Ground Tile Layer - Love2d + Tiled",
       "publishedAt": "2024-07-14T03:10:08Z",
       "durationSeconds": 4988,
       "viewCount": 142,
-      "startOffset": 527148
+      "startOffset": 503769
     },
     {
-      "index": 88,
+      "index": 84,
       "devlogNumber": 392,
       "id": "sJfV0p4aZXc",
-      "title": "Lua Programming Devlog #392: July 14th, 2024",
+      "title": "Debugging Player Input List and Walking States - Love2d",
       "publishedAt": "2024-07-16T05:42:01Z",
       "durationSeconds": 2993,
       "viewCount": 26,
-      "startOffset": 532136
+      "startOffset": 508757
     },
     {
-      "index": 89,
+      "index": 85,
       "devlogNumber": 393,
       "id": "FMMjRiTY0yw",
-      "title": "Lua Programming Devlog #393: July 15th, 2024",
+      "title": "Testing Frame-Rate Independence with Delta Time - Love2d",
       "publishedAt": "2024-07-16T05:44:23Z",
       "durationSeconds": 4196,
       "viewCount": 150,
-      "startOffset": 535129
+      "startOffset": 511750
     },
     {
-      "index": 90,
+      "index": 86,
       "devlogNumber": 394,
       "id": "miM5kmsjzUY",
-      "title": "Lua Programming Devlog #394: July 16th, 2024",
+      "title": "Fixing Player Frame-Rate Independence and Walk Animations - Love2d",
       "publishedAt": "2024-07-17T04:41:08Z",
       "durationSeconds": 5413,
       "viewCount": 205,
-      "startOffset": 539325
+      "startOffset": 515946
     },
     {
-      "index": 91,
+      "index": 87,
       "devlogNumber": 395,
       "id": "0C5CLRh2-Wk",
-      "title": "Lua Programming Devlog #395: July 17th, 2024",
+      "title": "Delta Time Knockback Fixes and Pit Fall Animation - Love2d + Aseprite",
       "publishedAt": "2024-07-18T20:24:23Z",
       "durationSeconds": 3994,
       "viewCount": 34,
-      "startOffset": 544738
+      "startOffset": 521359
     },
     {
-      "index": 92,
+      "index": 88,
       "devlogNumber": 396,
       "id": "x5JlVqlvB0c",
-      "title": "Lua Programming Devlog #396: July 18th, 2024",
+      "title": "Exporting and Testing the Player Fall Animation - Love2d",
       "publishedAt": "2024-07-19T03:32:55Z",
       "durationSeconds": 3949,
       "viewCount": 518,
-      "startOffset": 548732
+      "startOffset": 525353
     },
     {
-      "index": 93,
+      "index": 89,
       "devlogNumber": 397,
       "id": "sT5gPN4ve5c",
-      "title": "Lua Programming Devlog #397: July 19th, 2024",
+      "title": "Adding Pit Tiles to Scenes with Tiled - Love2d + Tiled",
       "publishedAt": "2024-07-20T02:35:57Z",
       "durationSeconds": 3730,
       "viewCount": 104,
-      "startOffset": 552681
+      "startOffset": 529302
     },
     {
-      "index": 94,
+      "index": 90,
       "devlogNumber": 398,
       "id": "4sc3y41ZBXI",
-      "title": "Lua Programming Devlog #398: July 20th, 2024",
+      "title": "Collision Detection for Pit Objects - Love2d",
       "publishedAt": "2024-07-21T10:13:54Z",
       "durationSeconds": 5593,
       "viewCount": 279,
-      "startOffset": 556411
+      "startOffset": 533032
     },
     {
-      "index": 95,
+      "index": 91,
       "devlogNumber": 399,
       "id": "KMoAnvR8Zdc",
-      "title": "Lua Programming Devlog #399: July 21st, 2024",
+      "title": "Pulling the Player into Pits and Checkpoint Respawns - Love2d",
       "publishedAt": "2024-07-22T02:28:46Z",
       "durationSeconds": 4428,
       "viewCount": 33,
-      "startOffset": 562004
+      "startOffset": 538625
     },
     {
-      "index": 96,
+      "index": 92,
       "devlogNumber": 400,
       "id": "Hqt391m5sqE",
-      "title": "Lua Programming Devlog #400: July 22nd, 2024",
+      "title": "Pit Fall Damage and Scene Transition Fixes - Love2d",
       "publishedAt": "2024-07-23T04:34:01Z",
       "durationSeconds": 5455,
       "viewCount": 130,
-      "startOffset": 566432
+      "startOffset": 543053
     },
     {
-      "index": 97,
+      "index": 93,
       "devlogNumber": 401,
       "id": "o9WHgqedq5Y",
-      "title": "Lua Programming Devlog #401: July 23rd, 2024",
+      "title": "Pit Escape Timer and Graveyard State - Love2d",
       "publishedAt": "2024-07-24T06:11:00Z",
       "durationSeconds": 8255,
       "viewCount": 29,
-      "startOffset": 571887
+      "startOffset": 548508
     },
     {
-      "index": 98,
+      "index": 94,
       "devlogNumber": 402,
       "id": "0sUwG_o7_kE",
-      "title": "Lua Programming Devlog #402: July 24th, 2024",
+      "title": "Checkpoint Respawns and Damage Flash After Pit Falls - Love2d",
       "publishedAt": "2024-07-25T03:22:32Z",
       "durationSeconds": 5632,
       "viewCount": 71,
-      "startOffset": 580142
+      "startOffset": 556763
     },
     {
-      "index": 99,
+      "index": 95,
       "devlogNumber": 403,
       "id": "o_iJAIziY1I",
-      "title": "Lua Programming Devlog #403: July 25th, 2024",
+      "title": "Building a Rain Particle System for Weather Effects - Love2d",
       "publishedAt": "2024-07-26T01:20:46Z",
       "durationSeconds": 5200,
       "viewCount": 42,
-      "startOffset": 585774
+      "startOffset": 562395
     },
     {
-      "index": 100,
+      "index": 96,
       "devlogNumber": 404,
       "id": "AcElh0zSTF4",
-      "title": "Lua Programming Devlog #404: July 26th, 2024",
+      "title": "Sand, Lava, and Snow Particle Systems - Love2d",
       "publishedAt": "2024-07-27T03:51:37Z",
       "durationSeconds": 7093,
       "viewCount": 71,
-      "startOffset": 590974
+      "startOffset": 567595
     },
     {
-      "index": 101,
+      "index": 97,
       "devlogNumber": 405,
       "id": "t11FPC4aY48",
-      "title": "Lua Programming Devlog #405: July 27th, 2024",
+      "title": "Dungeon Entrance Overlap and Long-Term Planning - Love2d",
       "publishedAt": "2024-07-28T03:12:47Z",
       "durationSeconds": 6800,
       "viewCount": 73,
-      "startOffset": 598067
+      "startOffset": 574688
     },
     {
-      "index": 102,
+      "index": 98,
       "devlogNumber": 406,
       "id": "GJhhqeV5c1U",
-      "title": "Lua Programming Devlog #406: July 28th, 2024",
+      "title": "Starting the Lute Music Minigame - Love2d",
       "publishedAt": "2024-07-29T04:11:58Z",
       "durationSeconds": 5082,
       "viewCount": 27,
-      "startOffset": 604867
+      "startOffset": 581488
     },
     {
-      "index": 103,
+      "index": 99,
       "devlogNumber": 407,
       "id": "H2IkwzL0TMA",
-      "title": "Lua Programming Devlog #407: July 29th, 2024",
+      "title": "Lute String Strumming Animations - Love2d",
       "publishedAt": "2024-07-30T04:30:59Z",
       "durationSeconds": 6629,
       "viewCount": 52,
-      "startOffset": 609949
+      "startOffset": 586570
     },
     {
-      "index": 104,
+      "index": 100,
       "devlogNumber": 408,
       "id": "UrgUY0RBnl4",
-      "title": "Lua Programming Devlog #408: July 30th, 2024",
+      "title": "Lute Fret Guides and Input Handling - Love2d",
       "publishedAt": "2024-07-31T03:20:37Z",
       "durationSeconds": 6807,
       "viewCount": 22,
-      "startOffset": 616578
+      "startOffset": 593199
     },
     {
-      "index": 105,
+      "index": 101,
       "devlogNumber": 409,
       "id": "1IHcd2CIfZU",
-      "title": "Lua Programming Devlog #409: July 31st, 2024",
+      "title": "Adding Fretboard Sounds to the Lute Mechanic - Love2d",
       "publishedAt": "2024-08-01T01:53:06Z",
       "durationSeconds": 2283,
       "viewCount": 108,
-      "startOffset": 623385
+      "startOffset": 600006
     },
     {
-      "index": 106,
+      "index": 102,
       "devlogNumber": 410,
       "id": "QXYbZfqsF1w",
-      "title": "Lua Programming Devlog #410: August 1st, 2024",
+      "title": "Scrolling Notes System for Lute Songs - Love2d",
       "publishedAt": "2024-08-02T03:14:42Z",
       "durationSeconds": 4395,
       "viewCount": 37,
-      "startOffset": 625668
+      "startOffset": 602289
     },
     {
-      "index": 107,
+      "index": 103,
       "devlogNumber": 411,
       "id": "uqsuk2gRzIM",
-      "title": "Lua Programming Devlog #411: August 2nd, 2024",
+      "title": "Lute Chords and Variable Note Timing - Love2d",
       "publishedAt": "2024-08-03T02:27:05Z",
       "durationSeconds": 4239,
       "viewCount": 23,
-      "startOffset": 630063
+      "startOffset": 606684
     },
     {
-      "index": 108,
+      "index": 104,
       "devlogNumber": 412,
       "id": "fxr8w_VHPks",
-      "title": "Lua Programming Devlog #412: August 3rd, 2024",
+      "title": "Refactoring Lute Note Tables for Indexing - Love2d",
       "publishedAt": "2024-08-04T04:52:48Z",
       "durationSeconds": 10986,
       "viewCount": 459,
-      "startOffset": 634302
+      "startOffset": 610923
     },
     {
-      "index": 109,
+      "index": 105,
       "devlogNumber": 413,
       "id": "HRdfd3oRd1A",
-      "title": "Lua Programming Devlog #413: August 4th, 2024",
+      "title": "Lute Note Timing and Accuracy Validation - Love2d",
       "publishedAt": "2024-08-05T00:57:46Z",
       "durationSeconds": 4012,
       "viewCount": 90,
-      "startOffset": 645288
+      "startOffset": 621909
     },
     {
-      "index": 110,
+      "index": 106,
       "devlogNumber": 414,
       "id": "WtSUyAmWwBI",
       "title": "Coding Bass Notes for my Indie Game's Lute System",
       "publishedAt": "2024-08-06T02:19:58Z",
       "durationSeconds": 2179,
       "viewCount": 1382,
-      "startOffset": 649300
+      "startOffset": 625921
     },
     {
-      "index": 111,
+      "index": 107,
       "devlogNumber": 415,
       "id": "VOsIYTftFlM",
-      "title": "Lua Programming Devlog #415: August 6th, 2024",
+      "title": "Snow Sprites and Lute Minigame Fixes - Love2d",
       "publishedAt": "2024-08-07T01:06:41Z",
       "durationSeconds": 2934,
       "viewCount": 679,
-      "startOffset": 651479
+      "startOffset": 628100
     },
     {
-      "index": 112,
+      "index": 108,
       "devlogNumber": 416,
       "id": "mrGcyhOv1o4",
-      "title": "Lua Programming Devlog #416: August 7th, 2024",
+      "title": "Designing Front and Back Villager NPC Sprites - Love2d + Aseprite",
       "publishedAt": "2024-08-08T03:04:10Z",
       "durationSeconds": 5589,
       "viewCount": 135,
-      "startOffset": 654413
+      "startOffset": 631034
     },
     {
-      "index": 113,
+      "index": 109,
       "devlogNumber": 417,
       "id": "E-ODFNqLOvA",
-      "title": "Lua Programming Devlog #417: August 8th, 2024",
+      "title": "Finishing Villager Atlas and Adding NPC to Map - Love2d",
       "publishedAt": "2024-08-09T05:18:56Z",
       "durationSeconds": 8007,
       "viewCount": 6,
-      "startOffset": 660002
+      "startOffset": 636623
     },
     {
-      "index": 114,
+      "index": 110,
       "devlogNumber": 418,
       "id": "kDwAAKjRlhg",
-      "title": "Lua Programming Devlog #418: August 9th, 2024",
+      "title": "NPC Idle and Walk States and Player Collisions - Love2d",
       "publishedAt": "2024-08-10T04:10:49Z",
       "durationSeconds": 6965,
       "viewCount": 25,
-      "startOffset": 668009
+      "startOffset": 644630
     },
     {
-      "index": 115,
+      "index": 111,
       "devlogNumber": 419,
       "id": "zOyo4DqgjnE",
-      "title": "Lua Programming Devlog #419: August 10th, 2024",
+      "title": "NPC Circle Walking and Starting Mage Sprites - Love2d",
       "publishedAt": "2024-08-11T03:59:39Z",
       "durationSeconds": 6159,
       "viewCount": 27,
-      "startOffset": 674974
+      "startOffset": 651595
     },
     {
-      "index": 116,
+      "index": 112,
       "devlogNumber": 420,
       "id": "7cxgsjZjBZ0",
-      "title": "Lua Programming Devlog #420: August 11th, 2024",
+      "title": "Mage NPC Sprite Atlas and Entity Definition - Love2d + Aseprite",
       "publishedAt": "2024-08-12T02:51:02Z",
       "durationSeconds": 3726,
       "viewCount": 21,
-      "startOffset": 681133
+      "startOffset": 657754
     },
     {
-      "index": 117,
+      "index": 113,
       "devlogNumber": 421,
       "id": "qcOStLDvf-M",
-      "title": "Lua Programming Devlog #421: August 12th, 2024",
+      "title": "NPC Walk State Options and Initialization Bug Fix - Love2d",
       "publishedAt": "2024-08-13T05:11:17Z",
       "durationSeconds": 5785,
       "viewCount": 22,
-      "startOffset": 684859
+      "startOffset": 661480
     },
     {
-      "index": 118,
+      "index": 114,
       "devlogNumber": 422,
       "id": "Wqhq-2YV7pY",
-      "title": "Lua Programming Devlog #422: August 13th, 2024",
+      "title": "Signpost Dialogue Trigger and Game Pausing - Love2d",
       "publishedAt": "2024-08-14T03:23:30Z",
       "durationSeconds": 7209,
       "viewCount": 12,
-      "startOffset": 690644
+      "startOffset": 667265
     },
     {
-      "index": 119,
+      "index": 115,
       "devlogNumber": 423,
       "id": "g6lIFwtGkho",
-      "title": "Lua Programming Devlog #423: August 14th, 2024",
+      "title": "Typewriter Text Printing for Signpost Dialogue - Love2d",
       "publishedAt": "2024-08-15T03:01:15Z",
       "durationSeconds": 4903,
       "viewCount": 17,
-      "startOffset": 697853
+      "startOffset": 674474
     },
     {
-      "index": 120,
+      "index": 116,
       "devlogNumber": 424,
       "id": "X0afQ9QDntw",
-      "title": "Lua Programming Devlog #424: August 15th, 2024",
+      "title": "Manual Multi-Line Dialogue Printing for Signposts - Love2d",
       "publishedAt": "2024-08-16T01:07:37Z",
       "durationSeconds": 6441,
       "viewCount": 14,
-      "startOffset": 702756
+      "startOffset": 679377
     },
     {
-      "index": 121,
+      "index": 117,
       "devlogNumber": 425,
       "id": "J8ANz9-tq20",
-      "title": "Learning Programming Devlog #425: August 16th, 2024",
+      "title": "Remaking My Portfolio Website - SvelteKit",
       "publishedAt": "2024-08-18T05:09:46Z",
       "durationSeconds": 5716,
       "viewCount": 13,
-      "startOffset": 709197
+      "startOffset": 685818
     },
     {
-      "index": 122,
+      "index": 118,
       "devlogNumber": 426,
       "id": "ujIaWW6JPU0",
-      "title": "Lua Programming Devlog #426: August 17th, 2024",
+      "title": "Building a Mac Executable Release - Love2d",
       "publishedAt": "2024-08-18T05:14:31Z",
       "durationSeconds": 5444,
       "viewCount": 21,
-      "startOffset": 714913
+      "startOffset": 691534
     },
     {
-      "index": 123,
+      "index": 119,
       "devlogNumber": 427,
       "id": "I5E8Mbj5BY4",
-      "title": "Lua Programming Devlog #427: August 18th, 2024",
+      "title": "Building Windows and Linux Releases - Love2d",
       "publishedAt": "2024-08-20T03:50:29Z",
       "durationSeconds": 3082,
       "viewCount": 17,
-      "startOffset": 720357
+      "startOffset": 696978
     },
     {
-      "index": 124,
+      "index": 120,
       "devlogNumber": 428,
       "id": "XXm6wqjGndA",
-      "title": "Lua Programming Devlog #428: August 19th, 2024",
+      "title": "Adding a Game Boy Mockup for iOS Testing - Love2d",
       "publishedAt": "2024-08-20T03:57:48Z",
       "durationSeconds": 6126,
       "viewCount": 25,
-      "startOffset": 723439
+      "startOffset": 700060
     },
     {
-      "index": 125,
+      "index": 121,
       "devlogNumber": 429,
       "id": "lNPT73vo3sM",
-      "title": "Lua Programming Devlog #429: August 20th, 2024",
+      "title": "Adding Left and Right D-Pad Touch Controls - Love2d",
       "publishedAt": "2024-08-22T04:09:37Z",
       "durationSeconds": 3055,
       "viewCount": 14,
-      "startOffset": 729565
+      "startOffset": 706186
     },
     {
-      "index": 126,
+      "index": 122,
       "devlogNumber": 430,
       "id": "5vchvK0KRZ8",
-      "title": "Lua Programming Devlog #430: August 21st, 2024",
+      "title": "Adding 8-Direction D-Pad Boxes - Love2d",
       "publishedAt": "2024-08-22T04:10:43Z",
       "durationSeconds": 3247,
       "viewCount": 18,
-      "startOffset": 732620
+      "startOffset": 709241
     },
     {
-      "index": 127,
+      "index": 123,
       "devlogNumber": 431,
       "id": "7_AXDrVwsyc",
-      "title": "Lua Programming Devlog #431: August 22nd, 2024",
+      "title": "Fullscreen Mode and NPC Collision Fix - Love2d",
       "publishedAt": "2024-08-23T02:18:09Z",
       "durationSeconds": 3574,
       "viewCount": 17,
-      "startOffset": 735867
+      "startOffset": 712488
     },
     {
-      "index": 128,
+      "index": 124,
       "devlogNumber": 432,
       "id": "_8ZOwngqudE",
-      "title": "Lua Programming Devlog #432: August 23rd, 2024",
+      "title": "Scaling Touch Positions for Mobile Buttons - Love2d",
       "publishedAt": "2024-08-24T04:08:15Z",
       "durationSeconds": 2572,
       "viewCount": 32,
-      "startOffset": 739441
+      "startOffset": 716062
     },
     {
-      "index": 129,
+      "index": 125,
       "devlogNumber": 433,
       "id": "X4Ztem_NKgY",
-      "title": "Lua Programming Devlog #433: August 24th, 2024",
+      "title": "Testing Multi-Touch Input for Mobile - Love2d",
       "publishedAt": "2024-08-26T03:25:51Z",
       "durationSeconds": 5991,
       "viewCount": 9,
-      "startOffset": 742013
+      "startOffset": 718634
     },
     {
-      "index": 130,
+      "index": 126,
       "devlogNumber": 434,
       "id": "FDM1z-LZaCM",
-      "title": "Lua Programming Devlog #434: August 25th, 2024",
+      "title": "Debugging Mobile Multi-Touch Button Detection - Love2d",
       "publishedAt": "2024-08-26T03:28:26Z",
       "durationSeconds": 6185,
       "viewCount": 19,
-      "startOffset": 748004
+      "startOffset": 724625
     },
     {
-      "index": 131,
+      "index": 127,
       "devlogNumber": 435,
       "id": "vbTsNbDG2L0",
-      "title": "Lua Programming Devlog #435: August 26th, 2024",
+      "title": "Adding 8-Way D-Pad Touch Detection for Mobile - Love2d",
       "publishedAt": "2024-08-27T03:11:13Z",
       "durationSeconds": 6630,
       "viewCount": 14,
-      "startOffset": 754189
+      "startOffset": 730810
     },
     {
-      "index": 132,
+      "index": 128,
       "devlogNumber": 436,
       "id": "e7dftK5Vv_s",
-      "title": "Lua Programming Devlog #436: August 27th, 2024",
+      "title": "Adding Mobile Touch Buttons and Web Deployment - Love2d",
       "publishedAt": "2024-08-28T02:29:36Z",
       "durationSeconds": 4229,
       "viewCount": 7,
-      "startOffset": 760819
+      "startOffset": 737440
     },
     {
-      "index": 133,
+      "index": 129,
       "devlogNumber": 437,
       "id": "YD9IK-WajBk",
-      "title": "Lua Programming Devlog #437: August 28th, 2024",
+      "title": "Adding a Controls Help Toggle and Merging Mobile Work - Love2d",
       "publishedAt": "2024-08-29T01:45:56Z",
       "durationSeconds": 3048,
       "viewCount": 22,
-      "startOffset": 765048
+      "startOffset": 741669
     },
     {
-      "index": 134,
+      "index": 130,
       "devlogNumber": 438,
       "id": "f5xwTqevJ40",
-      "title": "Lua Programming Devlog #438: August 29th, 2024",
+      "title": "Mobile Help Toggle and Web Deployment Setup - Love2d",
       "publishedAt": "2024-08-30T19:29:53Z",
       "durationSeconds": 4179,
       "viewCount": 6,
-      "startOffset": 768096
+      "startOffset": 744717
     },
     {
-      "index": 135,
+      "index": 131,
       "devlogNumber": 439,
       "id": "AecBXXZDN5M",
-      "title": "Lua Programming Devlog #439: August 30th, 2024",
+      "title": "Refactoring Keyboard and Touch Input Handling - Love2d",
       "publishedAt": "2024-08-31T00:00:45Z",
       "durationSeconds": 6002,
       "viewCount": 17,
-      "startOffset": 772275
+      "startOffset": 748896
     },
     {
-      "index": 136,
+      "index": 132,
       "devlogNumber": 440,
       "id": "t6qSw4yQ5wk",
-      "title": "Lua Programming Devlog #440: August 31st, 2024",
+      "title": "Populating the Touch Input Table on Mobile D-Pad - Love2d",
       "publishedAt": "2024-08-31T22:00:42Z",
       "durationSeconds": 2614,
       "viewCount": 7,
-      "startOffset": 778277
+      "startOffset": 754898
     },
     {
-      "index": 137,
+      "index": 133,
       "devlogNumber": 441,
       "id": "FlO-OcdPbTQ",
-      "title": "Lua Programming Devlog #441: September 1st, 2024",
+      "title": "Input Sanitization and Touch Idle Direction - Love2d",
       "publishedAt": "2024-09-02T03:04:08Z",
       "durationSeconds": 5363,
       "viewCount": 25,
-      "startOffset": 780891
+      "startOffset": 757512
     },
     {
-      "index": 138,
+      "index": 134,
       "devlogNumber": 442,
       "id": "7msjwIfBoHs",
-      "title": "Lua Programming Devlog #442: September 2nd, 2024",
+      "title": "WASD and Touch Player Movement Refactor - Love2d",
       "publishedAt": "2024-09-03T02:22:50Z",
       "durationSeconds": 4677,
       "viewCount": 35,
-      "startOffset": 786254
+      "startOffset": 762875
     },
     {
-      "index": 139,
+      "index": 135,
       "devlogNumber": 443,
       "id": "zKb3Ro9Z5cU",
-      "title": "Lua Programming Devlog #443: September 3rd, 2024",
+      "title": "Framerate-Independent Knockback and Safari Vsync Fix - Love2d",
       "publishedAt": "2024-09-04T03:59:48Z",
       "durationSeconds": 4851,
       "viewCount": 18,
-      "startOffset": 790931
+      "startOffset": 767552
     },
     {
-      "index": 140,
+      "index": 136,
       "devlogNumber": 444,
       "id": "sIkhXNXE2e8",
-      "title": "Lua Programming Devlog #444: September 4th, 2024",
+      "title": "Framerate-Independent Spellcasting and Scale Tweaks - Love2d",
       "publishedAt": "2024-09-05T02:45:23Z",
       "durationSeconds": 4828,
       "viewCount": 17,
-      "startOffset": 795782
+      "startOffset": 772403
     },
     {
-      "index": 141,
+      "index": 137,
       "devlogNumber": 445,
       "id": "Bo3LeDdZfD8",
-      "title": "Lua Programming Devlog #445: September 5th, 2024",
+      "title": "Fire Spell Touch Controls on Mobile - Love2d",
       "publishedAt": "2024-09-06T02:21:38Z",
       "durationSeconds": 4648,
       "viewCount": 23,
-      "startOffset": 800610
+      "startOffset": 777231
     },
     {
-      "index": 142,
+      "index": 138,
       "devlogNumber": 446,
       "id": "ftihAN1nZOg",
-      "title": "Lua Programming Devlog #446: September 6th, 2024",
+      "title": "Designing a Pause Menu Mockup and State - Love2d + Aseprite",
       "publishedAt": "2024-09-07T02:35:34Z",
       "durationSeconds": 4169,
       "viewCount": 37,
-      "startOffset": 805258
+      "startOffset": 781879
     },
     {
-      "index": 143,
+      "index": 139,
       "devlogNumber": 447,
       "id": "ppm3Hd-0RcE",
-      "title": "Lua Programming Devlog #447: September 7th, 2024",
+      "title": "Adding an Inventory Class for the Pause Menu - Love2d",
       "publishedAt": "2024-09-08T03:48:43Z",
       "durationSeconds": 2925,
       "viewCount": 42,
-      "startOffset": 809427
+      "startOffset": 786048
     },
     {
-      "index": 144,
+      "index": 140,
       "devlogNumber": 448,
       "id": "qRFOsGKvWSo",
       "title": "Lua Programming Devlog #448: September 8th, 2024",
       "publishedAt": "2024-09-09T04:25:23Z",
       "durationSeconds": 4996,
       "viewCount": 111,
-      "startOffset": 812352
+      "startOffset": 788973
     },
     {
-      "index": 145,
+      "index": 141,
       "devlogNumber": 449,
       "id": "AbTSXwx-EC4",
       "title": "Lua Programming Devlog #449: September 9th, 2024",
       "publishedAt": "2024-09-10T03:47:52Z",
       "durationSeconds": 3763,
       "viewCount": 16,
-      "startOffset": 817348
+      "startOffset": 793969
     },
     {
-      "index": 146,
+      "index": 142,
       "devlogNumber": 450,
       "id": "6I1FZkbGaVY",
       "title": "Lua Programming Devlog #450: September 10th, 2024",
       "publishedAt": "2024-09-11T03:33:25Z",
       "durationSeconds": 4695,
       "viewCount": 29,
-      "startOffset": 821111
+      "startOffset": 797732
     },
     {
-      "index": 147,
+      "index": 143,
       "devlogNumber": 451,
       "id": "Zu1_LclVCNk",
       "title": "Lua Programming Devlog #451: September 11th, 2024",
       "publishedAt": "2024-09-12T04:19:30Z",
       "durationSeconds": 5023,
       "viewCount": 30,
-      "startOffset": 825806
+      "startOffset": 802427
     },
     {
-      "index": 148,
+      "index": 144,
       "devlogNumber": 452,
       "id": "NpLD7hs9oBI",
       "title": "Lua Programming Devlog #452: September 12th, 2024",
       "publishedAt": "2024-09-13T03:28:50Z",
       "durationSeconds": 3761,
       "viewCount": 18,
-      "startOffset": 830829
+      "startOffset": 807450
     },
     {
-      "index": 149,
+      "index": 145,
       "devlogNumber": 453,
       "id": "uTiyZEDwES8",
       "title": "Lua Programming Devlog #453: September 13th, 2024",
       "publishedAt": "2024-09-14T04:29:51Z",
       "durationSeconds": 5366,
       "viewCount": 118,
-      "startOffset": 834590
+      "startOffset": 811211
     },
     {
-      "index": 150,
+      "index": 146,
       "devlogNumber": 454,
       "id": "8je6OT0IsGw",
       "title": "Lua Programming Devlog #454: September 14th, 2024",
       "publishedAt": "2024-09-15T02:14:50Z",
       "durationSeconds": 3070,
       "viewCount": 26,
-      "startOffset": 839956
+      "startOffset": 816577
     },
     {
-      "index": 151,
+      "index": 147,
       "devlogNumber": 455,
       "id": "OyqbkeyVsUs",
       "title": "Lua Programming Devlog #455: September 15th, 2024",
       "publishedAt": "2024-09-16T00:27:39Z",
       "durationSeconds": 2334,
       "viewCount": 29,
-      "startOffset": 843026
+      "startOffset": 819647
     },
     {
-      "index": 152,
+      "index": 148,
       "devlogNumber": 456,
       "id": "wEATB54lTtI",
       "title": "Lua Programming Devlog #456: September 16th, 2024",
       "publishedAt": "2024-09-17T04:40:20Z",
       "durationSeconds": 6833,
       "viewCount": 25,
-      "startOffset": 845360
+      "startOffset": 821981
     },
     {
-      "index": 153,
+      "index": 149,
       "devlogNumber": 457,
       "id": "JhUPnnsE2uk",
       "title": "Lua Programming Devlog #457: September 17th, 2024",
       "publishedAt": "2024-09-18T03:52:53Z",
       "durationSeconds": 5523,
       "viewCount": 23,
-      "startOffset": 852193
+      "startOffset": 828814
     },
     {
-      "index": 154,
+      "index": 150,
       "devlogNumber": 458,
       "id": "RyjhOGNijWs",
       "title": "Lua Programming Devlog #458: September 18th, 2024",
       "publishedAt": "2024-09-19T02:20:24Z",
       "durationSeconds": 3429,
       "viewCount": 143,
-      "startOffset": 857716
+      "startOffset": 834337
     },
     {
-      "index": 155,
+      "index": 151,
       "devlogNumber": 459,
       "id": "nAL7HIhBSa8",
       "title": "Lua Programming Devlog #459: September 19th, 2024",
       "publishedAt": "2024-09-20T03:08:50Z",
       "durationSeconds": 3733,
       "viewCount": 29,
-      "startOffset": 861145
+      "startOffset": 837766
     },
     {
-      "index": 156,
+      "index": 152,
       "devlogNumber": 460,
       "id": "JxJ0jodrEEg",
       "title": "Lua Programming Devlog #460: September 20th, 2024",
       "publishedAt": "2024-09-21T03:23:46Z",
       "durationSeconds": 4917,
       "viewCount": 564,
-      "startOffset": 864878
+      "startOffset": 841499
     },
     {
-      "index": 157,
+      "index": 153,
       "devlogNumber": 461,
       "id": "_YLahm17cKs",
       "title": "Lua Programming Devlog #461: September 21st, 2024",
       "publishedAt": "2024-09-22T02:09:22Z",
       "durationSeconds": 3387,
       "viewCount": 73,
-      "startOffset": 869795
+      "startOffset": 846416
     },
     {
-      "index": 158,
+      "index": 154,
       "devlogNumber": 462,
       "id": "rVaSJrRUb4Y",
       "title": "Lua Programming Devlog #462: September 22nd, 2024",
       "publishedAt": "2024-09-23T04:07:15Z",
       "durationSeconds": 7730,
       "viewCount": 30,
-      "startOffset": 873182
+      "startOffset": 849803
     },
     {
-      "index": 159,
+      "index": 155,
       "devlogNumber": 463,
       "id": "Ad5bB1EI3-c",
       "title": "Lua Programming Devlog #463: September 23rd, 2024",
       "publishedAt": "2024-09-26T03:26:31Z",
       "durationSeconds": 1403,
       "viewCount": 11,
-      "startOffset": 880912
+      "startOffset": 857533
     },
     {
-      "index": 160,
+      "index": 156,
       "devlogNumber": 464,
       "id": "i0U3ZtANvyM",
       "title": "Lua Programming Devlog #464: September 24th, 2024",
       "publishedAt": "2024-09-26T03:25:22Z",
       "durationSeconds": 935,
       "viewCount": 8,
-      "startOffset": 882315
+      "startOffset": 858936
     },
     {
-      "index": 161,
+      "index": 157,
       "devlogNumber": 465,
       "id": "EJxRdVPua_g",
       "title": "Lua Programming Devlog #465: September 25th, 2024",
       "publishedAt": "2024-09-26T03:29:11Z",
       "durationSeconds": 2729,
       "viewCount": 43,
-      "startOffset": 883250
+      "startOffset": 859871
     },
     {
-      "index": 162,
+      "index": 158,
       "devlogNumber": 466,
       "id": "MdZNCUdF84w",
       "title": "Lua Programming Devlog #466: September 26th, 2024",
       "publishedAt": "2024-09-27T03:30:23Z",
       "durationSeconds": 5056,
       "viewCount": 50,
-      "startOffset": 885979
+      "startOffset": 862600
     },
     {
-      "index": 163,
+      "index": 159,
       "devlogNumber": 467,
       "id": "3pY7fKy0RoM",
       "title": "Lua Programming Devlog #467: September 27th, 2024",
       "publishedAt": "2024-10-01T04:57:28Z",
       "durationSeconds": 2954,
       "viewCount": 81,
-      "startOffset": 891035
+      "startOffset": 867656
     },
     {
-      "index": 164,
+      "index": 160,
       "devlogNumber": 468,
       "id": "IuxD_k9CQqI",
       "title": "Lua Programming Devlog #468: September 28th, 2024",
       "publishedAt": "2024-10-01T05:05:26Z",
       "durationSeconds": 3628,
       "viewCount": 22,
-      "startOffset": 893989
+      "startOffset": 870610
     },
     {
-      "index": 165,
+      "index": 161,
       "devlogNumber": 469,
       "id": "XvR-sBlfSZ8",
       "title": "Lua Programming Devlog #469: September 29th, 2024",
       "publishedAt": "2024-10-01T05:09:17Z",
       "durationSeconds": 2196,
       "viewCount": 51,
-      "startOffset": 897617
+      "startOffset": 874238
     },
     {
-      "index": 166,
+      "index": 162,
       "devlogNumber": 470,
       "id": "r4B_aWYHyeA",
       "title": "Lua Programming Devlog #470: September 30th, 2024",
       "publishedAt": "2024-10-01T05:12:20Z",
       "durationSeconds": 1363,
       "viewCount": 137,
-      "startOffset": 899813
+      "startOffset": 876434
     },
     {
-      "index": 167,
+      "index": 163,
       "devlogNumber": 471,
       "id": "-wQ4UmuZ8sw",
       "title": "Lua Programming Devlog #471: October 2nd, 2024",
       "publishedAt": "2024-10-03T04:53:08Z",
       "durationSeconds": 2120,
       "viewCount": 143,
-      "startOffset": 901176
+      "startOffset": 877797
     },
     {
-      "index": 168,
+      "index": 164,
       "devlogNumber": 472,
       "id": "tsYBAFWDVI0",
       "title": "Lua Programming Devlog #472: October 4th, 2024",
       "publishedAt": "2024-10-05T06:18:08Z",
       "durationSeconds": 2832,
       "viewCount": 27,
-      "startOffset": 903296
+      "startOffset": 879917
     },
     {
-      "index": 169,
+      "index": 165,
       "devlogNumber": 473,
       "id": "4HrF8oaaSQk",
       "title": "Lua Programming Devlog #473: October 5th, 2024",
       "publishedAt": "2024-10-06T05:59:11Z",
       "durationSeconds": 1014,
       "viewCount": 93,
-      "startOffset": 906128
+      "startOffset": 882749
     },
     {
-      "index": 170,
+      "index": 166,
       "devlogNumber": 474,
       "id": "_R5kfz-INp8",
       "title": "Lua Programming Devlog #474: October 6th, 2024",
       "publishedAt": "2024-10-07T00:55:10Z",
       "durationSeconds": 5199,
       "viewCount": 21,
-      "startOffset": 907142
+      "startOffset": 883763
     },
     {
-      "index": 171,
+      "index": 167,
       "devlogNumber": 475,
       "id": "zO9SjKMAmII",
       "title": "Lua Programming Devlog #475: October 7th, 2024",
       "publishedAt": "2024-10-12T06:15:06Z",
       "durationSeconds": 1988,
       "viewCount": 22,
-      "startOffset": 912341
+      "startOffset": 888962
     },
     {
-      "index": 172,
+      "index": 168,
       "devlogNumber": 476,
       "id": "ZxgD973DQwY",
       "title": "Lua Programming Devlog #476: October 9th, 2024",
       "publishedAt": "2024-10-12T06:21:25Z",
       "durationSeconds": 2726,
       "viewCount": 364,
-      "startOffset": 914329
+      "startOffset": 890950
     },
     {
-      "index": 173,
+      "index": 169,
       "devlogNumber": 477,
       "id": "m_camvZOffo",
       "title": "Lua Programming Devlog #477: October 11th, 2024",
       "publishedAt": "2024-10-12T06:31:27Z",
       "durationSeconds": 3546,
       "viewCount": 45,
-      "startOffset": 917055
+      "startOffset": 893676
     },
     {
-      "index": 174,
+      "index": 170,
       "devlogNumber": 478,
       "id": "l1sZ_zI7H1k",
       "title": "Lua Programming Devlog #478: October 12th, 2024",
       "publishedAt": "2024-10-20T04:43:13Z",
       "durationSeconds": 1858,
       "viewCount": 35,
-      "startOffset": 920601
+      "startOffset": 897222
     },
     {
-      "index": 175,
+      "index": 171,
       "devlogNumber": 479,
       "id": "AKcV1sxsND8",
       "title": "Lua Programming Devlog #479: October 13th, 2024",
       "publishedAt": "2024-10-20T05:05:47Z",
       "durationSeconds": 1741,
       "viewCount": 32,
-      "startOffset": 922459
+      "startOffset": 899080
     },
     {
-      "index": 176,
+      "index": 172,
       "devlogNumber": 480,
       "id": "ThchntdeIZ0",
       "title": "Lua Programming Devlog #480: October 14th, 2024",
       "publishedAt": "2024-10-20T05:03:59Z",
       "durationSeconds": 2084,
       "viewCount": 27,
-      "startOffset": 924200
+      "startOffset": 900821
     },
     {
-      "index": 177,
-      "devlogNumber": 481,
-      "id": "3ubPy_RmHfQ",
-      "title": "Learning Programming Devlog #481: October 18th, 2024",
-      "publishedAt": "2024-10-20T05:04:31Z",
-      "durationSeconds": 2978,
-      "viewCount": 11,
-      "startOffset": 926284
-    },
-    {
-      "index": 178,
+      "index": 173,
       "devlogNumber": 482,
       "id": "2KHKaiuXpv8",
       "title": "Lua Programming Devlog #482: October 19th, 2024",
       "publishedAt": "2024-10-20T05:13:31Z",
       "durationSeconds": 2955,
       "viewCount": 35,
-      "startOffset": 929262
+      "startOffset": 902905
     },
     {
-      "index": 179,
+      "index": 174,
       "devlogNumber": 483,
       "id": "PgzpNkw3QEM",
       "title": "Lua Programming Devlog #483: October 20th, 2024",
       "publishedAt": "2024-10-20T23:28:40Z",
       "durationSeconds": 4566,
       "viewCount": 43,
-      "startOffset": 932217
+      "startOffset": 905860
     },
     {
-      "index": 180,
+      "index": 175,
       "devlogNumber": 484,
       "id": "8iPiuJPwdqQ",
       "title": "Lua Programming Devlog #484: October 21st, 2024",
       "publishedAt": "2024-10-22T06:51:40Z",
       "durationSeconds": 3478,
       "viewCount": 19,
-      "startOffset": 936783
+      "startOffset": 910426
     },
     {
-      "index": 181,
+      "index": 176,
       "devlogNumber": 485,
       "id": "a-GLgEVGgQY",
       "title": "Lua Programming Devlog #485: October 23rd, 2024",
       "publishedAt": "2024-10-24T04:49:54Z",
       "durationSeconds": 5294,
       "viewCount": 98,
-      "startOffset": 940261
+      "startOffset": 913904
     },
     {
-      "index": 182,
+      "index": 177,
       "devlogNumber": 486,
       "id": "E-zv7I1fiuc",
       "title": "Lua Programming Devlog #486: October 25th, 2024",
       "publishedAt": "2024-10-29T17:14:18Z",
       "durationSeconds": 3716,
       "viewCount": 13,
-      "startOffset": 945555
+      "startOffset": 919198
     },
     {
-      "index": 183,
+      "index": 178,
       "devlogNumber": 487,
       "id": "EhwgenTghqY",
       "title": "Lua Programming Devlog #487: October 26th 2024",
       "publishedAt": "2024-10-29T17:47:33Z",
       "durationSeconds": 3644,
       "viewCount": 17,
-      "startOffset": 949271
+      "startOffset": 922914
     },
     {
-      "index": 184,
+      "index": 179,
       "devlogNumber": 488,
       "id": "C5_0E9O7G0U",
       "title": "Lua Programming Devlog #488: October 28th 2024",
       "publishedAt": "2024-10-29T18:08:26Z",
       "durationSeconds": 3592,
       "viewCount": 37,
-      "startOffset": 952915
+      "startOffset": 926558
     },
     {
-      "index": 185,
+      "index": 180,
       "devlogNumber": 489,
       "id": "YBjc0lsLgf4",
       "title": "Lua Programming Devlog #489: October 29th 2024",
       "publishedAt": "2024-10-30T03:29:19Z",
       "durationSeconds": 3604,
       "viewCount": 24,
-      "startOffset": 956507
+      "startOffset": 930150
     },
     {
-      "index": 186,
+      "index": 181,
       "devlogNumber": 490,
       "id": "2wR4EX6vWdY",
       "title": "Lua Programming Devlog #490: October 30th 2024",
       "publishedAt": "2024-10-31T07:31:49Z",
       "durationSeconds": 4838,
       "viewCount": 26,
-      "startOffset": 960111
+      "startOffset": 933754
     },
     {
-      "index": 187,
+      "index": 182,
       "devlogNumber": 491,
       "id": "N3jC4TVk_pA",
       "title": "Lua Programming Devlog #491: October 31st 2024",
       "publishedAt": "2024-11-01T05:23:43Z",
       "durationSeconds": 4461,
       "viewCount": 17,
-      "startOffset": 964949
+      "startOffset": 938592
     },
     {
-      "index": 188,
+      "index": 183,
       "devlogNumber": 492,
       "id": "jxwc8AmUxo8",
       "title": "Lua Programming Devlog #492: November 1st 2024",
       "publishedAt": "2024-11-02T03:32:20Z",
       "durationSeconds": 5089,
       "viewCount": 26,
-      "startOffset": 969410
+      "startOffset": 943053
     },
     {
-      "index": 189,
+      "index": 184,
       "devlogNumber": 493,
       "id": "4BLObWyZq_o",
       "title": "Lua Programming Devlog #493: November 2nd, 2024",
       "publishedAt": "2024-11-03T03:14:03Z",
       "durationSeconds": 1863,
       "viewCount": 59,
-      "startOffset": 974499
+      "startOffset": 948142
     },
     {
-      "index": 190,
+      "index": 185,
       "devlogNumber": 494,
       "id": "IXD8RRD9SP4",
       "title": "Lua Programming Devlog #494: November 3rd, 2024",
       "publishedAt": "2024-11-04T05:03:41Z",
       "durationSeconds": 1944,
       "viewCount": 29,
-      "startOffset": 976362
+      "startOffset": 950005
     },
     {
-      "index": 191,
+      "index": 186,
       "devlogNumber": 495,
       "id": "Ocu7Ei4p0CY",
       "title": "Lua Programming Devlog #495: November 4th, 2024",
       "publishedAt": "2024-11-05T07:02:52Z",
       "durationSeconds": 2217,
       "viewCount": 40,
-      "startOffset": 978306
+      "startOffset": 951949
     },
     {
-      "index": 192,
+      "index": 187,
       "devlogNumber": 496,
       "id": "7iOivwzVU94",
       "title": "Lua Programming Devlog #496: November 5th, 2024",
       "publishedAt": "2024-11-06T05:29:56Z",
       "durationSeconds": 3228,
       "viewCount": 45,
-      "startOffset": 980523
+      "startOffset": 954166
     },
     {
-      "index": 193,
+      "index": 188,
       "devlogNumber": 497,
       "id": "NpGrITjTjVQ",
       "title": "Lua Programming Devlog #497: November 6th, 2024",
       "publishedAt": "2024-11-07T05:29:52Z",
       "durationSeconds": 3683,
       "viewCount": 38,
-      "startOffset": 983751
+      "startOffset": 957394
     },
     {
-      "index": 194,
+      "index": 189,
       "devlogNumber": 498,
       "id": "ip3gq4aTZRk",
       "title": "Lua Programming Devlog #498: November 7th, 2024",
       "publishedAt": "2024-11-08T06:51:14Z",
       "durationSeconds": 4112,
       "viewCount": 28,
-      "startOffset": 987434
+      "startOffset": 961077
     },
     {
-      "index": 195,
+      "index": 190,
       "devlogNumber": 499,
       "id": "vWy2YzmjbxY",
       "title": "Lua Programming Devlog #499: November 8th, 2024",
       "publishedAt": "2024-11-09T05:55:50Z",
       "durationSeconds": 3567,
       "viewCount": 8,
-      "startOffset": 991546
+      "startOffset": 965189
     },
     {
-      "index": 196,
+      "index": 191,
       "devlogNumber": 500,
       "id": "GTf5jJc6lFU",
       "title": "Lua Programming Devlog #500: November 9th, 2024",
       "publishedAt": "2024-11-10T06:30:20Z",
       "durationSeconds": 3277,
       "viewCount": 72,
-      "startOffset": 995113
+      "startOffset": 968756
     },
     {
-      "index": 197,
+      "index": 192,
       "devlogNumber": 501,
       "id": "L9Il59uGIR0",
       "title": "Lua Programming Devlog #501: November 10th, 2024",
       "publishedAt": "2024-11-11T03:11:03Z",
       "durationSeconds": 4415,
       "viewCount": 41,
-      "startOffset": 998390
+      "startOffset": 972033
     },
     {
-      "index": 198,
+      "index": 193,
       "devlogNumber": 502,
       "id": "KujStpj3XZg",
       "title": "Lua Programming Devlog #502: November 11th, 2024",
       "publishedAt": "2024-11-13T08:03:06Z",
       "durationSeconds": 7971,
       "viewCount": 126,
-      "startOffset": 1002805
+      "startOffset": 976448
     },
     {
-      "index": 199,
+      "index": 194,
       "devlogNumber": 503,
       "id": "-K5AkIBBiCQ",
       "title": "Lua Programming Devlog #503: November 12th, 2024",
       "publishedAt": "2024-11-13T07:57:18Z",
       "durationSeconds": 1593,
       "viewCount": 23,
-      "startOffset": 1010776
+      "startOffset": 984419
     },
     {
-      "index": 200,
+      "index": 195,
       "devlogNumber": 503,
       "id": "5R3C2ujFkD0",
       "title": "Lua Programming Devlog #503: November 26th, 2024",
       "publishedAt": "2024-11-27T01:12:41Z",
       "durationSeconds": 4332,
       "viewCount": 104,
-      "startOffset": 1012369
+      "startOffset": 986012
     },
     {
-      "index": 201,
+      "index": 196,
       "devlogNumber": 504,
       "id": "-6J6OtbpNo8",
       "title": "Lua Programming Devlog #504: November 27th, 2024",
       "publishedAt": "2024-11-28T06:49:06Z",
       "durationSeconds": 4459,
       "viewCount": 406,
-      "startOffset": 1016701
+      "startOffset": 990344
     },
     {
-      "index": 202,
+      "index": 197,
       "devlogNumber": 505,
       "id": "6VewM7_nJTI",
       "title": "Lua Programming Devlog #505: November 28th, 2024",
       "publishedAt": "2024-11-29T07:30:00Z",
       "durationSeconds": 3384,
       "viewCount": 123,
-      "startOffset": 1021160
+      "startOffset": 994803
     },
     {
-      "index": 203,
+      "index": 198,
       "devlogNumber": 506,
       "id": "vGSyldjkQyE",
       "title": "Lua Programming Devlog #506: November 29th, 2024",
       "publishedAt": "2024-11-30T10:01:46Z",
       "durationSeconds": 3604,
       "viewCount": 319,
-      "startOffset": 1024544
+      "startOffset": 998187
     },
     {
-      "index": 204,
+      "index": 199,
       "devlogNumber": 507,
       "id": "OxXygJV6w8I",
       "title": "Lua Programming Devlog #507: November 30th, 2024",
       "publishedAt": "2024-12-01T04:54:37Z",
       "durationSeconds": 3424,
       "viewCount": 46,
-      "startOffset": 1028148
+      "startOffset": 1001791
     },
     {
-      "index": 205,
+      "index": 200,
       "devlogNumber": 508,
       "id": "7dnxbpsY4Zo",
       "title": "Lua Programming Devlog #508: December 1st, 2024",
       "publishedAt": "2024-12-02T06:32:06Z",
       "durationSeconds": 6388,
       "viewCount": 381,
-      "startOffset": 1031572
+      "startOffset": 1005215
     },
     {
-      "index": 206,
+      "index": 201,
       "devlogNumber": 509,
       "id": "wwPCPnP3lyc",
       "title": "Lua Programming Devlog #509: December 2nd, 2024",
       "publishedAt": "2024-12-03T08:14:03Z",
       "durationSeconds": 6516,
       "viewCount": 52,
-      "startOffset": 1037960
+      "startOffset": 1011603
     },
     {
-      "index": 207,
+      "index": 202,
       "devlogNumber": 510,
       "id": "tYtE_1WFOZU",
       "title": "Lua Programming Devlog #510: December 3rd, 2024",
       "publishedAt": "2024-12-04T09:05:59Z",
       "durationSeconds": 3491,
       "viewCount": 105,
-      "startOffset": 1044476
+      "startOffset": 1018119
     },
     {
-      "index": 208,
+      "index": 203,
       "devlogNumber": 511,
       "id": "54Mkqrt9RpA",
       "title": "Lua Programming Devlog #511: December 4th, 2024",
       "publishedAt": "2024-12-06T06:07:27Z",
       "durationSeconds": 2935,
       "viewCount": 66,
-      "startOffset": 1047967
+      "startOffset": 1021610
     },
     {
-      "index": 209,
+      "index": 204,
       "devlogNumber": 512,
       "id": "0UdE3X7mmcI",
       "title": "Lua Programming Devlog #512: December 5th, 2024",
       "publishedAt": "2024-12-06T06:34:53Z",
       "durationSeconds": 2454,
       "viewCount": 77,
-      "startOffset": 1050902
+      "startOffset": 1024545
     },
     {
-      "index": 210,
+      "index": 205,
       "devlogNumber": 513,
       "id": "y6_X6YLT1xg",
       "title": "Lua Programming Devlog #513: December 6th, 2024",
       "publishedAt": "2024-12-07T05:50:54Z",
       "durationSeconds": 3442,
       "viewCount": 64,
-      "startOffset": 1053356
+      "startOffset": 1026999
     },
     {
-      "index": 211,
+      "index": 206,
       "devlogNumber": 514,
       "id": "kOpUU0TIyWQ",
       "title": "Lua Programming Devlog #514: December 7th, 2024",
       "publishedAt": "2024-12-08T06:32:58Z",
       "durationSeconds": 2745,
       "viewCount": 63,
-      "startOffset": 1056798
+      "startOffset": 1030441
     },
     {
-      "index": 212,
+      "index": 207,
       "devlogNumber": 515,
       "id": "t6FHIy4OPJY",
       "title": "Lua Programming Devlog #515: December 8th, 2024",
       "publishedAt": "2024-12-09T07:05:13Z",
       "durationSeconds": 3959,
       "viewCount": 26,
-      "startOffset": 1059543
+      "startOffset": 1033186
     },
     {
-      "index": 213,
+      "index": 208,
       "devlogNumber": 516,
       "id": "zb9yDp-0p5Q",
       "title": "Lua Programming Devlog #516: December 9th, 2024",
       "publishedAt": "2024-12-10T06:34:38Z",
       "durationSeconds": 3310,
       "viewCount": 38,
-      "startOffset": 1063502
+      "startOffset": 1037145
     },
     {
-      "index": 214,
+      "index": 209,
       "devlogNumber": 517,
       "id": "BHha97-d-UY",
       "title": "Lua Programming Devlog #517: December 10th, 2024",
       "publishedAt": "2024-12-11T05:02:21Z",
       "durationSeconds": 3283,
       "viewCount": 42,
-      "startOffset": 1066812
+      "startOffset": 1040455
     },
     {
-      "index": 215,
+      "index": 210,
       "devlogNumber": 518,
       "id": "PYLk3e7_Y_o",
       "title": "Lua Programming Devlog #518: December 11th, 2024",
       "publishedAt": "2024-12-12T06:38:33Z",
       "durationSeconds": 2305,
       "viewCount": 131,
-      "startOffset": 1070095
+      "startOffset": 1043738
     },
     {
-      "index": 216,
+      "index": 211,
       "devlogNumber": 519,
       "id": "t_RqAmId7iU",
       "title": "Lua Programming Devlog #519: December 12th, 2024",
       "publishedAt": "2024-12-14T08:57:14Z",
       "durationSeconds": 1926,
       "viewCount": 31,
-      "startOffset": 1072400
+      "startOffset": 1046043
     },
     {
-      "index": 217,
+      "index": 212,
       "devlogNumber": 520,
       "id": "6LzUFlWcR5A",
       "title": "Lua Programming Devlog #520: December 13th, 2024",
       "publishedAt": "2024-12-14T09:14:24Z",
       "durationSeconds": 4966,
       "viewCount": 90,
-      "startOffset": 1074326
+      "startOffset": 1047969
     },
     {
-      "index": 218,
+      "index": 213,
       "devlogNumber": 521,
       "id": "4BX9u-bEuDc",
       "title": "Lua Programming Devlog #521: December 14th, 2024",
       "publishedAt": "2024-12-16T06:54:30Z",
       "durationSeconds": 5316,
       "viewCount": 31,
-      "startOffset": 1079292
+      "startOffset": 1052935
     },
     {
-      "index": 219,
+      "index": 214,
       "devlogNumber": 522,
       "id": "S6jlkBmxvGs",
       "title": "Lua Programming Devlog #522: December 15th, 2024",
       "publishedAt": "2024-12-16T08:26:36Z",
       "durationSeconds": 3362,
       "viewCount": 24,
-      "startOffset": 1084608
+      "startOffset": 1058251
     },
     {
-      "index": 220,
+      "index": 215,
       "devlogNumber": 523,
       "id": "0ciw5_7V7RU",
       "title": "Lua Programming Devlog #523: December 16th, 2024",
       "publishedAt": "2024-12-17T10:32:49Z",
       "durationSeconds": 4189,
       "viewCount": 64,
-      "startOffset": 1087970
+      "startOffset": 1061613
     },
     {
-      "index": 221,
+      "index": 216,
       "devlogNumber": 524,
       "id": "pYeEv8aXYl8",
       "title": "Lua Programming Devlog #524: December 17th, 2024",
       "publishedAt": "2024-12-18T11:42:46Z",
       "durationSeconds": 8487,
       "viewCount": 73,
-      "startOffset": 1092159
+      "startOffset": 1065802
     },
     {
-      "index": 222,
+      "index": 217,
       "devlogNumber": 525,
       "id": "g-aVfaIiOKs",
       "title": "Lua Programming Devlog #525: January 2nd, 2025",
       "publishedAt": "2025-01-03T04:43:15Z",
       "durationSeconds": 3271,
       "viewCount": 171,
-      "startOffset": 1100646
+      "startOffset": 1074289
     },
     {
-      "index": 223,
+      "index": 218,
       "devlogNumber": 526,
       "id": "o_DNMuJOxVs",
       "title": "Lua Programming Devlog #526: January 3rd, 2025",
       "publishedAt": "2025-01-04T06:07:37Z",
       "durationSeconds": 2652,
       "viewCount": 95,
-      "startOffset": 1103917
+      "startOffset": 1077560
     },
     {
-      "index": 224,
+      "index": 219,
       "devlogNumber": 527,
       "id": "oczhXaV2hRE",
       "title": "Lua Programming Devlog #527: January 4th, 2025",
       "publishedAt": "2025-01-05T09:01:11Z",
       "durationSeconds": 5618,
       "viewCount": 65,
-      "startOffset": 1106569
+      "startOffset": 1080212
     },
     {
-      "index": 225,
+      "index": 220,
       "devlogNumber": 528,
       "id": "ySjjND6aB_I",
       "title": "Lua Programming Devlog #528: January 5th, 2025",
       "publishedAt": "2025-01-05T22:44:46Z",
       "durationSeconds": 2499,
       "viewCount": 207,
-      "startOffset": 1112187
+      "startOffset": 1085830
     },
     {
-      "index": 226,
+      "index": 221,
       "devlogNumber": 529,
       "id": "SBuf37JEAwE",
       "title": "Lua Programming Devlog #529: January 6th, 2025",
       "publishedAt": "2025-01-07T07:00:16Z",
       "durationSeconds": 2063,
       "viewCount": 183,
-      "startOffset": 1114686
+      "startOffset": 1088329
     },
     {
-      "index": 227,
+      "index": 222,
       "devlogNumber": 530,
       "id": "LiRd9z9Q1BU",
       "title": "Lua Programming Devlog #530: January 7th, 2025",
       "publishedAt": "2025-01-08T05:22:32Z",
       "durationSeconds": 5501,
       "viewCount": 193,
-      "startOffset": 1116749
+      "startOffset": 1090392
     },
     {
-      "index": 228,
+      "index": 223,
       "devlogNumber": 531,
       "id": "hvizHSylVBc",
       "title": "Lua Programming Devlog #531: January 8th, 2025",
       "publishedAt": "2025-01-09T06:32:20Z",
       "durationSeconds": 5908,
       "viewCount": 96,
-      "startOffset": 1122250
+      "startOffset": 1095893
     },
     {
-      "index": 229,
+      "index": 224,
       "devlogNumber": 532,
       "id": "BIzVl_tOq0A",
       "title": "Lua Programming Devlog #532: January 9th, 2025",
       "publishedAt": "2025-01-10T07:58:33Z",
       "durationSeconds": 3891,
       "viewCount": 198,
-      "startOffset": 1128158
+      "startOffset": 1101801
     },
     {
-      "index": 230,
+      "index": 225,
       "devlogNumber": 533,
       "id": "4C_THW9rqjU",
       "title": "Lua Programming Devlog #533: January 10th, 2025",
       "publishedAt": "2025-01-11T08:40:07Z",
       "durationSeconds": 3687,
       "viewCount": 48,
-      "startOffset": 1132049
+      "startOffset": 1105692
     },
     {
-      "index": 231,
+      "index": 226,
       "devlogNumber": 534,
       "id": "s71s3HQ34UQ",
       "title": "Lua Programming Devlog #534: January 11th, 2025",
       "publishedAt": "2025-01-12T07:33:25Z",
       "durationSeconds": 4359,
       "viewCount": 99,
-      "startOffset": 1135736
+      "startOffset": 1109379
     },
     {
-      "index": 232,
+      "index": 227,
       "devlogNumber": 535,
       "id": "05MT3184UUU",
       "title": "Lua Programming Devlog #535: January 12th, 2025",
       "publishedAt": "2025-01-13T04:41:44Z",
       "durationSeconds": 4616,
       "viewCount": 189,
-      "startOffset": 1140095
+      "startOffset": 1113738
     },
     {
-      "index": 233,
+      "index": 228,
       "devlogNumber": 536,
       "id": "5eQ5xZXmk4w",
       "title": "Lua Programming Devlog #536: January 13th, 2025",
       "publishedAt": "2025-01-14T06:27:17Z",
       "durationSeconds": 1566,
       "viewCount": 33,
-      "startOffset": 1144711
+      "startOffset": 1118354
     },
     {
-      "index": 234,
+      "index": 229,
       "devlogNumber": 537,
       "id": "ZmtWQVHpyik",
       "title": "Lua Programming Devlog #537: January 14th, 2025",
       "publishedAt": "2025-01-15T06:52:30Z",
       "durationSeconds": 5363,
       "viewCount": 85,
-      "startOffset": 1146277
+      "startOffset": 1119920
     },
     {
-      "index": 235,
+      "index": 230,
       "devlogNumber": 538,
       "id": "N9Je07P7EPU",
       "title": "Lua Programming Devlog #538: January 15th, 2025",
       "publishedAt": "2025-01-16T07:26:39Z",
       "durationSeconds": 4880,
       "viewCount": 58,
-      "startOffset": 1151640
+      "startOffset": 1125283
     },
     {
-      "index": 236,
+      "index": 231,
       "devlogNumber": 539,
       "id": "bX9WWgobWrc",
       "title": "Lua Programming Devlog #539: January 16th, 2025",
       "publishedAt": "2025-01-17T06:39:55Z",
       "durationSeconds": 3237,
       "viewCount": 56,
-      "startOffset": 1156520
+      "startOffset": 1130163
     },
     {
-      "index": 237,
+      "index": 232,
       "devlogNumber": 540,
       "id": "82bJoSC0sW8",
       "title": "Lua Programming Devlog #540: January 18th, 2025",
       "publishedAt": "2025-01-18T07:30:11Z",
       "durationSeconds": 5384,
       "viewCount": 319,
-      "startOffset": 1159757
+      "startOffset": 1133400
     },
     {
-      "index": 238,
+      "index": 233,
       "devlogNumber": 541,
       "id": "URRAQus91UE",
       "title": "Lua Programming Devlog #541: January 19th, 2025",
       "publishedAt": "2025-01-19T09:09:16Z",
       "durationSeconds": 5577,
       "viewCount": 202,
-      "startOffset": 1165141
+      "startOffset": 1138784
     },
     {
-      "index": 239,
+      "index": 234,
       "devlogNumber": 542,
       "id": "ST8mAQwykvw",
       "title": "Lua Programming Devlog #542: January 19th, 2025",
       "publishedAt": "2025-01-20T07:56:44Z",
       "durationSeconds": 4951,
       "viewCount": 65,
-      "startOffset": 1170718
+      "startOffset": 1144361
     },
     {
-      "index": 240,
+      "index": 235,
       "devlogNumber": 543,
       "id": "wHXfb_FvFvs",
       "title": "Lua Programming Devlog #543: January 20th, 2025",
       "publishedAt": "2025-01-21T07:24:08Z",
       "durationSeconds": 7815,
       "viewCount": 34,
-      "startOffset": 1175669
+      "startOffset": 1149312
     },
     {
-      "index": 241,
+      "index": 236,
       "devlogNumber": 544,
       "id": "mTobeDm_K0A",
       "title": "Lua Programming Devlog #544: January 21st, 2025",
       "publishedAt": "2025-01-22T05:20:32Z",
       "durationSeconds": 4434,
       "viewCount": 208,
-      "startOffset": 1183484
+      "startOffset": 1157127
     },
     {
-      "index": 242,
+      "index": 237,
       "devlogNumber": 545,
       "id": "o0bDGJMNaN4",
       "title": "Lua Programming Devlog #545: January 22nd, 2025",
       "publishedAt": "2025-01-23T08:13:59Z",
       "durationSeconds": 3833,
       "viewCount": 111,
-      "startOffset": 1187918
+      "startOffset": 1161561
     },
     {
-      "index": 243,
+      "index": 238,
       "devlogNumber": 546,
       "id": "N3cyYQkz4VQ",
       "title": "Lua Programming Devlog #546: January 23rd, 2025",
       "publishedAt": "2025-01-24T07:33:33Z",
       "durationSeconds": 3968,
       "viewCount": 52,
-      "startOffset": 1191751
+      "startOffset": 1165394
     },
     {
-      "index": 244,
+      "index": 239,
       "devlogNumber": 547,
       "id": "WNHJVF8RDGk",
       "title": "Lua Programming Devlog #547: January 24th, 2025",
       "publishedAt": "2025-01-25T06:07:34Z",
       "durationSeconds": 4442,
       "viewCount": 52,
-      "startOffset": 1195719
+      "startOffset": 1169362
     },
     {
-      "index": 245,
+      "index": 240,
       "devlogNumber": 548,
       "id": "y-V9_vKe3xA",
       "title": "Lua Programming Devlog #548: January 25th, 2025",
       "publishedAt": "2025-01-26T07:01:43Z",
       "durationSeconds": 4098,
       "viewCount": 28,
-      "startOffset": 1200161
+      "startOffset": 1173804
     },
     {
-      "index": 246,
+      "index": 241,
       "devlogNumber": 549,
       "id": "a9Qhl37Flbs",
       "title": "Lua Programming Devlog #549: January 26th, 2025",
       "publishedAt": "2025-01-27T02:57:34Z",
       "durationSeconds": 6570,
       "viewCount": 43,
-      "startOffset": 1204259
+      "startOffset": 1177902
     },
     {
-      "index": 247,
+      "index": 242,
       "devlogNumber": 550,
       "id": "IudqpCg_bgo",
       "title": "Lua Programming Devlog #550: January 27th, 2025",
       "publishedAt": "2025-01-28T05:28:07Z",
       "durationSeconds": 6769,
       "viewCount": 86,
-      "startOffset": 1210829
+      "startOffset": 1184472
     },
     {
-      "index": 248,
+      "index": 243,
       "devlogNumber": 551,
       "id": "4A9JZaSOr4s",
       "title": "Lua Programming Devlog #551: January 29th, 2025",
       "publishedAt": "2025-01-30T06:58:05Z",
       "durationSeconds": 6078,
       "viewCount": 23,
-      "startOffset": 1217598
+      "startOffset": 1191241
     },
     {
-      "index": 249,
+      "index": 244,
       "devlogNumber": 552,
       "id": "KMhSIyi41fw",
       "title": "Lua Programming Devlog #552: January 30th, 2025",
       "publishedAt": "2025-01-31T07:11:45Z",
       "durationSeconds": 4948,
       "viewCount": 35,
-      "startOffset": 1223676
+      "startOffset": 1197319
     },
     {
-      "index": 250,
+      "index": 245,
       "devlogNumber": 553,
       "id": "T_YQkfGELuM",
       "title": "Lua Programming Devlog #553: January 31st, 2025",
       "publishedAt": "2025-02-01T06:37:10Z",
       "durationSeconds": 4070,
       "viewCount": 38,
-      "startOffset": 1228624
+      "startOffset": 1202267
     },
     {
-      "index": 251,
+      "index": 246,
       "devlogNumber": 554,
       "id": "m83uomnXG0U",
       "title": "Lua Programming Devlog #554: February 1st, 2025",
       "publishedAt": "2025-02-02T06:19:37Z",
       "durationSeconds": 5937,
       "viewCount": 43,
-      "startOffset": 1232694
+      "startOffset": 1206337
     },
     {
-      "index": 252,
+      "index": 247,
       "devlogNumber": 555,
       "id": "dpHS-fLsciw",
       "title": "Lua Programming Devlog #555: February 2nd, 2025",
       "publishedAt": "2025-02-03T07:38:43Z",
       "durationSeconds": 7502,
       "viewCount": 26,
-      "startOffset": 1238631
+      "startOffset": 1212274
     },
     {
-      "index": 253,
+      "index": 248,
       "devlogNumber": 556,
       "id": "fRaOYRfCMKc",
       "title": "Lua Programming Devlog #556: February 3rd, 2025",
       "publishedAt": "2025-02-04T05:33:39Z",
       "durationSeconds": 6612,
       "viewCount": 38,
-      "startOffset": 1246133
+      "startOffset": 1219776
     },
     {
-      "index": 254,
+      "index": 249,
       "devlogNumber": 557,
       "id": "0pXEj_Jh9DA",
       "title": "Lua Programming Devlog #557: February 4th, 2025",
       "publishedAt": "2025-02-05T06:06:04Z",
       "durationSeconds": 4218,
       "viewCount": 58,
-      "startOffset": 1252745
+      "startOffset": 1226388
     },
     {
-      "index": 255,
+      "index": 250,
       "devlogNumber": 558,
       "id": "fSxzs0P5H8g",
       "title": "Lua Programming Devlog #558: February 5th, 2025",
       "publishedAt": "2025-02-06T05:49:52Z",
       "durationSeconds": 6333,
       "viewCount": 21,
-      "startOffset": 1256963
+      "startOffset": 1230606
     },
     {
-      "index": 256,
+      "index": 251,
       "devlogNumber": 559,
       "id": "QwGQ52sfeZY",
       "title": "Lua Programming Devlog #559: February 6th, 2025",
       "publishedAt": "2025-02-07T04:57:55Z",
       "durationSeconds": 5066,
       "viewCount": 91,
-      "startOffset": 1263296
+      "startOffset": 1236939
     },
     {
-      "index": 257,
+      "index": 252,
       "devlogNumber": 560,
       "id": "bh4fIPSSvqc",
       "title": "Lua Programming Devlog #560: February 7th, 2025",
       "publishedAt": "2025-02-08T06:54:52Z",
       "durationSeconds": 5610,
       "viewCount": 103,
-      "startOffset": 1268362
+      "startOffset": 1242005
     },
     {
-      "index": 258,
+      "index": 253,
       "devlogNumber": 561,
       "id": "JToP-AcOfow",
       "title": "Lua Programming Devlog #561: February 8th, 2025",
       "publishedAt": "2025-02-09T09:49:47Z",
       "durationSeconds": 6670,
       "viewCount": 125,
-      "startOffset": 1273972
+      "startOffset": 1247615
     },
     {
-      "index": 259,
+      "index": 254,
       "devlogNumber": 562,
       "id": "Ye1_8XVydcM",
       "title": "Lua Programming Devlog #562: February 9th, 2025",
       "publishedAt": "2025-02-10T06:55:04Z",
       "durationSeconds": 6912,
       "viewCount": 89,
-      "startOffset": 1280642
+      "startOffset": 1254285
     },
     {
-      "index": 260,
+      "index": 255,
       "devlogNumber": 563,
       "id": "14gA_umkZz4",
       "title": "Lua Programming Devlog #563: February 10th, 2025",
       "publishedAt": "2025-02-11T05:24:45Z",
       "durationSeconds": 6761,
       "viewCount": 425,
-      "startOffset": 1287554
+      "startOffset": 1261197
     },
     {
-      "index": 261,
+      "index": 256,
       "devlogNumber": 564,
       "id": "ttIsLP8As_U",
       "title": "Lua Programming Devlog #564: February 11th, 2025",
       "publishedAt": "2025-02-12T07:20:40Z",
       "durationSeconds": 3557,
       "viewCount": 53,
-      "startOffset": 1294315
+      "startOffset": 1267958
     },
     {
-      "index": 262,
+      "index": 257,
       "devlogNumber": 565,
       "id": "1UYXc4UEFc0",
       "title": "Lua Programming Devlog #565: February 12th, 2025",
       "publishedAt": "2025-02-13T07:24:14Z",
       "durationSeconds": 5895,
       "viewCount": 22,
-      "startOffset": 1297872
+      "startOffset": 1271515
     },
     {
-      "index": 263,
+      "index": 258,
       "devlogNumber": 566,
       "id": "0XWHzise7uM",
       "title": "Lua Programming Devlog #566: February 13th, 2025",
       "publishedAt": "2025-02-14T06:25:18Z",
       "durationSeconds": 5153,
       "viewCount": 64,
-      "startOffset": 1303767
+      "startOffset": 1277410
     },
     {
-      "index": 264,
+      "index": 259,
       "devlogNumber": 567,
       "id": "Vhys111sP-I",
       "title": "Lua Programming Devlog #567: February 14th, 2025",
       "publishedAt": "2025-02-15T00:38:17Z",
       "durationSeconds": 4110,
       "viewCount": 22,
-      "startOffset": 1308920
+      "startOffset": 1282563
     },
     {
-      "index": 265,
+      "index": 260,
       "devlogNumber": 568,
       "id": "ewHimNVhd_0",
       "title": "Lua Programming Devlog #568: February 15th, 2025",
       "publishedAt": "2025-02-16T07:59:33Z",
       "durationSeconds": 4041,
       "viewCount": 68,
-      "startOffset": 1313030
+      "startOffset": 1286673
     },
     {
-      "index": 266,
+      "index": 261,
       "devlogNumber": 569,
       "id": "fXy5qzvPSMQ",
       "title": "Lua Programming Devlog #569: February 16th, 2025",
       "publishedAt": "2025-02-17T06:56:54Z",
       "durationSeconds": 6528,
       "viewCount": 53,
-      "startOffset": 1317071
+      "startOffset": 1290714
     },
     {
-      "index": 267,
+      "index": 262,
       "devlogNumber": 570,
       "id": "u95MBX96Hk8",
       "title": "Lua Programming Devlog #570: February 17th, 2025",
       "publishedAt": "2025-02-18T16:09:54Z",
       "durationSeconds": 3198,
       "viewCount": 48,
-      "startOffset": 1323599
+      "startOffset": 1297242
     },
     {
-      "index": 268,
+      "index": 263,
       "devlogNumber": 571,
       "id": "oKYrVsJ3o1o",
       "title": "Lua Programming Devlog #571: February 18th, 2025",
       "publishedAt": "2025-02-19T05:53:57Z",
       "durationSeconds": 3354,
       "viewCount": 100,
-      "startOffset": 1326797
+      "startOffset": 1300440
     },
     {
-      "index": 269,
+      "index": 264,
       "devlogNumber": 572,
       "id": "iJwec0X-nBU",
       "title": "Lua Programming Devlog #572: February 19th, 2025",
       "publishedAt": "2025-02-20T05:05:31Z",
       "durationSeconds": 7856,
       "viewCount": 19,
-      "startOffset": 1330151
+      "startOffset": 1303794
     },
     {
-      "index": 270,
+      "index": 265,
       "devlogNumber": 573,
       "id": "eSfhO2No8z0",
       "title": "Lua Programming Devlog #573: February 20th, 2025",
       "publishedAt": "2025-02-21T08:45:45Z",
       "durationSeconds": 5395,
       "viewCount": 69,
-      "startOffset": 1338007
+      "startOffset": 1311650
     },
     {
-      "index": 271,
+      "index": 266,
       "devlogNumber": 574,
       "id": "FdS6lEw2iRo",
       "title": "Lua Programming Devlog #574: February 21st, 2025",
       "publishedAt": "2025-02-22T09:18:11Z",
       "durationSeconds": 12368,
       "viewCount": 32,
-      "startOffset": 1343402
+      "startOffset": 1317045
     },
     {
-      "index": 272,
+      "index": 267,
       "devlogNumber": 575,
       "id": "sbjzI0KkVWg",
       "title": "Lua Programming Devlog #575: February 22nd, 2025",
       "publishedAt": "2025-02-23T05:30:10Z",
       "durationSeconds": 7165,
       "viewCount": 199,
-      "startOffset": 1355770
+      "startOffset": 1329413
     },
     {
-      "index": 273,
+      "index": 268,
       "devlogNumber": 576,
       "id": "Mu6gujV90ww",
       "title": "Lua Programming Devlog #576: February 23rd, 2025",
       "publishedAt": "2025-02-24T12:25:11Z",
       "durationSeconds": 12300,
       "viewCount": 45,
-      "startOffset": 1362935
+      "startOffset": 1336578
     },
     {
-      "index": 274,
+      "index": 269,
       "devlogNumber": 577,
       "id": "16sbxt7xreQ",
       "title": "Lua Programming Devlog #577: February 24th, 2025",
       "publishedAt": "2025-02-25T06:40:31Z",
       "durationSeconds": 5605,
       "viewCount": 39,
-      "startOffset": 1375235
+      "startOffset": 1348878
     },
     {
-      "index": 275,
+      "index": 270,
       "devlogNumber": 578,
       "id": "VF0u-CMl14k",
       "title": "Lua Programming Devlog #578: February 25th, 2025",
       "publishedAt": "2025-02-26T07:44:15Z",
       "durationSeconds": 4042,
       "viewCount": 237,
-      "startOffset": 1380840
+      "startOffset": 1354483
     },
     {
-      "index": 276,
+      "index": 271,
       "devlogNumber": 579,
       "id": "4-4DANibefs",
       "title": "Lua Programming Devlog #579: February 26th, 2025",
       "publishedAt": "2025-02-28T06:15:32Z",
       "durationSeconds": 1525,
       "viewCount": 20,
-      "startOffset": 1384882
+      "startOffset": 1358525
     },
     {
-      "index": 277,
+      "index": 272,
       "devlogNumber": 580,
       "id": "j-MRtlCuaTU",
       "title": "Lua Programming Devlog #580: February 27th, 2025",
       "publishedAt": "2025-02-28T07:27:37Z",
       "durationSeconds": 6923,
       "viewCount": 40,
-      "startOffset": 1386407
+      "startOffset": 1360050
     },
     {
-      "index": 278,
+      "index": 273,
       "devlogNumber": 581,
       "id": "GZCxy2m8D-8",
       "title": "Lua Programming Devlog #581: February 28th, 2025",
       "publishedAt": "2025-03-01T07:47:14Z",
       "durationSeconds": 8401,
       "viewCount": 29,
-      "startOffset": 1393330
+      "startOffset": 1366973
     },
     {
-      "index": 279,
+      "index": 274,
       "devlogNumber": 582,
       "id": "4Z1fIgUGvkY",
       "title": "Lua Programming Devlog #582: March 1st, 2025",
       "publishedAt": "2025-03-02T07:27:07Z",
       "durationSeconds": 3168,
       "viewCount": 28,
-      "startOffset": 1401731
+      "startOffset": 1375374
     },
     {
-      "index": 280,
+      "index": 275,
       "devlogNumber": 583,
       "id": "Sz17nifO7DU",
       "title": "Lua Programming Devlog #583: March 2nd, 2025",
       "publishedAt": "2025-03-03T08:36:39Z",
       "durationSeconds": 9632,
-      "viewCount": 300,
-      "startOffset": 1404899
+      "viewCount": 302,
+      "startOffset": 1378542
     },
     {
-      "index": 281,
+      "index": 276,
       "devlogNumber": 584,
       "id": "lX8g_KI7604",
       "title": "Lua Programming Devlog #584: March 3rd, 2025",
       "publishedAt": "2025-03-04T03:06:19Z",
       "durationSeconds": 21288,
       "viewCount": 104,
-      "startOffset": 1414531
+      "startOffset": 1388174
     },
     {
-      "index": 282,
+      "index": 277,
       "devlogNumber": 585,
       "id": "ynAQl_g3mas",
       "title": "Lua Programming Devlog #585: March 4th, 2025",
       "publishedAt": "2025-03-05T02:25:00Z",
       "durationSeconds": 10589,
       "viewCount": 29,
-      "startOffset": 1435819
+      "startOffset": 1409462
     },
     {
-      "index": 283,
+      "index": 278,
       "devlogNumber": 586,
       "id": "VjAs4GTRa8M",
       "title": "Lua Programming Devlog #586: March 5th, 2025",
       "publishedAt": "2025-03-08T09:27:22Z",
       "durationSeconds": 6652,
       "viewCount": 14,
-      "startOffset": 1446408
+      "startOffset": 1420051
     },
     {
-      "index": 284,
+      "index": 279,
       "devlogNumber": 587,
       "id": "PH22bJ4J9ik",
       "title": "Lua Programming Devlog #587: March 6th, 2025",
       "publishedAt": "2025-03-08T09:33:00Z",
       "durationSeconds": 2530,
       "viewCount": 68,
-      "startOffset": 1453060
+      "startOffset": 1426703
     },
     {
-      "index": 285,
+      "index": 280,
       "devlogNumber": 588,
       "id": "dmoZDlXYyMk",
       "title": "Lua Programming Devlog #588: March 7th, 2025",
       "publishedAt": "2025-03-08T10:05:38Z",
       "durationSeconds": 12791,
       "viewCount": 88,
-      "startOffset": 1455590
+      "startOffset": 1429233
     },
     {
-      "index": 286,
+      "index": 281,
       "devlogNumber": 589,
       "id": "29Ij2QVfvew",
       "title": "Lua Programming Devlog #589: March 8th, 2025",
       "publishedAt": "2025-03-09T08:32:20Z",
       "durationSeconds": 5808,
       "viewCount": 57,
-      "startOffset": 1468381
+      "startOffset": 1442024
     },
     {
-      "index": 287,
+      "index": 282,
       "devlogNumber": 590,
       "id": "AV_8SGeTLlQ",
       "title": "Lua Programming Devlog #590: March 9th, 2025",
       "publishedAt": "2025-03-10T07:25:27Z",
       "durationSeconds": 9599,
       "viewCount": 125,
-      "startOffset": 1474189
+      "startOffset": 1447832
     },
     {
-      "index": 288,
+      "index": 283,
       "devlogNumber": 591,
       "id": "MgubFUD2D44",
       "title": "Lua Programming Devlog #591: March 10th, 2025",
       "publishedAt": "2025-03-11T10:10:42Z",
       "durationSeconds": 13961,
       "viewCount": 43,
-      "startOffset": 1483788
+      "startOffset": 1457431
     },
     {
-      "index": 289,
+      "index": 284,
       "devlogNumber": 592,
       "id": "CZNNj7Nyd2s",
       "title": "Lua Programming Devlog #592: March 11th, 2025",
       "publishedAt": "2025-03-12T05:11:10Z",
       "durationSeconds": 12737,
       "viewCount": 162,
-      "startOffset": 1497749
+      "startOffset": 1471392
     },
     {
-      "index": 290,
+      "index": 285,
       "devlogNumber": 593,
       "id": "fbcZclou96g",
       "title": "Lua Programming Devlog #593: March 12th, 2025",
       "publishedAt": "2025-03-13T06:52:42Z",
       "durationSeconds": 10099,
       "viewCount": 34,
-      "startOffset": 1510486
+      "startOffset": 1484129
     },
     {
-      "index": 291,
+      "index": 286,
       "devlogNumber": 594,
       "id": "wwH_UNaXaG4",
       "title": "Lua Programming Devlog #594: March 13th, 2025",
       "publishedAt": "2025-03-14T00:50:30Z",
       "durationSeconds": 22126,
       "viewCount": 29,
-      "startOffset": 1520585
+      "startOffset": 1494228
     },
     {
-      "index": 292,
+      "index": 287,
       "devlogNumber": 595,
       "id": "3B5CJFrfK2A",
       "title": "Lua Programming Devlog #595: March 14th, 2025",
       "publishedAt": "2025-03-15T03:29:05Z",
       "durationSeconds": 13729,
       "viewCount": 95,
-      "startOffset": 1542711
+      "startOffset": 1516354
     },
     {
-      "index": 293,
+      "index": 288,
       "devlogNumber": 596,
       "id": "cCHFnu2ScDY",
       "title": "Lua Programming Devlog #596: March 15th, 2025",
       "publishedAt": "2025-03-16T07:15:10Z",
       "durationSeconds": 6686,
       "viewCount": 116,
-      "startOffset": 1556440
+      "startOffset": 1530083
     },
     {
-      "index": 294,
+      "index": 289,
       "devlogNumber": 597,
       "id": "9l82_RcTzMo",
       "title": "Lua Programming Devlog #597: March 16th, 2025",
       "publishedAt": "2025-03-17T23:38:32Z",
       "durationSeconds": 5150,
       "viewCount": 33,
-      "startOffset": 1563126
+      "startOffset": 1536769
     },
     {
-      "index": 295,
+      "index": 290,
       "devlogNumber": 598,
       "id": "sV4D79d9tSw",
       "title": "Lua Programming Devlog #598: March 17th, 2025",
       "publishedAt": "2025-03-17T23:52:25Z",
       "durationSeconds": 5860,
       "viewCount": 47,
-      "startOffset": 1568276
+      "startOffset": 1541919
     },
     {
-      "index": 296,
+      "index": 291,
       "devlogNumber": 599,
       "id": "ZllDoPoDZ_Q",
       "title": "Lua Programming Devlog #599: March 18th, 2025",
       "publishedAt": "2025-03-18T23:15:21Z",
       "durationSeconds": 5164,
       "viewCount": 87,
-      "startOffset": 1574136
+      "startOffset": 1547779
     },
     {
-      "index": 297,
+      "index": 292,
       "devlogNumber": 600,
       "id": "oVwSEfLeCE0",
       "title": "Lua Programming Devlog #600: March 19th, 2025",
       "publishedAt": "2025-03-20T06:54:58Z",
       "durationSeconds": 6444,
       "viewCount": 49,
-      "startOffset": 1579300
+      "startOffset": 1552943
     },
     {
-      "index": 298,
+      "index": 293,
       "devlogNumber": 601,
       "id": "taYYM4mVQhE",
       "title": "Lua Programming Devlog #601: March 20th, 2025",
       "publishedAt": "2025-03-22T04:32:03Z",
       "durationSeconds": 7127,
       "viewCount": 167,
-      "startOffset": 1585744
+      "startOffset": 1559387
     },
     {
-      "index": 299,
+      "index": 294,
       "devlogNumber": 602,
       "id": "XGXCe6Qeb6s",
       "title": "Lua Programming Devlog #602: March 21st, 2025",
       "publishedAt": "2025-03-22T04:50:04Z",
       "durationSeconds": 11243,
       "viewCount": 52,
-      "startOffset": 1592871
+      "startOffset": 1566514
     },
     {
-      "index": 300,
+      "index": 295,
       "devlogNumber": 603,
       "id": "nNzmpZpNS7c",
       "title": "Lua Programming Devlog #603: March 22nd, 2025",
       "publishedAt": "2025-03-23T19:43:27Z",
       "durationSeconds": 18592,
       "viewCount": 151,
-      "startOffset": 1604114
+      "startOffset": 1577757
     },
     {
-      "index": 301,
+      "index": 296,
       "devlogNumber": 604,
       "id": "y8V9-QJIerU",
       "title": "Lua Programming Devlog #604: March 23rd, 2025",
       "publishedAt": "2025-03-24T04:11:02Z",
       "durationSeconds": 13821,
       "viewCount": 36,
-      "startOffset": 1622706
+      "startOffset": 1596349
     },
     {
-      "index": 302,
+      "index": 297,
       "devlogNumber": 605,
       "id": "YQe08H7fQXU",
       "title": "Lua Programming Devlog #605: March 24th, 2025",
       "publishedAt": "2025-03-27T06:40:41Z",
       "durationSeconds": 7798,
       "viewCount": 21,
-      "startOffset": 1636527
+      "startOffset": 1610170
     },
     {
-      "index": 303,
+      "index": 298,
       "devlogNumber": 606,
       "id": "vgJgmIPhGUg",
       "title": "Lua Programming Devlog #606: March 25th, 2025",
       "publishedAt": "2025-03-27T06:53:23Z",
       "durationSeconds": 5552,
       "viewCount": 38,
-      "startOffset": 1644325
+      "startOffset": 1617968
     },
     {
-      "index": 304,
+      "index": 299,
       "devlogNumber": 607,
       "id": "TFUTk0cIBhQ",
       "title": "Lua Programming Devlog #607: March 26th, 2025",
       "publishedAt": "2025-04-02T03:26:33Z",
       "durationSeconds": 556,
       "viewCount": 99,
-      "startOffset": 1649877
+      "startOffset": 1623520
     },
     {
-      "index": 305,
+      "index": 300,
       "devlogNumber": 608,
       "id": "7bWda4ca4pI",
       "title": "Lua Programming Devlog #608: March 27th, 2025",
       "publishedAt": "2025-04-02T03:44:06Z",
       "durationSeconds": 2953,
       "viewCount": 10,
-      "startOffset": 1650433
+      "startOffset": 1624076
     },
     {
-      "index": 306,
+      "index": 301,
       "devlogNumber": 609,
       "id": "WhobFpTtn5E",
       "title": "Lua Programming Devlog #609: March 28th, 2025",
       "publishedAt": "2025-04-02T03:51:06Z",
       "durationSeconds": 1652,
       "viewCount": 42,
-      "startOffset": 1653386
+      "startOffset": 1627029
     },
     {
-      "index": 307,
+      "index": 302,
       "devlogNumber": 610,
       "id": "8qBVwDG7MVs",
       "title": "Lua Programming Devlog #610: March 29th, 2025",
       "publishedAt": "2025-04-02T04:23:53Z",
       "durationSeconds": 9318,
       "viewCount": 114,
-      "startOffset": 1655038
+      "startOffset": 1628681
     },
     {
-      "index": 308,
+      "index": 303,
       "devlogNumber": 611,
       "id": "-7gw5Re76p8",
       "title": "Lua Programming Devlog #611: April 1st, 2025",
       "publishedAt": "2025-04-11T19:47:14Z",
       "durationSeconds": 10426,
       "viewCount": 100,
-      "startOffset": 1664356
+      "startOffset": 1637999
     },
     {
-      "index": 309,
+      "index": 304,
       "devlogNumber": 612,
       "id": "2Obt7UD7oVA",
       "title": "Lua Programming Devlog #612: April 2nd, 2025",
       "publishedAt": "2025-04-14T15:21:27Z",
       "durationSeconds": 1695,
       "viewCount": 46,
-      "startOffset": 1674782
+      "startOffset": 1648425
     },
     {
-      "index": 310,
+      "index": 305,
       "devlogNumber": 613,
       "id": "5AcsoeExNMc",
       "title": "Lua Programming Devlog #613: April 3rd, 2025",
       "publishedAt": "2025-04-14T19:38:08Z",
       "durationSeconds": 4049,
       "viewCount": 18,
-      "startOffset": 1676477
+      "startOffset": 1650120
     },
     {
-      "index": 311,
+      "index": 306,
       "devlogNumber": 614,
       "id": "WtRzJzE6Dw8",
       "title": "Lua Programming Devlog #614: April 4th, 2025",
       "publishedAt": "2025-04-14T22:43:12Z",
       "durationSeconds": 9720,
       "viewCount": 60,
-      "startOffset": 1680526
+      "startOffset": 1654169
     },
     {
-      "index": 312,
+      "index": 307,
       "devlogNumber": 615,
       "id": "yKnxZNL3XLs",
       "title": "Lua Programming Devlog #615: April 5th, 2025",
       "publishedAt": "2025-04-15T06:12:46Z",
       "durationSeconds": 3424,
       "viewCount": 23,
-      "startOffset": 1690246
+      "startOffset": 1663889
     },
     {
-      "index": 313,
+      "index": 308,
       "devlogNumber": 616,
       "id": "HurzIil-3no",
       "title": "Lua Programming Devlog #616: April 9th, 2025",
       "publishedAt": "2025-04-15T06:41:50Z",
       "durationSeconds": 3007,
       "viewCount": 47,
-      "startOffset": 1693670
+      "startOffset": 1667313
     },
     {
-      "index": 314,
+      "index": 309,
       "devlogNumber": 617,
       "id": "ICf9JwZv5y0",
       "title": "Lua Programming Devlog #617: April 10th, 2025",
       "publishedAt": "2025-04-15T06:51:43Z",
       "durationSeconds": 5348,
       "viewCount": 14,
-      "startOffset": 1696677
+      "startOffset": 1670320
     },
     {
-      "index": 315,
+      "index": 310,
       "devlogNumber": 618,
       "id": "mb_5i-84dvY",
       "title": "Lua Programming Devlog #618: April 11th, 2025",
       "publishedAt": "2025-04-16T14:57:00Z",
       "durationSeconds": 1546,
       "viewCount": 12,
-      "startOffset": 1702025
+      "startOffset": 1675668
     },
     {
-      "index": 316,
+      "index": 311,
       "devlogNumber": 619,
       "id": "9x7ImLYLQZs",
       "title": "Lua Programming Devlog #619: April 14th, 2025",
       "publishedAt": "2025-04-16T18:06:27Z",
       "durationSeconds": 4732,
       "viewCount": 19,
-      "startOffset": 1703571
+      "startOffset": 1677214
     },
     {
-      "index": 317,
+      "index": 312,
       "devlogNumber": 620,
       "id": "s1xSKHH-x4s",
       "title": "Lua Programming Devlog #620: April 15th, 2025",
       "publishedAt": "2025-04-16T18:20:13Z",
       "durationSeconds": 3601,
       "viewCount": 79,
-      "startOffset": 1708303
+      "startOffset": 1681946
     },
     {
-      "index": 318,
+      "index": 313,
       "devlogNumber": 621,
       "id": "RJkAAsCN5sI",
       "title": "Lua Programming Devlog #621: April 16th, 2025",
       "publishedAt": "2025-04-17T05:37:11Z",
       "durationSeconds": 4522,
       "viewCount": 64,
-      "startOffset": 1711904
+      "startOffset": 1685547
     },
     {
-      "index": 319,
+      "index": 314,
       "devlogNumber": 622,
       "id": "PovR-bxWHfY",
       "title": "Lua Programming Devlog #622: April 19th, 2025",
       "publishedAt": "2025-04-21T05:13:04Z",
       "durationSeconds": 3384,
       "viewCount": 123,
-      "startOffset": 1716426
+      "startOffset": 1690069
     },
     {
-      "index": 320,
+      "index": 315,
       "devlogNumber": 623,
       "id": "-zajB--TiK0",
       "title": "Lua Programming Devlog #623: April 20th, 2025",
       "publishedAt": "2025-04-21T06:41:11Z",
       "durationSeconds": 4070,
       "viewCount": 281,
-      "startOffset": 1719810
+      "startOffset": 1693453
     },
     {
-      "index": 321,
+      "index": 316,
       "devlogNumber": 624,
       "id": "ry5AzCCYEGo",
       "title": "Lua Programming Devlog #624: April 24th, 2025",
       "publishedAt": "2025-04-25T06:24:50Z",
       "durationSeconds": 3887,
       "viewCount": 17,
-      "startOffset": 1723880
+      "startOffset": 1697523
     },
     {
-      "index": 322,
+      "index": 317,
       "devlogNumber": 625,
       "id": "SQIP6DkKKoA",
       "title": "Lua Programming Devlog #625: April 25th, 2025",
       "publishedAt": "2025-04-28T02:30:37Z",
       "durationSeconds": 8165,
       "viewCount": 15,
-      "startOffset": 1727767
+      "startOffset": 1701410
     },
     {
-      "index": 323,
+      "index": 318,
       "devlogNumber": 626,
       "id": "mDScj8u4Zz0",
       "title": "Lua Programming Devlog #626: April 26th, 2025",
       "publishedAt": "2025-04-28T03:11:32Z",
       "durationSeconds": 5036,
       "viewCount": 25,
-      "startOffset": 1735932
+      "startOffset": 1709575
     },
     {
-      "index": 324,
+      "index": 319,
       "devlogNumber": 627,
       "id": "AEVOQdlbjG4",
       "title": "Lua Programming Devlog #627: April 27th, 2025",
       "publishedAt": "2025-04-28T03:35:52Z",
       "durationSeconds": 6869,
       "viewCount": 28,
-      "startOffset": 1740968
+      "startOffset": 1714611
     },
     {
-      "index": 325,
+      "index": 320,
       "devlogNumber": 628,
       "id": "8_niFVRIoBE",
       "title": "Lua Programming Devlog #628: April 28th, 2025",
       "publishedAt": "2025-04-29T06:48:56Z",
       "durationSeconds": 7503,
       "viewCount": 78,
-      "startOffset": 1747837
+      "startOffset": 1721480
     },
     {
-      "index": 326,
+      "index": 321,
       "devlogNumber": 629,
       "id": "-atESE2tjas",
       "title": "Lua Programming Devlog #629: April 29th, 2025",
       "publishedAt": "2025-04-30T06:12:01Z",
       "durationSeconds": 7183,
       "viewCount": 34,
-      "startOffset": 1755340
+      "startOffset": 1728983
     },
     {
-      "index": 327,
+      "index": 322,
       "devlogNumber": 630,
       "id": "gBN_WIbTakM",
       "title": "Lua Programming Devlog #630: April 30th, 2025",
       "publishedAt": "2025-05-01T04:16:12Z",
       "durationSeconds": 5526,
       "viewCount": 51,
-      "startOffset": 1762523
+      "startOffset": 1736166
     },
     {
-      "index": 328,
+      "index": 323,
       "devlogNumber": 631,
       "id": "oZsN9ibjYnc",
       "title": "Lua Programming Devlog #631: May 1st, 2025",
       "publishedAt": "2025-05-02T04:18:26Z",
       "durationSeconds": 5564,
       "viewCount": 91,
-      "startOffset": 1768049
+      "startOffset": 1741692
     },
     {
-      "index": 329,
+      "index": 324,
       "devlogNumber": 632,
       "id": "Llvxq78WnDI",
       "title": "Lua Programming Devlog #632: May 2nd, 2025",
       "publishedAt": "2025-05-03T01:13:50Z",
       "durationSeconds": 12682,
       "viewCount": 40,
-      "startOffset": 1773613
+      "startOffset": 1747256
     },
     {
-      "index": 330,
+      "index": 325,
       "devlogNumber": 633,
       "id": "1cliMzicHus",
       "title": "Lua Programming Devlog #633: May 3rd, 2025",
       "publishedAt": "2025-05-04T02:16:13Z",
       "durationSeconds": 5021,
       "viewCount": 53,
-      "startOffset": 1786295
+      "startOffset": 1759938
     },
     {
-      "index": 331,
+      "index": 326,
       "devlogNumber": 634,
       "id": "CDh4qduHSFM",
       "title": "Lua Programming Devlog #634: May 4th, 2025",
       "publishedAt": "2025-05-05T06:46:38Z",
       "durationSeconds": 3626,
       "viewCount": 85,
-      "startOffset": 1791316
+      "startOffset": 1764959
     },
     {
-      "index": 332,
+      "index": 327,
       "devlogNumber": 635,
       "id": "mRxmOsAdGCk",
       "title": "Lua Programming Devlog #635: May 6th, 2025",
       "publishedAt": "2025-05-06T19:32:56Z",
       "durationSeconds": 11787,
       "viewCount": 51,
-      "startOffset": 1794942
+      "startOffset": 1768585
     },
     {
-      "index": 333,
+      "index": 328,
       "devlogNumber": 636,
       "id": "04mpWJEXppg",
       "title": "Lua Programming Devlog #636: May 7th, 2025",
       "publishedAt": "2025-05-09T05:16:20Z",
       "durationSeconds": 5022,
       "viewCount": 22,
-      "startOffset": 1806729
+      "startOffset": 1780372
     },
     {
-      "index": 334,
+      "index": 329,
       "devlogNumber": 637,
       "id": "KwC6811qna8",
       "title": "Lua Programming Devlog #637: May 8th, 2025",
       "publishedAt": "2025-05-09T05:28:08Z",
       "durationSeconds": 4570,
       "viewCount": 36,
-      "startOffset": 1811751
+      "startOffset": 1785394
     },
     {
-      "index": 335,
+      "index": 330,
       "devlogNumber": 638,
       "id": "FSka6t3sW3c",
       "title": "Lua Programming Devlog #638: May 9th, 2025",
       "publishedAt": "2025-05-10T07:23:24Z",
       "durationSeconds": 2572,
       "viewCount": 35,
-      "startOffset": 1816321
+      "startOffset": 1789964
     },
     {
-      "index": 336,
+      "index": 331,
       "devlogNumber": 639,
       "id": "TFHLPx6CdUk",
       "title": "Lua Programming Devlog #639: May 10th, 2025",
       "publishedAt": "2025-05-11T06:33:47Z",
       "durationSeconds": 5715,
       "viewCount": 93,
-      "startOffset": 1818893
+      "startOffset": 1792536
     },
     {
-      "index": 337,
+      "index": 332,
       "devlogNumber": 640,
       "id": "MQ03pgmR1d4",
       "title": "Lua Programming Devlog #640: May 11th, 2025",
       "publishedAt": "2025-05-12T07:18:41Z",
       "durationSeconds": 8029,
       "viewCount": 47,
-      "startOffset": 1824608
+      "startOffset": 1798251
     },
     {
-      "index": 338,
+      "index": 333,
       "devlogNumber": 641,
       "id": "Zs9QsdA0_-k",
       "title": "Lua Programming Devlog #641: May 12th, 2025",
       "publishedAt": "2025-05-13T07:28:15Z",
       "durationSeconds": 3755,
       "viewCount": 25,
-      "startOffset": 1832637
+      "startOffset": 1806280
     },
     {
-      "index": 339,
+      "index": 334,
       "devlogNumber": 642,
       "id": "p8yaAr688Fo",
       "title": "Lua Programming Devlog #642: May 13th, 2025",
       "publishedAt": "2025-05-15T04:12:08Z",
       "durationSeconds": 1411,
-      "viewCount": 106,
-      "startOffset": 1836392
+      "viewCount": 107,
+      "startOffset": 1810035
     },
     {
-      "index": 340,
+      "index": 335,
       "devlogNumber": 643,
       "id": "-vOqX8bU0bc",
       "title": "Lua Programming Devlog #643: May 14th, 2025",
       "publishedAt": "2025-05-15T04:36:16Z",
       "durationSeconds": 8840,
       "viewCount": 25,
-      "startOffset": 1837803
+      "startOffset": 1811446
     },
     {
-      "index": 341,
+      "index": 336,
       "devlogNumber": 644,
       "id": "MRP4JX9XVKU",
       "title": "Lua Programming Devlog #644: May 15th, 2025",
       "publishedAt": "2025-05-16T05:01:16Z",
       "durationSeconds": 7427,
       "viewCount": 42,
-      "startOffset": 1846643
+      "startOffset": 1820286
     },
     {
-      "index": 342,
+      "index": 337,
       "devlogNumber": 645,
       "id": "IOgiiJuQ5Y4",
       "title": "Lua Programming Devlog #645: May 16th, 2025",
       "publishedAt": "2025-05-16T23:12:19Z",
       "durationSeconds": 4809,
       "viewCount": 55,
-      "startOffset": 1854070
+      "startOffset": 1827713
     },
     {
-      "index": 343,
+      "index": 338,
       "devlogNumber": 646,
       "id": "UKMNDnKRl30",
       "title": "Lua Programming Devlog #646: May 17th, 2025",
       "publishedAt": "2025-05-18T06:14:45Z",
       "durationSeconds": 10011,
       "viewCount": 39,
-      "startOffset": 1858879
+      "startOffset": 1832522
     },
     {
-      "index": 344,
+      "index": 339,
       "devlogNumber": 647,
       "id": "tEMrq7WJl3Q",
       "title": "Lua Programming Devlog #647: May 19th, 2025",
       "publishedAt": "2025-05-20T03:31:23Z",
       "durationSeconds": 6702,
       "viewCount": 94,
-      "startOffset": 1868890
+      "startOffset": 1842533
     },
     {
-      "index": 345,
+      "index": 340,
       "devlogNumber": 648,
       "id": "641yDZaCxtU",
       "title": "Lua Programming Devlog #648: May 23rd, 2025",
       "publishedAt": "2025-05-29T15:06:30Z",
       "durationSeconds": 5212,
       "viewCount": 17,
-      "startOffset": 1875592
+      "startOffset": 1849235
     },
     {
-      "index": 346,
+      "index": 341,
       "devlogNumber": 649,
       "id": "AF3XvdJ0q-g",
       "title": "Lua Programming Devlog #649: May 24th, 2025",
       "publishedAt": "2025-06-17T18:56:54Z",
       "durationSeconds": 3478,
       "viewCount": 7,
-      "startOffset": 1880804
+      "startOffset": 1854447
     },
     {
-      "index": 347,
+      "index": 342,
       "devlogNumber": 650,
       "id": "6bV8U02JWZE",
       "title": "Lua Programming Devlog #650: May 28th, 2025",
       "publishedAt": "2025-06-17T21:56:42Z",
       "durationSeconds": 5291,
       "viewCount": 9,
-      "startOffset": 1884282
+      "startOffset": 1857925
     },
     {
-      "index": 348,
+      "index": 343,
       "devlogNumber": 651,
       "id": "l0fXKznIGUo",
       "title": "Lua Programming Devlog #651: May 29th, 2025",
       "publishedAt": "2025-06-17T22:04:16Z",
       "durationSeconds": 2232,
       "viewCount": 24,
-      "startOffset": 1889573
+      "startOffset": 1863216
     },
     {
-      "index": 349,
+      "index": 344,
       "devlogNumber": 652,
       "id": "cXyA96iaQjM",
       "title": "Lua Programming Devlog #652: May 30th, 2025",
       "publishedAt": "2025-06-20T20:17:05Z",
       "durationSeconds": 4049,
       "viewCount": 18,
-      "startOffset": 1891805
+      "startOffset": 1865448
     },
     {
-      "index": 350,
+      "index": 345,
       "devlogNumber": 653,
       "id": "CCSb2NFni9Y",
       "title": "Lua Programming Devlog #653: June 5th, 2025",
       "publishedAt": "2025-06-21T21:27:13Z",
       "durationSeconds": 4653,
-      "viewCount": 24,
-      "startOffset": 1895854
+      "viewCount": 25,
+      "startOffset": 1869497
     },
     {
-      "index": 351,
+      "index": 346,
       "devlogNumber": 654,
       "id": "R5l9PZebka4",
       "title": "Lua Programming Devlog #654: June 6th, 2025",
       "publishedAt": "2025-06-21T21:36:47Z",
       "durationSeconds": 3333,
       "viewCount": 6,
-      "startOffset": 1900507
+      "startOffset": 1874150
     },
     {
-      "index": 352,
+      "index": 347,
       "devlogNumber": 655,
       "id": "HvOxlCSn-h8",
       "title": "Lua Programming Devlog #655: June 14th, 2025",
       "publishedAt": "2025-06-23T01:40:31Z",
       "durationSeconds": 3588,
       "viewCount": 4,
-      "startOffset": 1903840
+      "startOffset": 1877483
     },
     {
-      "index": 353,
+      "index": 348,
       "devlogNumber": 656,
       "id": "vuxzAHLOKEA",
       "title": "Lua Programming Devlog #656: June 17th, 2025",
       "publishedAt": "2025-06-23T01:53:49Z",
       "durationSeconds": 3328,
       "viewCount": 45,
-      "startOffset": 1907428
+      "startOffset": 1881071
     },
     {
-      "index": 354,
+      "index": 349,
       "devlogNumber": 657,
       "id": "AJLaaKbCqmY",
       "title": "Lua Programming Devlog #657: June 18th, 2025",
       "publishedAt": "2025-06-23T16:16:24Z",
       "durationSeconds": 2522,
       "viewCount": 5,
-      "startOffset": 1910756
+      "startOffset": 1884399
     },
     {
-      "index": 355,
+      "index": 350,
       "devlogNumber": 658,
       "id": "8AwybNtAQ1c",
       "title": "Lua Programming Devlog #658: June 19th, 2025",
       "publishedAt": "2025-06-23T16:45:46Z",
       "durationSeconds": 4358,
       "viewCount": 8,
-      "startOffset": 1913278
+      "startOffset": 1886921
     },
     {
-      "index": 356,
+      "index": 351,
       "devlogNumber": 659,
       "id": "n3FDIw1WhFk",
       "title": "Lua Programming Devlog #659 June 20th, 2025",
       "publishedAt": "2025-06-23T18:19:53Z",
       "durationSeconds": 5400,
       "viewCount": 11,
-      "startOffset": 1917636
+      "startOffset": 1891279
     },
     {
-      "index": 357,
+      "index": 352,
       "devlogNumber": 660,
       "id": "aSWEhX5PSdY",
       "title": "Lua Programming Devlog #660 June 21st, 2025",
       "publishedAt": "2025-06-23T18:54:50Z",
       "durationSeconds": 1553,
       "viewCount": 4,
-      "startOffset": 1923036
+      "startOffset": 1896679
     },
     {
-      "index": 358,
+      "index": 353,
       "devlogNumber": 661,
       "id": "_vyC6THSvyg",
       "title": "Lua Programming Devlog #661 June 22nd, 2025",
       "publishedAt": "2025-06-23T19:28:14Z",
       "durationSeconds": 4397,
       "viewCount": 12,
-      "startOffset": 1924589
+      "startOffset": 1898232
     },
     {
-      "index": 359,
+      "index": 354,
       "devlogNumber": 662,
       "id": "HJTXR6MaiN8",
       "title": "Lua Programming Devlog #662 June 23rd, 2025",
       "publishedAt": "2025-06-24T03:29:51Z",
       "durationSeconds": 3490,
       "viewCount": 12,
-      "startOffset": 1928986
+      "startOffset": 1902629
     },
     {
-      "index": 360,
+      "index": 355,
       "devlogNumber": 663,
       "id": "W9uPptSRSn4",
       "title": "Lua Programming Devlog #663 June 24th, 2025",
       "publishedAt": "2025-06-26T22:10:01Z",
       "durationSeconds": 5544,
       "viewCount": 13,
-      "startOffset": 1932476
+      "startOffset": 1906119
     },
     {
-      "index": 361,
+      "index": 356,
       "devlogNumber": 664,
       "id": "Iv3ATY1nf90",
       "title": "Lua Programming Devlog #664 June 25th, 2025",
       "publishedAt": "2025-06-26T23:43:28Z",
       "durationSeconds": 9172,
       "viewCount": 36,
-      "startOffset": 1938020
+      "startOffset": 1911663
     },
     {
-      "index": 362,
+      "index": 357,
       "devlogNumber": 665,
       "id": "ltVJfLj08qs",
       "title": "Lua Programming Devlog #665 June 26th, 2025",
       "publishedAt": "2025-06-27T06:06:31Z",
       "durationSeconds": 4183,
       "viewCount": 25,
-      "startOffset": 1947192
+      "startOffset": 1920835
     },
     {
-      "index": 363,
+      "index": 358,
       "devlogNumber": 666,
       "id": "6o56N5mwYUM",
       "title": "Lua Programming Devlog #666 July 2nd, 2025",
       "publishedAt": "2025-07-23T18:32:30Z",
       "durationSeconds": 2723,
       "viewCount": 23,
-      "startOffset": 1951375
+      "startOffset": 1925018
     },
     {
-      "index": 364,
+      "index": 359,
       "devlogNumber": 667,
       "id": "tKPNIYIQeUc",
       "title": "Lua Programming Devlog #667 July 23rd, 2025",
       "publishedAt": "2025-07-23T19:03:05Z",
       "durationSeconds": 5683,
       "viewCount": 35,
-      "startOffset": 1954098
+      "startOffset": 1927741
     },
     {
-      "index": 365,
+      "index": 360,
       "devlogNumber": 668,
       "id": "LnvsVXKRJY8",
       "title": "Lua Programming Devlog #668 August 1st, 2025",
       "publishedAt": "2025-08-01T23:26:21Z",
       "durationSeconds": 3838,
       "viewCount": 30,
-      "startOffset": 1959781
+      "startOffset": 1933424
     },
     {
-      "index": 366,
+      "index": 361,
       "devlogNumber": 669,
       "id": "WKzJEgro7kQ",
       "title": "Lua Programming Devlog #669 August 2nd, 2025",
       "publishedAt": "2025-08-24T03:32:57Z",
       "durationSeconds": 4742,
       "viewCount": 12,
-      "startOffset": 1963619
+      "startOffset": 1937262
     },
     {
-      "index": 367,
+      "index": 362,
       "devlogNumber": 670,
       "id": "jJ2dnxWrZjY",
       "title": "Lua Programming Devlog #670 August 23rd, 2025",
       "publishedAt": "2025-08-24T04:03:05Z",
       "durationSeconds": 3552,
       "viewCount": 28,
-      "startOffset": 1968361
+      "startOffset": 1942004
     },
     {
-      "index": 368,
+      "index": 363,
       "devlogNumber": 671,
       "id": "fLfUePnWlnI",
       "title": "Lua Programming Devlog #671 August 27th, 2025",
       "publishedAt": "2025-08-28T05:18:30Z",
       "durationSeconds": 9499,
       "viewCount": 23,
-      "startOffset": 1971913
+      "startOffset": 1945556
     },
     {
-      "index": 369,
+      "index": 364,
       "devlogNumber": 672,
       "id": "u103R2hXsqU",
       "title": "Lua Programming Devlog #672 August 29th, 2025",
       "publishedAt": "2025-08-31T05:40:52Z",
       "durationSeconds": 5046,
       "viewCount": 25,
-      "startOffset": 1981412
+      "startOffset": 1955055
     },
     {
-      "index": 370,
+      "index": 365,
       "devlogNumber": 673,
       "id": "sdQPjes0EYM",
       "title": "Lua Programming Devlog #673 August 30th, 2025",
       "publishedAt": "2025-08-31T06:16:50Z",
       "durationSeconds": 5309,
       "viewCount": 20,
-      "startOffset": 1986458
+      "startOffset": 1960101
     },
     {
-      "index": 371,
+      "index": 366,
       "devlogNumber": 674,
       "id": "eKHta4LCqtA",
       "title": "Lua Programming Devlog #674 September 29th, 2025",
       "publishedAt": "2025-09-30T04:47:46Z",
       "durationSeconds": 3966,
       "viewCount": 28,
-      "startOffset": 1991767
+      "startOffset": 1965410
     },
     {
-      "index": 372,
+      "index": 367,
       "devlogNumber": 675,
       "id": "-L2hx4jZwNI",
       "title": "Lua Programming Devlog #675 October 10th, 2025",
       "publishedAt": "2025-10-17T20:39:31Z",
       "durationSeconds": 5865,
       "viewCount": 28,
-      "startOffset": 1995733
+      "startOffset": 1969376
     },
     {
-      "index": 373,
+      "index": 368,
       "devlogNumber": 676,
       "id": "lme95wANL_Q",
       "title": "Lua Programming Devlog #676 November 4th, 2025",
       "publishedAt": "2025-11-08T18:08:10Z",
       "durationSeconds": 1739,
       "viewCount": 18,
-      "startOffset": 2001598
+      "startOffset": 1975241
     },
     {
-      "index": 374,
+      "index": 369,
       "devlogNumber": 677,
       "id": "Enu7TQKX0NY",
       "title": "Lua Programming Devlog #677 November 5th, 2025",
       "publishedAt": "2025-11-08T18:39:51Z",
       "durationSeconds": 7583,
       "viewCount": 38,
-      "startOffset": 2003337
+      "startOffset": 1976980
     },
     {
-      "index": 375,
+      "index": 370,
       "devlogNumber": 678,
       "id": "mrXNW3EkKvs",
       "title": "Lua Programming Devlog #678: November 7th, 2025",
       "publishedAt": "2025-11-08T06:35:02Z",
       "durationSeconds": 4910,
-      "viewCount": 87,
-      "startOffset": 2010920
+      "viewCount": 88,
+      "startOffset": 1984563
     },
     {
-      "index": 376,
+      "index": 371,
       "devlogNumber": 679,
       "id": "D2g73BgDLyw",
       "title": "Lua Programming Devlog #679 November 8th, 2025",
       "publishedAt": "2025-11-09T04:10:18Z",
       "durationSeconds": 5706,
       "viewCount": 192,
-      "startOffset": 2015830
+      "startOffset": 1989473
     },
     {
-      "index": 377,
+      "index": 372,
       "devlogNumber": 680,
       "id": "7YuO8qgpNSg",
       "title": "Lua Programming Devlog #680 November 9th, 2025",
       "publishedAt": "2025-11-10T07:09:09Z",
       "durationSeconds": 2717,
       "viewCount": 31,
-      "startOffset": 2021536
+      "startOffset": 1995179
     },
     {
-      "index": 378,
+      "index": 373,
       "devlogNumber": 681,
       "id": "4fy4RDK87Hw",
       "title": "Lua Programming Devlog #681 November 11th, 2025",
       "publishedAt": "2025-11-12T07:24:51Z",
       "durationSeconds": 8792,
       "viewCount": 62,
-      "startOffset": 2024253
+      "startOffset": 1997896
     },
     {
-      "index": 379,
+      "index": 374,
       "devlogNumber": 682,
       "id": "LjHHrZQ76FI",
       "title": "Lua Programming Devlog #682 December 17th, 2025",
       "publishedAt": "2025-12-21T17:28:18Z",
       "durationSeconds": 6109,
       "viewCount": 28,
-      "startOffset": 2033045
+      "startOffset": 2006688
     },
     {
-      "index": 380,
+      "index": 375,
       "devlogNumber": 683,
       "id": "Y-JxdKHwIN4",
       "title": "Lua Programming Devlog #683 December 20th, 2025",
       "publishedAt": "2025-12-22T07:08:09Z",
       "durationSeconds": 3445,
       "viewCount": 27,
-      "startOffset": 2039154
+      "startOffset": 2012797
     },
     {
-      "index": 381,
+      "index": 376,
       "devlogNumber": 684,
       "id": "YKPnOdm35kw",
       "title": "Lua Programming Devlog #684 December 21st, 2025",
       "publishedAt": "2025-12-22T07:16:17Z",
       "durationSeconds": 3249,
       "viewCount": 46,
-      "startOffset": 2042599
+      "startOffset": 2016242
     },
     {
-      "index": 382,
+      "index": 377,
       "devlogNumber": 685,
       "id": "4wMwjeeAotI",
       "title": "Lua Programming Devlog #685 January 6th, 2026",
       "publishedAt": "2026-04-26T17:36:17Z",
       "durationSeconds": 2944,
       "viewCount": 34,
-      "startOffset": 2045848
+      "startOffset": 2019491
     },
     {
-      "index": 383,
+      "index": 378,
       "devlogNumber": 686,
       "id": "nG5KxDeSsYE",
       "title": "Lua Programming Devlog #686 January 7th, 2026",
       "publishedAt": "2026-04-26T17:46:20Z",
       "durationSeconds": 3912,
       "viewCount": 29,
-      "startOffset": 2048792
+      "startOffset": 2022435
     },
     {
-      "index": 384,
+      "index": 379,
       "devlogNumber": 687,
       "id": "gqtDi2Bwc14",
       "title": "Lua Programming Devlog #687 January 8th, 2026",
       "publishedAt": "2026-04-26T20:36:37Z",
       "durationSeconds": 3493,
       "viewCount": 34,
-      "startOffset": 2052704
+      "startOffset": 2026347
     },
     {
-      "index": 385,
+      "index": 380,
       "devlogNumber": 688,
       "id": "EchBsCedz6k",
       "title": "Lua Programming Devlog #688 January 9th, 2026",
       "publishedAt": "2026-04-27T01:20:16Z",
       "durationSeconds": 8392,
       "viewCount": 27,
-      "startOffset": 2056197
+      "startOffset": 2029840
     },
     {
-      "index": 386,
+      "index": 381,
       "devlogNumber": 689,
       "id": "mE_2hnBC_I4",
       "title": "Lua Programming Devlog #689 January 13th, 2026",
       "publishedAt": "2026-05-09T00:57:26Z",
       "durationSeconds": 7921,
       "viewCount": 55,
-      "startOffset": 2064589
+      "startOffset": 2038232
     },
     {
-      "index": 387,
+      "index": 382,
       "devlogNumber": 690,
       "id": "cnPT7rcey1s",
       "title": "Class Serialization in Love2d",
       "publishedAt": "2026-05-30T01:43:34Z",
       "durationSeconds": 5857,
       "viewCount": 27,
-      "startOffset": 2072510
+      "startOffset": 2046153
     },
     {
-      "index": 388,
+      "index": 383,
       "devlogNumber": 691,
       "id": "S996irDMFIo",
       "title": "Deserializing Classes in Love2d",
       "publishedAt": "2026-05-30T02:18:52Z",
       "durationSeconds": 3637,
       "viewCount": 17,
-      "startOffset": 2078367
+      "startOffset": 2052010
     },
     {
-      "index": 389,
+      "index": 384,
       "devlogNumber": 692,
       "id": "XA_uUqleI6w",
       "title": "Rehauling Inventory System in my Indie Game - Love2d",
       "publishedAt": "2026-05-30T02:31:48Z",
       "durationSeconds": 2015,
       "viewCount": 102,
-      "startOffset": 2082004
+      "startOffset": 2055647
     },
     {
-      "index": 390,
+      "index": 385,
       "devlogNumber": 693,
       "id": "Sg-Oyl7NatQ",
       "title": "Unequipping Items in my Indie Game - Love2d",
       "publishedAt": "2026-05-30T02:42:20Z",
       "durationSeconds": 8170,
       "viewCount": 18,
-      "startOffset": 2084019
+      "startOffset": 2057662
     },
     {
-      "index": 391,
+      "index": 386,
       "devlogNumber": 694,
       "id": "ZkDE84LUiXs",
       "title": "State Machine Swapping in Love2d",
       "publishedAt": "2026-05-30T03:02:41Z",
       "durationSeconds": 5611,
-      "viewCount": 51,
-      "startOffset": 2092189
+      "viewCount": 52,
+      "startOffset": 2065832
     },
     {
-      "index": 392,
+      "index": 387,
       "devlogNumber": 695,
       "id": "RSxdQOdGHuk",
       "title": "Fading Particles in Love2d",
       "publishedAt": "2026-05-30T15:09:33Z",
       "durationSeconds": 3294,
-      "viewCount": 51,
-      "startOffset": 2097800
+      "viewCount": 52,
+      "startOffset": 2071443
     },
     {
-      "index": 393,
+      "index": 388,
       "devlogNumber": 695,
       "id": "6sk2n5NwPS0",
       "title": "Minimap Toggle In My Indie Game - Love2d",
       "publishedAt": "2026-05-30T18:43:37Z",
       "durationSeconds": 8848,
       "viewCount": 16,
-      "startOffset": 2101094
+      "startOffset": 2074737
     },
     {
-      "index": 394,
+      "index": 389,
       "devlogNumber": 697,
       "id": "zwbSfTiWVa8",
       "title": "Future Planning for My Indie Game - Wishlist Tashio Tempo on Steam",
       "publishedAt": "2026-05-30T19:00:41Z",
       "durationSeconds": 1885,
       "viewCount": 3,
-      "startOffset": 2109942
+      "startOffset": 2083585
     },
     {
-      "index": 395,
+      "index": 390,
       "devlogNumber": 698,
       "id": "EEgmMZ0iaAU",
       "title": "Equipping Water Spell in My Indie Game - Love2d",
       "publishedAt": "2026-05-30T21:45:22Z",
       "durationSeconds": 3390,
       "viewCount": 13,
-      "startOffset": 2111827
+      "startOffset": 2085470
     },
     {
-      "index": 396,
+      "index": 391,
       "devlogNumber": null,
       "id": "dzUPikyyDA0",
       "title": "Water Spell Prototyping Part 1 - Love2d",
       "publishedAt": "2026-05-30T22:35:02Z",
       "durationSeconds": 2017,
-      "viewCount": 53,
-      "startOffset": 2115217
+      "viewCount": 54,
+      "startOffset": 2088860
     },
     {
-      "index": 397,
+      "index": 392,
       "devlogNumber": 700,
       "id": "NuI-GaaUFlY",
       "title": "Water Spell Prototyping Part 2 - Love2d",
       "publishedAt": "2026-05-30T22:41:25Z",
       "durationSeconds": 2526,
-      "viewCount": 13,
-      "startOffset": 2117234
+      "viewCount": 14,
+      "startOffset": 2090877
     },
     {
-      "index": 398,
+      "index": 393,
       "devlogNumber": null,
       "id": "7UhLnOCocX4",
       "title": "Water Spell Prototyping Part 3 - Love2d",
       "publishedAt": "2026-05-30T22:50:00Z",
       "durationSeconds": 3739,
       "viewCount": 12,
-      "startOffset": 2119760
+      "startOffset": 2093403
     },
     {
-      "index": 399,
+      "index": 394,
       "devlogNumber": 702,
       "id": "ahmG0VWBDnc",
       "title": "Water Spell Rendering in my Indie Game - Love2d",
       "publishedAt": "2026-05-30T22:58:58Z",
       "durationSeconds": 2378,
       "viewCount": 16,
-      "startOffset": 2123499
+      "startOffset": 2097142
     },
     {
-      "index": 400,
+      "index": 395,
       "devlogNumber": 703,
       "id": "OKDJfMYPwA0",
       "title": "Collidable Map Object Visualization - Love2d",
       "publishedAt": "2026-05-30T23:12:25Z",
       "durationSeconds": 3387,
-      "viewCount": 17,
-      "startOffset": 2125877
+      "viewCount": 18,
+      "startOffset": 2099520
     },
     {
-      "index": 401,
+      "index": 396,
       "devlogNumber": 704,
       "id": "OGWfmwWzkvE",
       "title": "Projectile Positioning for Water Spell - Love2d",
       "publishedAt": "2026-05-30T23:20:05Z",
       "durationSeconds": 1259,
       "viewCount": 25,
-      "startOffset": 2129264
+      "startOffset": 2102907
     },
     {
-      "index": 402,
+      "index": 397,
       "devlogNumber": null,
       "id": "O8pKOnTyQrU",
       "title": "Projectile Positioning for Water Spell Part 2 - Love2d",
       "publishedAt": "2026-05-30T23:25:34Z",
       "durationSeconds": 1644,
       "viewCount": 8,
-      "startOffset": 2130523
+      "startOffset": 2104166
     },
     {
-      "index": 403,
+      "index": 398,
       "devlogNumber": 706,
       "id": "22c6PNVMuXA",
       "title": "Water Spell Tweening - Love2d",
       "publishedAt": "2026-05-30T23:34:11Z",
       "durationSeconds": 2076,
       "viewCount": 35,
-      "startOffset": 2132167
+      "startOffset": 2105810
     },
     {
-      "index": 404,
+      "index": 399,
       "devlogNumber": 707,
       "id": "MD1qGGlY-so",
       "title": "Water Spell Lock In and Land - Love2d",
       "publishedAt": "2026-05-30T23:40:32Z",
       "durationSeconds": 3423,
-      "viewCount": 5,
-      "startOffset": 2134243
+      "viewCount": 6,
+      "startOffset": 2107886
     },
     {
-      "index": 405,
+      "index": 400,
       "devlogNumber": 708,
       "id": "m4Yczpjo2Ko",
       "title": "Water Spell Animation Sheet - Love2d",
       "publishedAt": "2026-05-30T23:45:55Z",
       "durationSeconds": 2473,
       "viewCount": 30,
-      "startOffset": 2137666
+      "startOffset": 2111309
     },
     {
-      "index": 406,
+      "index": 401,
       "devlogNumber": 709,
       "id": "wZXxqZfDRmc",
       "title": "Water Spell Animation Complete - Love2d",
       "publishedAt": "2026-05-31T01:31:35Z",
       "durationSeconds": 3875,
       "viewCount": 15,
-      "startOffset": 2140139
+      "startOffset": 2113782
     },
     {
-      "index": 407,
+      "index": 402,
       "devlogNumber": 710,
       "id": "7Iw-1n3tEHk",
       "title": "Water Spell Render Order - Love2d",
       "publishedAt": "2026-05-31T01:55:04Z",
       "durationSeconds": 1745,
       "viewCount": 4,
-      "startOffset": 2144014
+      "startOffset": 2117657
     },
     {
-      "index": 408,
+      "index": 403,
       "devlogNumber": 711,
       "id": "GuHYXd8ZVjk",
       "title": "Water Spell Boundary Clamp - Love2d",
       "publishedAt": "2026-05-31T01:43:10Z",
       "durationSeconds": 3015,
       "viewCount": 5,
-      "startOffset": 2145759
+      "startOffset": 2119402
     },
     {
-      "index": 409,
+      "index": 404,
       "devlogNumber": 712,
       "id": "2z9jtIjGuOk",
       "title": "Water Splash on Enemies in my Indie Game - Love2d",
       "publishedAt": "2026-05-31T01:53:51Z",
       "durationSeconds": 3463,
       "viewCount": 4,
-      "startOffset": 2148774
+      "startOffset": 2122417
     },
     {
-      "index": 410,
+      "index": 405,
       "devlogNumber": 713,
       "id": "5kkPL4f1mNw",
       "title": "Slow Enemies Upon Splash State - Love2d",
       "publishedAt": "2026-05-31T02:03:28Z",
       "durationSeconds": 1596,
       "viewCount": 17,
-      "startOffset": 2152237
+      "startOffset": 2125880
     },
     {
-      "index": 411,
+      "index": 406,
       "devlogNumber": 714,
       "id": "pgEvBCP-jYc",
       "title": "Render Water Spell In Map, Not Scene - Love2d",
       "publishedAt": "2026-05-31T02:10:05Z",
       "durationSeconds": 2194,
-      "viewCount": 10,
-      "startOffset": 2153833
+      "viewCount": 11,
+      "startOffset": 2127476
     },
     {
-      "index": 412,
+      "index": 407,
       "devlogNumber": 715,
       "id": "hXiHcsqlhb8",
       "title": "Spellcast Fade After Switching to Fire Spell - Love2d",
       "publishedAt": "2026-05-31T02:15:27Z",
       "durationSeconds": 2191,
       "viewCount": 38,
-      "startOffset": 2156027
+      "startOffset": 2129670
     },
     {
-      "index": 413,
+      "index": 408,
       "devlogNumber": 716,
       "id": "Xq2d8xKK1Qs",
       "title": "Entity Splash Flash from Water Spell - Love2d",
       "publishedAt": "2026-05-31T02:21:20Z",
       "durationSeconds": 6988,
-      "viewCount": 17,
-      "startOffset": 2158218
+      "viewCount": 18,
+      "startOffset": 2131861
     },
     {
-      "index": 414,
+      "index": 409,
       "devlogNumber": 717,
       "id": "MY-LXxCttLk",
       "title": "Reloading Water Spell - Love2d",
       "publishedAt": "2026-05-31T02:26:58Z",
       "durationSeconds": 3332,
       "viewCount": 16,
-      "startOffset": 2165206
+      "startOffset": 2138849
     },
     {
-      "index": 415,
+      "index": 410,
       "devlogNumber": 718,
       "id": "6Y9tJMkEYHk",
       "title": "Water Spell Collision with Geckos - Love2d",
       "publishedAt": "2026-05-31T03:29:02Z",
       "durationSeconds": 3175,
       "viewCount": 8,
-      "startOffset": 2168538
+      "startOffset": 2142181
     },
     {
-      "index": 416,
+      "index": 411,
       "devlogNumber": 719,
       "id": "I7xYniIXCgE",
       "title": "Enemy Knockback After Collision - Love2d",
       "publishedAt": "2026-05-31T03:34:38Z",
       "durationSeconds": 1541,
       "viewCount": 21,
-      "startOffset": 2171713
+      "startOffset": 2145356
     },
     {
-      "index": 417,
+      "index": 412,
       "devlogNumber": 720,
       "id": "08WiVj2SJwg",
       "title": "Circle Collision for Spellcasting - Love2d",
       "publishedAt": "2026-05-31T03:49:46Z",
       "durationSeconds": 2209,
       "viewCount": 157,
-      "startOffset": 2173254
+      "startOffset": 2146897
     },
     {
-      "index": 418,
+      "index": 413,
       "devlogNumber": 721,
       "id": "dsmnKHJk7ZY",
       "title": "Collision Based on Spell Level - Love2d",
       "publishedAt": "2026-05-31T03:56:46Z",
       "durationSeconds": 2721,
       "viewCount": 28,
-      "startOffset": 2175463
+      "startOffset": 2149106
     },
     {
-      "index": 419,
+      "index": 414,
       "devlogNumber": 722,
       "id": "ngWDOwlRodU",
       "title": "Grayscale Gecko for Color Tinting - Love2d",
       "publishedAt": "2026-05-31T04:02:44Z",
       "durationSeconds": 2232,
       "viewCount": 10,
-      "startOffset": 2178184
+      "startOffset": 2151827
     },
     {
-      "index": 420,
+      "index": 415,
       "devlogNumber": 723,
       "id": "kDuN3wU9y0Y",
       "title": "Decouple Entity Render from Particle System - Love2d",
       "publishedAt": "2026-05-31T04:09:45Z",
       "durationSeconds": 3207,
-      "viewCount": 94,
-      "startOffset": 2180416
+      "viewCount": 97,
+      "startOffset": 2154059
     },
     {
-      "index": 421,
+      "index": 416,
       "devlogNumber": 724,
       "id": "XZCB-vQ9Mi0",
       "title": "Gecko Damage Flashing - Love2d",
       "publishedAt": "2026-05-31T04:16:48Z",
       "durationSeconds": 2790,
       "viewCount": 69,
-      "startOffset": 2183623
+      "startOffset": 2157266
     },
     {
-      "index": 422,
+      "index": 417,
       "devlogNumber": 725,
       "id": "ct-4ZHAHFrU",
       "title": "Water Spell Cast Limiting - Love2d",
       "publishedAt": "2026-05-31T22:19:43Z",
       "durationSeconds": 1111,
       "viewCount": 9,
-      "startOffset": 2186413
+      "startOffset": 2160056
     },
     {
-      "index": 423,
+      "index": 418,
       "devlogNumber": 726,
       "id": "_VPOyH47q-o",
       "title": "Geckos Fade Out on Game Over - Love2d",
       "publishedAt": "2026-06-01T02:42:08Z",
       "durationSeconds": 2387,
       "viewCount": 21,
-      "startOffset": 2187524
+      "startOffset": 2161167
     },
     {
-      "index": 424,
+      "index": 419,
       "devlogNumber": 727,
       "id": "-AsACEeT14U",
       "title": "Gecko Color Change in my Indie Game - Love2d",
       "publishedAt": "2026-06-01T02:49:06Z",
       "durationSeconds": 3350,
       "viewCount": 46,
-      "startOffset": 2189911
+      "startOffset": 2163554
     },
     {
-      "index": 425,
+      "index": 420,
       "devlogNumber": 728,
       "id": "K5LVGrufuCg",
       "title": "Inherit Original Walk Speed - Love2d",
       "publishedAt": "2026-06-01T03:28:10Z",
       "durationSeconds": 1419,
       "viewCount": 5,
-      "startOffset": 2193261
+      "startOffset": 2166904
     },
     {
-      "index": 426,
+      "index": 421,
       "devlogNumber": 729,
       "id": "YiXSLRvAS10",
       "title": "Entity Selector Debugging - Love2d",
       "publishedAt": "2026-06-01T03:32:28Z",
       "durationSeconds": 3225,
       "viewCount": 19,
-      "startOffset": 2194680
+      "startOffset": 2168323
     },
     {
-      "index": 427,
+      "index": 422,
       "devlogNumber": 730,
       "id": "G1yv1ODvt5U",
       "title": "Next Step Planning for my Indie Game - Love2d",
       "publishedAt": "2026-06-01T03:35:41Z",
       "durationSeconds": 3146,
       "viewCount": 100,
-      "startOffset": 2197905
+      "startOffset": 2171548
     },
     {
-      "index": 428,
+      "index": 423,
       "devlogNumber": 731,
       "id": "uP0kFpC3zFk",
       "title": "Designing Boar Sprites for my Indie Game - Love2d + Asesprite",
       "publishedAt": "2026-06-03T12:21:35Z",
       "durationSeconds": 5246,
       "viewCount": 36,
-      "startOffset": 2201051
+      "startOffset": 2174694
     },
     {
-      "index": 429,
+      "index": 424,
       "devlogNumber": 732,
       "id": "kh9ubXQX5z4",
       "title": "Animating Boar Sprites for my Indie Game - Love2d + Asesprite",
       "publishedAt": "2026-06-10T13:30:06Z",
       "durationSeconds": 2747,
       "viewCount": 66,
-      "startOffset": 2206297
+      "startOffset": 2179940
     },
     {
-      "index": 430,
+      "index": 425,
       "devlogNumber": 733,
       "id": "N5THLo5K9Cg",
       "title": "Boar Enemies Walking and Tracking Player - Love2d",
       "publishedAt": "2026-06-11T13:30:39Z",
       "durationSeconds": 2149,
-      "viewCount": 61,
-      "startOffset": 2209044
+      "viewCount": 62,
+      "startOffset": 2182687
     }
   ]
 }
