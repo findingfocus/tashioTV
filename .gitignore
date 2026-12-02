@@ -5,3 +5,5 @@ dist/
 .direnv/
 .DS_Store
 scripts/skipped.json
+scripts/.devlog-titling/
+scripts/title-devlogs.mjs
