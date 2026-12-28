@@ -100,6 +100,10 @@ export function extractDevlogNumber(title: string): string | null {
   return match ? match[1] : null;
 }
 
+export function formatDisplayTitle(title: string): string {
+  return title.replace(/\s*[-–—]\s*Love2d(?:\s*\+.*)?$/i, '').trim();
+}
+
 export function formatCompactCount(count: number): string {
   if (count >= 1_000_000) {
     const m = count / 1_000_000;

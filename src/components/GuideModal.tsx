@@ -1,5 +1,5 @@
 import { memo, useEffect, useMemo, useState } from 'react';
-import { formatCompactCount, formatTimecode, formatTotalHours, getYouTubeUrl } from '../lib/broadcast';
+import { formatCompactCount, formatDisplayTitle, formatTimecode, formatTotalHours, getYouTubeUrl } from '../lib/broadcast';
 import type { Episode, Schedule } from '../types';
 
 interface GuideModalProps {
@@ -106,7 +106,7 @@ export const GuideModal = memo(function GuideModal({
                 <div className="row-main">
                   <div className="row-title">
                     {isPlaying && <span className="row-playing-tag">PLAYING</span>}
-                    {ep.title}
+                    {formatDisplayTitle(ep.title)}
                   </div>
                   <div className="row-meta mono">
                     Tashio Ep {ep.index} • {durationText}

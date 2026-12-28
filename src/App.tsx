@@ -7,6 +7,7 @@ import { loadYouTubeIframeAPI, YouTubePlayer } from './components/YouTubePlayer'
 import {
   extractDevlogNumber,
   formatCompactCount,
+  formatDisplayTitle,
   formatLocalTime,
   formatTimecode,
   formatTotalHours,
@@ -95,7 +96,7 @@ const UpNextSection = memo(function UpNextSection({
                   <span className="air-time">{formatLocalTime(airTime)}</span>
                   <span className="mono ep-len">{formatTimecode(episode.durationSeconds)}</span>
                 </div>
-                <div className="up-next-title">{episode.title}</div>
+                <div className="up-next-title">{formatDisplayTitle(episode.title)}</div>
                 <div className="up-next-foot">
                   <span className="mono">
                     Tashio Ep {episode.index}
@@ -759,7 +760,7 @@ export function App() {
                     : '24/7 BROADCAST'}
                 </div>
                 <div className="bumper-title">
-                  {activeEpisode ? activeEpisode.title : 'Tuning TashioTV...'}
+                  {activeEpisode ? formatDisplayTitle(activeEpisode.title) : 'Tuning TashioTV...'}
                 </div>
               </div>
             </div>
@@ -804,7 +805,7 @@ export function App() {
                 )}
               </div>
               <h1 className="episode-title">
-                {activeEpisode ? activeEpisode.title : 'TashioTV — 24/7 Tashio Tempo Devlogs'}
+                {activeEpisode ? formatDisplayTitle(activeEpisode.title) : 'TashioTV — 24/7 Tashio Tempo Devlogs'}
               </h1>
             </div>
 

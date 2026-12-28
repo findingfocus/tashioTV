@@ -1,5 +1,5 @@
 import { Fragment, memo, useEffect, useState } from 'react';
-import { formatLocalTime, formatTimecode, getYouTubeUrl } from '../lib/broadcast';
+import { formatDisplayTitle, formatLocalTime, formatTimecode, getYouTubeUrl } from '../lib/broadcast';
 import type { Episode } from '../types';
 
 type DescriptionsMap = Record<string, string>;
@@ -148,7 +148,7 @@ export const EpisodeModal = memo(function EpisodeModal({ item, onClose }: Episod
                 </>
               )}
             </div>
-            <h2 id="ep-modal-title">{episode.title}</h2>
+            <h2 id="ep-modal-title">{formatDisplayTitle(episode.title)}</h2>
           </div>
           <button type="button" className="ghost-btn" onClick={onClose}>
             Close
