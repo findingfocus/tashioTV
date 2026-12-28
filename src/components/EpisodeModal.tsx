@@ -106,9 +106,13 @@ export const EpisodeModal = memo(function EpisodeModal({ item, onClose }: Episod
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [onClose]);
 
-  const publishedDate = episode.publishedAt
-    ? new Date(episode.publishedAt).toLocaleDateString()
-    : null;
+  const publishedDate = (() => {
+    if (episode.recordedDate) {
+      const [y, m, d] = episode.recordedDate.split('-').map(Number);
+      if (y && m && d) return new Date(y, m - 1, d).toLocaleDateString();
+    }
+    return episode.publishedAt ? new Date(episode.publishedAt).toLocaleDateString() : null;
+  })();
 
   return (
     <div className="modal-backdrop ep-modal-backdrop" onClick={onClose}>

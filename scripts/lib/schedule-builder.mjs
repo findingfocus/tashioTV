@@ -42,6 +42,27 @@ export function extractDevlogNumber(video) {
   return null;
 }
 
+const MONTHS = {
+  january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
+  july: 7, august: 8, september: 9, october: 10, november: 11, december: 12,
+};
+
+/**
+ * Extracts the recorded session date (YYYY-MM-DD) from a devlog description line like:
+ *   "Finding Focus Lua Programming Devlog Episode 792 - November 29th, 2026"
+ */
+export function extractRecordedDate(video) {
+  const desc = video.description || '';
+  const match = desc.match(/Episode\s+\d+\s*[-–—]\s*([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})/i);
+  if (!match) return null;
+  const month = MONTHS[match[1].toLowerCase()];
+  if (!month) return null;
+  const day = Number(match[2]);
+  const year = Number(match[3]);
+  if (day < 1 || day > 31 || year < 2000 || year > 2100) return null;
+  return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
 /**
  * Filters candidate videos starting from config.startVideoId and builds
  * a deterministic broadcast schedule while preserving live playback continuity.
@@ -165,6 +186,7 @@ export function buildSchedule({ candidates, config, existingSchedule, subscriber
       id: v.id,
       title: v.title,
       publishedAt: v.publishedAt || null,
+      recordedDate: extractRecordedDate(v),
       durationSeconds: Math.round(v.durationSeconds),
       viewCount: typeof v.viewCount === 'number' && Number.isFinite(v.viewCount) ? v.viewCount : null,
       startOffset: cursor,

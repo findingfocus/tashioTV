@@ -4,6 +4,7 @@ export interface Episode {
   id: string;
   title: string;
   publishedAt: string | null;
+  recordedDate?: string | null;
   durationSeconds: number;
   viewCount?: number | null;
   startOffset: number;

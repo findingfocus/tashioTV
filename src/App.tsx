@@ -566,9 +566,15 @@ export function App() {
   const watchOnYouTubeUrl = activeEpisode
     ? getYouTubeUrl(activeEpisode.id, displayElapsed)
     : 'https://www.youtube.com/@findingfocus';
-  const activePublishedDate = activeEpisode?.publishedAt
-    ? new Date(activeEpisode.publishedAt).toLocaleDateString()
-    : null;
+  const activePublishedDate = (() => {
+    if (activeEpisode?.recordedDate) {
+      const [y, m, d] = activeEpisode.recordedDate.split('-').map(Number);
+      if (y && m && d) return new Date(y, m - 1, d).toLocaleDateString();
+    }
+    return activeEpisode?.publishedAt
+      ? new Date(activeEpisode.publishedAt).toLocaleDateString()
+      : null;
+  })();
 
   return (
     <div className={`app-shell ${pseudoFullscreen ? 'is-pseudo-fullscreen-active' : ''}`}>

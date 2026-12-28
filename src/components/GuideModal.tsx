@@ -38,7 +38,13 @@ export const GuideModal = memo(function GuideModal({
       devlogStr: ep.devlogNumber != null ? String(ep.devlogNumber) : '',
       durationText: formatTimecode(ep.durationSeconds),
       viewsText: ep.viewCount != null ? `${formatCompactCount(ep.viewCount)} views` : null,
-      publishedDate: ep.publishedAt ? new Date(ep.publishedAt).toLocaleDateString() : null,
+      publishedDate: (() => {
+        if (ep.recordedDate) {
+          const [y, m, d] = ep.recordedDate.split('-').map(Number);
+          if (y && m && d) return new Date(y, m - 1, d).toLocaleDateString();
+        }
+        return ep.publishedAt ? new Date(ep.publishedAt).toLocaleDateString() : null;
+      })(),
       youtubeUrl: getYouTubeUrl(ep.id),
     }));
   }, [schedule]);
