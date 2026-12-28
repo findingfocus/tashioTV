@@ -1,11 +1,11 @@
 {
   "channelName": "TashioTV",
   "channelHandle": "@findingfocus",
-  "subscriberCount": 513,
-  "updatedAt": "2026-12-03T19:35:23.608Z",
-  "epoch": "2026-11-28T22:00:00.000Z",
-  "totalEpisodes": 432,
-  "totalDurationSeconds": 2202755,
+  "subscriberCount": 638,
+  "updatedAt": "2026-12-28T04:05:37.701Z",
+  "epoch": "2026-12-24T09:52:35.000Z",
+  "totalEpisodes": 484,
+  "totalDurationSeconds": 2392362,
   "episodes": [
     {
       "index": 1,
@@ -14,7 +14,7 @@
       "title": "Tashio Tempo Initial Commit - Love2d",
       "publishedAt": "2024-02-06T07:43:59Z",
       "durationSeconds": 7031,
-      "viewCount": 282,
+      "viewCount": 288,
       "startOffset": 0
     },
     {
@@ -24,7 +24,7 @@
       "title": "Player Walking Sprites and Animations - Love2d + Aseprite",
       "publishedAt": "2024-02-07T07:37:35Z",
       "durationSeconds": 9553,
-      "viewCount": 123,
+      "viewCount": 125,
       "startOffset": 7031
     },
     {
@@ -34,7 +34,7 @@
       "title": "Normalizing Diagonal Movement and Fixing Quads - Love2d",
       "publishedAt": "2024-02-08T06:15:16Z",
       "durationSeconds": 5570,
-      "viewCount": 85,
+      "viewCount": 86,
       "startOffset": 16584
     },
     {
@@ -84,7 +84,7 @@
       "title": "Generating Tile Quads and Assigning Tile IDs - Love2d",
       "publishedAt": "2024-02-13T05:40:29Z",
       "durationSeconds": 3794,
-      "viewCount": 36,
+      "viewCount": 37,
       "startOffset": 40887
     },
     {
@@ -194,7 +194,7 @@
       "title": "Adding an InsertAnimation Class for Scene Tiles - Love2d",
       "publishedAt": "2024-02-25T05:40:06Z",
       "durationSeconds": 8830,
-      "viewCount": 55,
+      "viewCount": 56,
       "startOffset": 107080
     },
     {
@@ -204,7 +204,7 @@
       "title": "Beginning the Entity and Animation System - Love2d",
       "publishedAt": "2024-02-25T03:53:39Z",
       "durationSeconds": 8386,
-      "viewCount": 14,
+      "viewCount": 16,
       "startOffset": 115910
     },
     {
@@ -234,7 +234,7 @@
       "title": "Player Position Updates in the Entity System - Love2d",
       "publishedAt": "2024-02-28T07:24:37Z",
       "durationSeconds": 9147,
-      "viewCount": 17,
+      "viewCount": 18,
       "startOffset": 144802
     },
     {
@@ -254,7 +254,7 @@
       "title": "Adding the Gecko Entity and Fixing Transition Bugs - Love2d",
       "publishedAt": "2024-03-01T06:56:24Z",
       "durationSeconds": 9008,
-      "viewCount": 34,
+      "viewCount": 39,
       "startOffset": 160323
     },
     {
@@ -264,7 +264,7 @@
       "title": "Redesigning the Main Character Sprite for Tashio - Love2d + Aseprite",
       "publishedAt": "2024-03-02T06:23:54Z",
       "durationSeconds": 9076,
-      "viewCount": 89,
+      "viewCount": 94,
       "startOffset": 169331
     },
     {
@@ -274,7 +274,7 @@
       "title": "Spawning and Despawning Hundreds of Gecko Entities - Love2d",
       "publishedAt": "2024-03-04T06:13:55Z",
       "durationSeconds": 3598,
-      "viewCount": 27,
+      "viewCount": 28,
       "startOffset": 178407
     },
     {
@@ -344,7 +344,7 @@
       "title": "Refining Map Object Collision Hitboxes - Love2d",
       "publishedAt": "2024-03-11T05:46:58Z",
       "durationSeconds": 6341,
-      "viewCount": 17,
+      "viewCount": 21,
       "startOffset": 225372
     },
     {
@@ -564,7 +564,7 @@
       "title": "Designing the Health Heart HUD Sprite - Love2d",
       "publishedAt": "2024-04-03T18:15:01Z",
       "durationSeconds": 5095,
-      "viewCount": 34,
+      "viewCount": 36,
       "startOffset": 362144
     },
     {
@@ -584,7 +584,7 @@
       "title": "Player to Enemy Collision and Knockback - Love2d",
       "publishedAt": "2024-04-05T06:58:27Z",
       "durationSeconds": 7239,
-      "viewCount": 50,
+      "viewCount": 51,
       "startOffset": 372613
     },
     {
@@ -614,7 +614,7 @@
       "title": "Fixing Gecko Entity Collision Bugs - Love2d",
       "publishedAt": "2024-04-07T06:06:06Z",
       "durationSeconds": 5130,
-      "viewCount": 14,
+      "viewCount": 13,
       "startOffset": 391788
     },
     {
@@ -644,7 +644,7 @@
       "title": "Importing Tiled Maps with STI - Love2d + Tiled",
       "publishedAt": "2024-06-25T03:25:46Z",
       "durationSeconds": 5900,
-      "viewCount": 71,
+      "viewCount": 74,
       "startOffset": 401540
     },
     {
@@ -1064,7 +1064,7 @@
       "title": "Coding Bass Notes for my Indie Game's Lute System",
       "publishedAt": "2024-08-06T02:19:58Z",
       "durationSeconds": 2179,
-      "viewCount": 1382,
+      "viewCount": 1383,
       "startOffset": 625921
     },
     {
@@ -1204,7 +1204,7 @@
       "title": "Adding a Game Boy Mockup for iOS Testing - Love2d",
       "publishedAt": "2024-08-20T03:57:48Z",
       "durationSeconds": 6126,
-      "viewCount": 25,
+      "viewCount": 27,
       "startOffset": 700060
     },
     {
@@ -1274,7 +1274,7 @@
       "title": "Adding 8-Way D-Pad Touch Detection for Mobile - Love2d",
       "publishedAt": "2024-08-27T03:11:13Z",
       "durationSeconds": 6630,
-      "viewCount": 14,
+      "viewCount": 16,
       "startOffset": 730810
     },
     {
@@ -1304,7 +1304,7 @@
       "title": "Mobile Help Toggle and Web Deployment Setup - Love2d",
       "publishedAt": "2024-08-30T19:29:53Z",
       "durationSeconds": 4179,
-      "viewCount": 6,
+      "viewCount": 7,
       "startOffset": 744717
     },
     {
@@ -1524,7 +1524,7 @@
       "title": "Inventory D-Pad Touch Controls for Mobile - Love2d",
       "publishedAt": "2024-09-21T03:23:46Z",
       "durationSeconds": 4917,
-      "viewCount": 564,
+      "viewCount": 565,
       "startOffset": 841499
     },
     {
@@ -1614,7 +1614,7 @@
       "title": "Fixing Lute Fret Touch Detection on Mobile - Love2d",
       "publishedAt": "2024-10-01T05:09:17Z",
       "durationSeconds": 2196,
-      "viewCount": 51,
+      "viewCount": 52,
       "startOffset": 874238
     },
     {
@@ -1654,7 +1654,7 @@
       "title": "Adding a Fade to Black Scene Transition Effect - Love2d",
       "publishedAt": "2024-10-06T05:59:11Z",
       "durationSeconds": 1014,
-      "viewCount": 93,
+      "viewCount": 94,
       "startOffset": 882749
     },
     {
@@ -1734,7 +1734,7 @@
       "title": "Building Dialogue Box Page Structure - Love2d",
       "publishedAt": "2024-10-20T05:13:31Z",
       "durationSeconds": 2955,
-      "viewCount": 35,
+      "viewCount": 36,
       "startOffset": 902905
     },
     {
@@ -1834,7 +1834,7 @@
       "title": "Attaching Dialogue Boxes to NPCs - Love2d",
       "publishedAt": "2024-11-02T03:32:20Z",
       "durationSeconds": 5089,
-      "viewCount": 26,
+      "viewCount": 27,
       "startOffset": 943053
     },
     {
@@ -1854,7 +1854,7 @@
       "title": "Triggering NPC Dialogue from Any Direction - Love2d",
       "publishedAt": "2024-11-04T05:03:41Z",
       "durationSeconds": 1944,
-      "viewCount": 29,
+      "viewCount": 31,
       "startOffset": 950005
     },
     {
@@ -1994,7 +1994,7 @@
       "title": "Planning the Demo Roadmap and Features - Love2d",
       "publishedAt": "2024-12-01T04:54:37Z",
       "durationSeconds": 3424,
-      "viewCount": 46,
+      "viewCount": 48,
       "startOffset": 1001791
     },
     {
@@ -2224,7 +2224,7 @@
       "title": "Adding Bat Entities and DX/DY Refactor - Love2d",
       "publishedAt": "2025-01-08T05:22:32Z",
       "durationSeconds": 5501,
-      "viewCount": 193,
+      "viewCount": 194,
       "startOffset": 1090392
     },
     {
@@ -2284,7 +2284,7 @@
       "title": "Adding an Attack State for Bat Enemies - Love2d",
       "publishedAt": "2025-01-14T06:27:17Z",
       "durationSeconds": 1566,
-      "viewCount": 34,
+      "viewCount": 35,
       "startOffset": 1118354
     },
     {
@@ -2464,7 +2464,7 @@
       "title": "Adding a Player Death Animation - Love2d",
       "publishedAt": "2025-02-02T06:19:37Z",
       "durationSeconds": 5937,
-      "viewCount": 43,
+      "viewCount": 44,
       "startOffset": 1206337
     },
     {
@@ -2644,7 +2644,7 @@
       "title": "Drawing Mage Castle Interior Sprites - Love2d + Aseprite",
       "publishedAt": "2025-02-20T05:05:31Z",
       "durationSeconds": 7856,
-      "viewCount": 19,
+      "viewCount": 20,
       "startOffset": 1303794
     },
     {
@@ -2664,7 +2664,7 @@
       "title": "Dialogue System Overhaul for Opening Cinematic - Love2d",
       "publishedAt": "2025-02-22T09:18:11Z",
       "durationSeconds": 12368,
-      "viewCount": 32,
+      "viewCount": 33,
       "startOffset": 1317045
     },
     {
@@ -2724,7 +2724,7 @@
       "title": "Adding Controller Support with the Baton Library - Love2d",
       "publishedAt": "2025-02-28T07:27:37Z",
       "durationSeconds": 6923,
-      "viewCount": 40,
+      "viewCount": 45,
       "startOffset": 1360050
     },
     {
@@ -2754,7 +2754,7 @@
       "title": "Rethinking the Tutorial and Wall Top Collisions - Love2d",
       "publishedAt": "2025-03-03T08:36:39Z",
       "durationSeconds": 9632,
-      "viewCount": 302,
+      "viewCount": 314,
       "startOffset": 1378542
     },
     {
@@ -3044,7 +3044,7 @@
       "title": "Debugging Collidable Map Objects for the Inn Bed - Love2d",
       "publishedAt": "2025-04-14T15:21:27Z",
       "durationSeconds": 1695,
-      "viewCount": 46,
+      "viewCount": 47,
       "startOffset": 1648425
     },
     {
@@ -3074,7 +3074,7 @@
       "title": "Debugging the Inn Rest Dialogue Box - Love2d",
       "publishedAt": "2025-04-15T06:12:46Z",
       "durationSeconds": 3424,
-      "viewCount": 23,
+      "viewCount": 24,
       "startOffset": 1663889
     },
     {
@@ -3234,7 +3234,7 @@
       "title": "Loading Lute Sheet Music from Equipped Tomes - Love2d",
       "publishedAt": "2025-05-02T04:18:26Z",
       "durationSeconds": 5564,
-      "viewCount": 91,
+      "viewCount": 93,
       "startOffset": 1741692
     },
     {
@@ -3294,7 +3294,7 @@
       "title": "Title Screen Flow and Game Over Reset - Love2d",
       "publishedAt": "2025-05-09T05:28:08Z",
       "durationSeconds": 4570,
-      "viewCount": 36,
+      "viewCount": 37,
       "startOffset": 1785394
     },
     {
@@ -3304,7 +3304,7 @@
       "title": "Title Screen Particles and Player State Bug Fixes - Love2d",
       "publishedAt": "2025-05-10T07:23:24Z",
       "durationSeconds": 2572,
-      "viewCount": 35,
+      "viewCount": 36,
       "startOffset": 1789964
     },
     {
@@ -3394,7 +3394,7 @@
       "title": "Debugging Inventory Save and Load Serialization - Love2d",
       "publishedAt": "2025-05-20T03:31:23Z",
       "durationSeconds": 6702,
-      "viewCount": 94,
+      "viewCount": 95,
       "startOffset": 1842533
     },
     {
@@ -3444,7 +3444,7 @@
       "title": "Inventory Slot Swapping and Save Data Debugging - Love2d",
       "publishedAt": "2025-06-20T20:17:05Z",
       "durationSeconds": 4049,
-      "viewCount": 18,
+      "viewCount": 19,
       "startOffset": 1865448
     },
     {
@@ -3574,7 +3574,7 @@
       "title": "Adding Gong and Crate Sound Effects - Love2d",
       "publishedAt": "2025-06-27T06:06:31Z",
       "durationSeconds": 4183,
-      "viewCount": 25,
+      "viewCount": 27,
       "startOffset": 1920835
     },
     {
@@ -3614,7 +3614,7 @@
       "title": "Saving Persistent Treasure Chest States - Love2d",
       "publishedAt": "2025-08-24T03:32:57Z",
       "durationSeconds": 4742,
-      "viewCount": 12,
+      "viewCount": 13,
       "startOffset": 1937262
     },
     {
@@ -3694,7 +3694,7 @@
       "title": "Fixing Treasure Chest Dialogue Boxes and Boulder Resets - Love2d",
       "publishedAt": "2025-11-08T18:39:51Z",
       "durationSeconds": 7583,
-      "viewCount": 38,
+      "viewCount": 39,
       "startOffset": 1976980
     },
     {
@@ -3704,7 +3704,7 @@
       "title": "Fixing Cleansed Water Save Loading - Love2d",
       "publishedAt": "2025-11-08T06:35:02Z",
       "durationSeconds": 4910,
-      "viewCount": 88,
+      "viewCount": 89,
       "startOffset": 1984563
     },
     {
@@ -3744,7 +3744,7 @@
       "title": "Debugging Gecko AI Pathing and Linux Fullscreen Issues - Love2d",
       "publishedAt": "2025-12-21T17:28:18Z",
       "durationSeconds": 6109,
-      "viewCount": 29,
+      "viewCount": 32,
       "startOffset": 2006688
     },
     {
@@ -3764,7 +3764,7 @@
       "title": "Player Boundary Clamping and Bat Render Order Fix - Love2d",
       "publishedAt": "2025-12-22T07:16:17Z",
       "durationSeconds": 3249,
-      "viewCount": 46,
+      "viewCount": 47,
       "startOffset": 2016242
     },
     {
@@ -3844,7 +3844,7 @@
       "title": "Rehauling Inventory System in my Indie Game - Love2d",
       "publishedAt": "2026-05-30T02:31:48Z",
       "durationSeconds": 2015,
-      "viewCount": 102,
+      "viewCount": 108,
       "startOffset": 2055647
     },
     {
@@ -3864,7 +3864,7 @@
       "title": "State Machine Swapping in Love2d",
       "publishedAt": "2026-05-30T03:02:41Z",
       "durationSeconds": 5611,
-      "viewCount": 52,
+      "viewCount": 53,
       "startOffset": 2065832
     },
     {
@@ -3874,7 +3874,7 @@
       "title": "Fading Particles in Love2d",
       "publishedAt": "2026-05-30T15:09:33Z",
       "durationSeconds": 3294,
-      "viewCount": 53,
+      "viewCount": 58,
       "startOffset": 2071443
     },
     {
@@ -3884,7 +3884,7 @@
       "title": "Minimap Toggle In My Indie Game - Love2d",
       "publishedAt": "2026-05-30T18:43:37Z",
       "durationSeconds": 8848,
-      "viewCount": 16,
+      "viewCount": 19,
       "startOffset": 2074737
     },
     {
@@ -3894,7 +3894,7 @@
       "title": "Future Planning for My Indie Game - Wishlist Tashio Tempo on Steam",
       "publishedAt": "2026-05-30T19:00:41Z",
       "durationSeconds": 1885,
-      "viewCount": 4,
+      "viewCount": 5,
       "startOffset": 2083585
     },
     {
@@ -3904,7 +3904,7 @@
       "title": "Equipping Water Spell in My Indie Game - Love2d",
       "publishedAt": "2026-05-30T21:45:22Z",
       "durationSeconds": 3390,
-      "viewCount": 13,
+      "viewCount": 14,
       "startOffset": 2085470
     },
     {
@@ -3924,7 +3924,7 @@
       "title": "Water Spell Prototyping Part 2 - Love2d",
       "publishedAt": "2026-05-30T22:41:25Z",
       "durationSeconds": 2526,
-      "viewCount": 14,
+      "viewCount": 16,
       "startOffset": 2090877
     },
     {
@@ -3954,7 +3954,7 @@
       "title": "Collidable Map Object Visualization - Love2d",
       "publishedAt": "2026-05-30T23:12:25Z",
       "durationSeconds": 3387,
-      "viewCount": 19,
+      "viewCount": 20,
       "startOffset": 2099520
     },
     {
@@ -4074,7 +4074,7 @@
       "title": "Spellcast Fade After Switching to Fire Spell - Love2d",
       "publishedAt": "2026-05-31T02:15:27Z",
       "durationSeconds": 2191,
-      "viewCount": 38,
+      "viewCount": 40,
       "startOffset": 2129670
     },
     {
@@ -4094,7 +4094,7 @@
       "title": "Reloading Water Spell - Love2d",
       "publishedAt": "2026-05-31T02:26:58Z",
       "durationSeconds": 3332,
-      "viewCount": 16,
+      "viewCount": 18,
       "startOffset": 2138849
     },
     {
@@ -4124,7 +4124,7 @@
       "title": "Circle Collision for Spellcasting - Love2d",
       "publishedAt": "2026-05-31T03:49:46Z",
       "durationSeconds": 2209,
-      "viewCount": 157,
+      "viewCount": 159,
       "startOffset": 2146897
     },
     {
@@ -4144,7 +4144,7 @@
       "title": "Grayscale Gecko for Color Tinting - Love2d",
       "publishedAt": "2026-05-31T04:02:44Z",
       "durationSeconds": 2232,
-      "viewCount": 10,
+      "viewCount": 12,
       "startOffset": 2151827
     },
     {
@@ -4154,7 +4154,7 @@
       "title": "Decouple Entity Render from Particle System - Love2d",
       "publishedAt": "2026-05-31T04:09:45Z",
       "durationSeconds": 3207,
-      "viewCount": 97,
+      "viewCount": 104,
       "startOffset": 2154059
     },
     {
@@ -4224,7 +4224,7 @@
       "title": "Next Step Planning for my Indie Game - Love2d",
       "publishedAt": "2026-06-01T03:35:41Z",
       "durationSeconds": 3146,
-      "viewCount": 104,
+      "viewCount": 109,
       "startOffset": 2171548
     },
     {
@@ -4234,7 +4234,7 @@
       "title": "Designing Boar Sprites for my Indie Game - Love2d + Aseprite",
       "publishedAt": "2026-06-03T12:21:35Z",
       "durationSeconds": 5246,
-      "viewCount": 37,
+      "viewCount": 36,
       "startOffset": 2174694
     },
     {
@@ -4254,7 +4254,7 @@
       "title": "Boar Enemies Walking and Tracking Player - Love2d",
       "publishedAt": "2026-06-11T13:30:39Z",
       "durationSeconds": 2149,
-      "viewCount": 63,
+      "viewCount": 67,
       "startOffset": 2182687
     },
     {
@@ -4264,7 +4264,7 @@
       "title": "Boar Collision and Spellcast Interactions - Love2d",
       "publishedAt": "2026-12-02T05:51:50Z",
       "durationSeconds": 2023,
-      "viewCount": 32,
+      "viewCount": 64,
       "startOffset": 2184836
     },
     {
@@ -4274,7 +4274,7 @@
       "title": "Boar Behavior Axis Alignment - Love2d",
       "publishedAt": "2026-12-02T05:52:10Z",
       "durationSeconds": 2079,
-      "viewCount": 22,
+      "viewCount": 59,
       "startOffset": 2186859
     },
     {
@@ -4284,7 +4284,7 @@
       "title": "Finishing Boar Charging AI on Both Axes - Love2d",
       "publishedAt": "2026-12-02T05:52:18Z",
       "durationSeconds": 1187,
-      "viewCount": 6,
+      "viewCount": 17,
       "startOffset": 2188938
     },
     {
@@ -4294,7 +4294,7 @@
       "title": "Debugging Enemy AI Pathing Around Obstacles - Love2d",
       "publishedAt": "2026-12-02T05:52:24Z",
       "durationSeconds": 2584,
-      "viewCount": 2,
+      "viewCount": 13,
       "startOffset": 2190125
     },
     {
@@ -4304,7 +4304,7 @@
       "title": "Planning a Collidable Map Layer Refactor - Love2d",
       "publishedAt": "2026-12-02T05:52:29Z",
       "durationSeconds": 1165,
-      "viewCount": 17,
+      "viewCount": 65,
       "startOffset": 2192709
     },
     {
@@ -4314,7 +4314,7 @@
       "title": "Refactoring Map Collisions with a Tiled Layer - Love2d + Tiled",
       "publishedAt": "2026-12-02T05:52:33Z",
       "durationSeconds": 5050,
-      "viewCount": 51,
+      "viewCount": 165,
       "startOffset": 2193874
     },
     {
@@ -4324,8 +4324,528 @@
       "title": "Painting Collision Tiles and Fixing Wall Bugs - Love2d + Tiled",
       "publishedAt": "2026-12-02T14:51:55Z",
       "durationSeconds": 3831,
-      "viewCount": 7,
+      "viewCount": 32,
       "startOffset": 2198924
+    },
+    {
+      "index": 433,
+      "devlogNumber": 741,
+      "id": "m4ShaMjxCNs",
+      "title": "Adding the Jumper Pathfinding Library - Love2d",
+      "publishedAt": "2026-12-03T19:56:01Z",
+      "durationSeconds": 3361,
+      "viewCount": 23,
+      "startOffset": 2202755
+    },
+    {
+      "index": 434,
+      "devlogNumber": 742,
+      "id": "X_AHp4Eo0Tk",
+      "title": "Live A* Pathfinding Nodes for Enemies - Love2d",
+      "publishedAt": "2026-12-03T19:56:20Z",
+      "durationSeconds": 4259,
+      "viewCount": 22,
+      "startOffset": 2206116
+    },
+    {
+      "index": 435,
+      "devlogNumber": 743,
+      "id": "FQx_DXIS3lI",
+      "title": "Boar Enemy A* Path Traversal - Love2d",
+      "publishedAt": "2026-12-03T19:56:36Z",
+      "durationSeconds": 3233,
+      "viewCount": 282,
+      "startOffset": 2210375
+    },
+    {
+      "index": 436,
+      "devlogNumber": 744,
+      "id": "qNOFWgc7VEM",
+      "title": "Fixing Boar A* Pathfinding Grid Alignment - Love2d",
+      "publishedAt": "2026-12-03T19:56:50Z",
+      "durationSeconds": 8182,
+      "viewCount": 28,
+      "startOffset": 2213608
+    },
+    {
+      "index": 437,
+      "devlogNumber": 745,
+      "id": "L_-LK22viD8",
+      "title": "Rendering Enemy A* Pathfinding Nodes - Love2d",
+      "publishedAt": "2026-12-03T19:57:12Z",
+      "durationSeconds": 3454,
+      "viewCount": 9,
+      "startOffset": 2221790
+    },
+    {
+      "index": 438,
+      "devlogNumber": 746,
+      "id": "HZVU9Jhs7qU",
+      "title": "Pathfinding Maps for Multiple Boar Enemies - Love2d",
+      "publishedAt": "2026-12-04T19:36:18Z",
+      "durationSeconds": 3376,
+      "viewCount": 12,
+      "startOffset": 2225244
+    },
+    {
+      "index": 439,
+      "devlogNumber": 747,
+      "id": "n5tSrCU6BBw",
+      "title": "Recalculating Boar Pathfinding After Knockback - Love2d",
+      "publishedAt": "2026-12-04T19:36:27Z",
+      "durationSeconds": 1624,
+      "viewCount": 8,
+      "startOffset": 2228620
+    },
+    {
+      "index": 440,
+      "devlogNumber": 748,
+      "id": "rCuw1DQb1ng",
+      "title": "Fixing Off-Axis Boar Movement After Knockback - Love2d",
+      "publishedAt": "2026-12-04T19:36:40Z",
+      "durationSeconds": 2721,
+      "viewCount": 16,
+      "startOffset": 2230244
+    },
+    {
+      "index": 441,
+      "devlogNumber": 749,
+      "id": "kp4cE-J8YKM",
+      "title": "Debugging Boar Pathfinding Teleport Bug - Love2d",
+      "publishedAt": "2026-12-04T19:36:55Z",
+      "durationSeconds": 2997,
+      "viewCount": 9,
+      "startOffset": 2232965
+    },
+    {
+      "index": 442,
+      "devlogNumber": 750,
+      "id": "QV6iSu_XbHA",
+      "title": "Enemy Collision with Pushable Crates - Love2d",
+      "publishedAt": "2026-12-04T19:37:00Z",
+      "durationSeconds": 2859,
+      "viewCount": 110,
+      "startOffset": 2235962
+    },
+    {
+      "index": 443,
+      "devlogNumber": 751,
+      "id": "TKxYDx0ffkc",
+      "title": "Preventing Crate Pushes into Enemies - Love2d",
+      "publishedAt": "2026-12-28T02:54:09Z",
+      "durationSeconds": 3662,
+      "viewCount": 0,
+      "startOffset": 2238821
+    },
+    {
+      "index": 444,
+      "devlogNumber": 752,
+      "id": "y6HkMw-nPr0",
+      "title": "Adding Pushable Crates to Enemy Pathfinding - Love2d",
+      "publishedAt": "2026-12-28T02:55:57Z",
+      "durationSeconds": 4162,
+      "viewCount": 0,
+      "startOffset": 2242483
+    },
+    {
+      "index": 445,
+      "devlogNumber": 753,
+      "id": "1CQsvFNSDa8",
+      "title": "Updating Enemy Pathfinding When Crates Move - Love2d",
+      "publishedAt": "2026-12-28T02:57:07Z",
+      "durationSeconds": 4998,
+      "viewCount": 0,
+      "startOffset": 2246645
+    },
+    {
+      "index": 446,
+      "devlogNumber": 754,
+      "id": "DbOPaPF5xlQ",
+      "title": "Vector-Based Boar Pathfinding Movement - Love2d",
+      "publishedAt": "2026-12-28T02:58:49Z",
+      "durationSeconds": 6180,
+      "viewCount": 0,
+      "startOffset": 2251643
+    },
+    {
+      "index": 447,
+      "devlogNumber": 755,
+      "id": "DDLz78-HPbU",
+      "title": "Fixing Boar Walking Direction Animations - Love2d",
+      "publishedAt": "2026-12-28T02:59:56Z",
+      "durationSeconds": 1737,
+      "viewCount": 0,
+      "startOffset": 2257823
+    },
+    {
+      "index": 448,
+      "devlogNumber": 756,
+      "id": "Bh9mwK5HFn0",
+      "title": "Debugging Boar Pathfinding Stuck Bug - Love2d",
+      "publishedAt": "2026-12-28T03:01:36Z",
+      "durationSeconds": 4490,
+      "viewCount": 0,
+      "startOffset": 2259560
+    },
+    {
+      "index": 449,
+      "devlogNumber": 757,
+      "id": "Fn4X_u3ZHd8",
+      "title": "Fixing Boar Single-Node Pathfinding Bug - Love2d",
+      "publishedAt": "2026-12-28T03:02:18Z",
+      "durationSeconds": 4788,
+      "viewCount": 0,
+      "startOffset": 2264050
+    },
+    {
+      "index": 450,
+      "devlogNumber": 758,
+      "id": "r-D2E06BPds",
+      "title": "Updating Pathfinding Map for Destroyed Crates - Love2d",
+      "publishedAt": "2026-12-28T03:03:06Z",
+      "durationSeconds": 2506,
+      "viewCount": 1,
+      "startOffset": 2268838
+    },
+    {
+      "index": 451,
+      "devlogNumber": 759,
+      "id": "p9MQCrQKVZI",
+      "title": "Adding Enemy Pit Collision and Pathfinding - Love2d",
+      "publishedAt": "2026-12-28T03:04:02Z",
+      "durationSeconds": 3119,
+      "viewCount": 0,
+      "startOffset": 2271344
+    },
+    {
+      "index": 452,
+      "devlogNumber": 760,
+      "id": "rqn9kn3r99g",
+      "title": "Boar Return Home Pathfinding on Pit Falls - Love2d",
+      "publishedAt": "2026-12-28T03:04:52Z",
+      "durationSeconds": 3954,
+      "viewCount": 0,
+      "startOffset": 2274463
+    },
+    {
+      "index": 453,
+      "devlogNumber": 761,
+      "id": "nQ4ynSByLjA",
+      "title": "Nearest Legal Tile and Go Home Pathfinding Debugging - Love2d",
+      "publishedAt": "2026-12-28T03:05:14Z",
+      "durationSeconds": 10220,
+      "viewCount": 0,
+      "startOffset": 2278417
+    },
+    {
+      "index": 454,
+      "devlogNumber": 762,
+      "id": "GmXRkbAm-AU",
+      "title": "Handling Pit Edge Cases for Nearest Legal Tile - Love2d",
+      "publishedAt": "2026-12-28T03:06:36Z",
+      "durationSeconds": 3719,
+      "viewCount": 0,
+      "startOffset": 2288637
+    },
+    {
+      "index": 455,
+      "devlogNumber": 763,
+      "id": "oQvW0nEj-X4",
+      "title": "Debugging Pit Direction Detection for Pathfinding - Love2d",
+      "publishedAt": "2026-12-28T03:07:06Z",
+      "durationSeconds": 3483,
+      "viewCount": 0,
+      "startOffset": 2292356
+    },
+    {
+      "index": 456,
+      "devlogNumber": 764,
+      "id": "FAg0uTE8sDY",
+      "title": "Player Foot Collider for Pit Detection - Love2d",
+      "publishedAt": "2026-12-28T02:57:59Z",
+      "durationSeconds": 3555,
+      "viewCount": 0,
+      "startOffset": 2295839
+    },
+    {
+      "index": 457,
+      "devlogNumber": 765,
+      "id": "PIsxaQHJ8fY",
+      "title": "Refactoring Player Pit Collision and Legal Tiles - Love2d",
+      "publishedAt": "2026-12-28T03:09:07Z",
+      "durationSeconds": 7005,
+      "viewCount": 0,
+      "startOffset": 2299394
+    },
+    {
+      "index": 458,
+      "devlogNumber": 766,
+      "id": "8QldoCayac8",
+      "title": "Debugging Boar Go Home Pathfinding - Love2d",
+      "publishedAt": "2026-12-28T03:14:41Z",
+      "durationSeconds": 2379,
+      "viewCount": 0,
+      "startOffset": 2306399
+    },
+    {
+      "index": 459,
+      "devlogNumber": 767,
+      "id": "MAPD89U78TQ",
+      "title": "Troubleshooting Jumper Pathfinding and Pit Insets - Love2d",
+      "publishedAt": "2026-12-28T03:16:05Z",
+      "durationSeconds": 4584,
+      "viewCount": 0,
+      "startOffset": 2308778
+    },
+    {
+      "index": 460,
+      "devlogNumber": 768,
+      "id": "Y6sXbDHqUVo",
+      "title": "Fixing Pathfinding Crashes on Player Respawn - Love2d",
+      "publishedAt": "2026-12-28T03:16:42Z",
+      "durationSeconds": 3155,
+      "viewCount": 0,
+      "startOffset": 2313362
+    },
+    {
+      "index": 461,
+      "devlogNumber": 769,
+      "id": "GZ3H86ZCcUY",
+      "title": "Fixing Stuck Boar Pathfinding States - Love2d",
+      "publishedAt": "2026-12-28T03:17:04Z",
+      "durationSeconds": 4375,
+      "viewCount": 0,
+      "startOffset": 2316517
+    },
+    {
+      "index": 462,
+      "devlogNumber": 770,
+      "id": "xF-43vE3KrY",
+      "title": "Switching Enemy Pathfinding to Dijkstra - Love2d",
+      "publishedAt": "2026-12-28T03:17:33Z",
+      "durationSeconds": 5073,
+      "viewCount": 0,
+      "startOffset": 2320892
+    },
+    {
+      "index": 463,
+      "devlogNumber": 771,
+      "id": "eP5BKDbuTCw",
+      "title": "Testing Multi-Enemy Dijkstra Pathfinding - Love2d",
+      "publishedAt": "2026-12-28T03:17:57Z",
+      "durationSeconds": 2483,
+      "viewCount": 0,
+      "startOffset": 2325965
+    },
+    {
+      "index": 464,
+      "devlogNumber": 772,
+      "id": "4uzyIn-b0vY",
+      "title": "Water Spell Slow and Tint on Boar Enemies - Love2d",
+      "publishedAt": "2026-12-28T03:23:52Z",
+      "durationSeconds": 3376,
+      "viewCount": 0,
+      "startOffset": 2328448
+    },
+    {
+      "index": 465,
+      "devlogNumber": 773,
+      "id": "5npIoYlvYAY",
+      "title": "Player Respawn Timing and Boar Path Traversal - Love2d",
+      "publishedAt": "2026-12-28T03:25:28Z",
+      "durationSeconds": 1446,
+      "viewCount": 0,
+      "startOffset": 2331824
+    },
+    {
+      "index": 466,
+      "devlogNumber": 774,
+      "id": "ju2XYrb0zrU",
+      "title": "Boar Pathfinding Fixes and Pitfall Colliders - Love2d + Aseprite",
+      "publishedAt": "2026-12-28T03:25:52Z",
+      "durationSeconds": 2146,
+      "viewCount": 0,
+      "startOffset": 2333270
+    },
+    {
+      "index": 467,
+      "devlogNumber": 775,
+      "id": "X7xQOW1PLeU",
+      "title": "Pathfinding Entity Flags and Bat Collision Fixes - Love2d",
+      "publishedAt": "2026-12-28T03:26:47Z",
+      "durationSeconds": 2909,
+      "viewCount": 0,
+      "startOffset": 2335416
+    },
+    {
+      "index": 468,
+      "devlogNumber": 776,
+      "id": "3YRx2xW_aPs",
+      "title": "Adding Pathfinding to Gecko Enemies - Love2d",
+      "publishedAt": "2026-12-28T03:27:07Z",
+      "durationSeconds": 1675,
+      "viewCount": 0,
+      "startOffset": 2338325
+    },
+    {
+      "index": 469,
+      "devlogNumber": 777,
+      "id": "ec1uwg_cqeI",
+      "title": "Fixing Bat State Crash on Screen Transitions - Love2d",
+      "publishedAt": "2026-12-28T03:28:48Z",
+      "durationSeconds": 1905,
+      "viewCount": 0,
+      "startOffset": 2340000
+    },
+    {
+      "index": 470,
+      "devlogNumber": 778,
+      "id": "nReACnbQvm8",
+      "title": "Planning Directional Chasm Collisions and Foot Colliders - Love2d",
+      "publishedAt": "2026-12-28T03:29:31Z",
+      "durationSeconds": 2731,
+      "viewCount": 1,
+      "startOffset": 2341905
+    },
+    {
+      "index": 471,
+      "devlogNumber": 779,
+      "id": "urP4z4j5qSY",
+      "title": "Prototyping the Lute Resonance Mechanic - Love2d",
+      "publishedAt": "2026-12-28T03:31:12Z",
+      "durationSeconds": 2793,
+      "viewCount": 1,
+      "startOffset": 2344636
+    },
+    {
+      "index": 472,
+      "devlogNumber": 780,
+      "id": "IQKWZ-IveYo",
+      "title": "Multiple Lute Resonance Rings and Alpha Fade - Love2d",
+      "publishedAt": "2026-12-28T03:31:41Z",
+      "durationSeconds": 3510,
+      "viewCount": 0,
+      "startOffset": 2347429
+    },
+    {
+      "index": 473,
+      "devlogNumber": 781,
+      "id": "QpLiUANXQWw",
+      "title": "Adding Chord Strumming to Lute Resonance - Love2d",
+      "publishedAt": "2026-12-28T03:32:20Z",
+      "durationSeconds": 3157,
+      "viewCount": 0,
+      "startOffset": 2350939
+    },
+    {
+      "index": 474,
+      "devlogNumber": 782,
+      "id": "gv_7M1sv-GI",
+      "title": "Lute Strum Cooldown and Resonance Ring Cleanup - Love2d",
+      "publishedAt": "2026-12-28T03:32:50Z",
+      "durationSeconds": 1745,
+      "viewCount": 0,
+      "startOffset": 2354096
+    },
+    {
+      "index": 475,
+      "devlogNumber": 783,
+      "id": "uuX22kWbgxM",
+      "title": "Lute Resonance Ring Collision Detection - Love2d",
+      "publishedAt": "2026-12-28T03:34:26Z",
+      "durationSeconds": 2731,
+      "viewCount": 0,
+      "startOffset": 2355841
+    },
+    {
+      "index": 476,
+      "devlogNumber": 784,
+      "id": "yerNbQw6XWM",
+      "title": "Enemy Resonance Ring Ping-Backs - Love2d",
+      "publishedAt": "2026-12-28T03:34:50Z",
+      "durationSeconds": 3453,
+      "viewCount": 0,
+      "startOffset": 2358572
+    },
+    {
+      "index": 477,
+      "devlogNumber": 785,
+      "id": "1ZHmcJR2gok",
+      "title": "Planning Enemy States and Off-Screen Ping-Backs - Love2d",
+      "publishedAt": "2026-12-28T03:35:10Z",
+      "durationSeconds": 2241,
+      "viewCount": 0,
+      "startOffset": 2362025
+    },
+    {
+      "index": 478,
+      "devlogNumber": 786,
+      "id": "ezVCOORepMU",
+      "title": "Entity Resonance States and Scene Ring Scaffolding - Love2d",
+      "publishedAt": "2026-12-28T03:35:37Z",
+      "durationSeconds": 3659,
+      "viewCount": 0,
+      "startOffset": 2364266
+    },
+    {
+      "index": 479,
+      "devlogNumber": 787,
+      "id": "O3SDvU8wjt0",
+      "title": "Optional Ring Coordinates and Ping-Back Stack Design - Love2d",
+      "publishedAt": "2026-12-28T03:35:53Z",
+      "durationSeconds": 3810,
+      "viewCount": 0,
+      "startOffset": 2367925
+    },
+    {
+      "index": 480,
+      "devlogNumber": 788,
+      "id": "xC5E5H0-K-Y",
+      "title": "Left-Edge Collision Detection and Ping-Back Reset - Love2d",
+      "publishedAt": "2026-12-28T03:36:10Z",
+      "durationSeconds": 4782,
+      "viewCount": 0,
+      "startOffset": 2371735
+    },
+    {
+      "index": 481,
+      "devlogNumber": 789,
+      "id": "SFV1qBL07mA",
+      "title": "Debugging Staggered Resonance Pingback Events - Love2d",
+      "publishedAt": "2026-12-28T03:36:29Z",
+      "durationSeconds": 3509,
+      "viewCount": 0,
+      "startOffset": 2376517
+    },
+    {
+      "index": 482,
+      "devlogNumber": 790,
+      "id": "Zl_cYsk6ZE4",
+      "title": "Four-Way Resonance Pingbacks and Status Colors - Love2d",
+      "publishedAt": "2026-12-28T03:36:50Z",
+      "durationSeconds": 4483,
+      "viewCount": 1,
+      "startOffset": 2380026
+    },
+    {
+      "index": 483,
+      "devlogNumber": 791,
+      "id": "AiPLFGtq3CQ",
+      "title": "Adjacent Screen Pingback Stack and Entity Status - Love2d",
+      "publishedAt": "2026-12-28T03:37:10Z",
+      "durationSeconds": 5744,
+      "viewCount": 2,
+      "startOffset": 2384509
+    },
+    {
+      "index": 484,
+      "devlogNumber": 792,
+      "id": "f7NASNiaX2w",
+      "title": "Resonance Status Colors and Entity Status Wiring - Love2d",
+      "publishedAt": "2026-12-28T03:37:37Z",
+      "durationSeconds": 2109,
+      "viewCount": 0,
+      "startOffset": 2390253
     }
   ]
 }
